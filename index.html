@@ -294,22 +294,22 @@
 
   <!-- Header -->
   <header class="mobile-sticky-nav border-b border-[var(--border)] bg-[var(--card)]">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 flex-1" style="min-width:170px;">
         <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-sm shrink-0">K★</div>
         <div class="min-w-0">
           <div class="font-bold text-sm sm:text-base truncate leading-tight">KeralaPropertyStar AI Studio</div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate">100% Local • Free • Mobile-Safe • keralapropertystar.com</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">100% Local • Free • Mobile-Safe</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <select id="perfModeSelect" class="field-input py-1 px-2 text-xs w-auto font-medium" title="Mobile performance mode">
-          <option value="lite" selected>Lite (Cool)</option>
+          <option value="lite" selected>Lite</option>
           <option value="balanced">Balanced</option>
           <option value="hd">HD</option>
         </select>
-        <button id="saveProjectBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">Save</button>
-        <button id="projectsMenuBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">Saved (<span id="savedCount">0</span>)</button>
+        <button id="saveProjectBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5" style="white-space:nowrap;">Save</button>
+        <button id="projectsMenuBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5" style="white-space:nowrap;">Saved (<span id="savedCount">0</span>)</button>
       </div>
     </div>
 
@@ -647,6 +647,9 @@
               <div class="font-bold text-xs">Emerald Trust</div>
               <div class="text-[10px] opacity-80">Clean White • Green</div>
             </button>
+          </div>
+          <div class="text-[11px] text-[var(--muted-foreground)] pt-1">
+            <strong>3. Preview &amp; Export Below:</strong> Tap <strong>Play</strong> to check your slides (5 min avg), then tap <strong>16:9 YT</strong>, <strong>9:16 Short</strong>, or <strong>WA Status</strong> to save.
           </div>
         </div>
       </div>
@@ -1269,7 +1272,7 @@
                 <a id="waLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa text-xs">Send to 79079 43996</a>
               </div>
               <div class="flex gap-2 pt-1">
-                <input id="waBuyerPhone" type="tel" class="field-input font-mono text-xs" placeholder="Buyer WhatsApp (10 digits, e.g. 9847012345)" />
+                <input id="waBuyerPhone" type="tel" class="field-input font-mono text-xs" placeholder="Buyer WhatsApp (e.g. 9847012345)" />
                 <button id="waSendBuyerBtn" type="button" class="btn-wa text-xs shrink-0">Send</button>
               </div>
             </div>
@@ -1755,7 +1758,7 @@
     }
 
     // ==================== REALISTIC ARCHITECTURAL SAMPLE SCENES ====================
-    function drawDemoScene(ctx, w, h, t, dur) {
+    function drawDemoScene(ctx, w, h, t, dur, hideSample = false) {
       const idx = Math.min(4, Math.floor((t / Math.max(1, dur)) * 5));
       const lt = ((t / Math.max(1, dur)) * 5) - idx;
       const dolly = 1.0 + lt * 0.065;
@@ -1970,17 +1973,19 @@
       ctx.restore();
 
       // Tiny clean sample indicator pill so users know real video replaces this
-      ctx.save();
-      const entities = (state.videoMeta.entities || "").split(",").map(s => s.trim()).filter(Boolean);
-      const label = (entities[idx] || "Sample Preview").toUpperCase() + "  •  SAMPLE";
-      ctx.font = `600 ${Math.max(9.5, 10 * sc)}px system-ui, sans-serif`;
-      const tw = ctx.measureText(label).width + 20 * sc;
-      ctx.fillStyle = "rgba(15,41,66,0.72)";
-      roundRect(ctx, w - tw - 16 * sc, h * 0.04, tw, 22 * sc, 5 * sc); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = "#f8fafc"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-      ctx.fillText(label, w - 26 * sc, h * 0.04 + 11 * sc);
-      ctx.restore();
+      if (!hideSample) {
+        ctx.save();
+        const entities = (state.videoMeta.entities || "").split(",").map(s => s.trim()).filter(Boolean);
+        const label = (entities[idx] || "Sample Preview").toUpperCase() + "  •  SAMPLE";
+        ctx.font = `600 ${Math.max(9.5, 10 * sc)}px system-ui, sans-serif`;
+        const tw = ctx.measureText(label).width + 20 * sc;
+        ctx.fillStyle = "rgba(15,41,66,0.72)";
+        roundRect(ctx, w - tw - 16 * sc, h * 0.04, tw, 22 * sc, 5 * sc); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(label, w - 26 * sc, h * 0.04 + 11 * sc);
+        ctx.restore();
+      }
     }
 
     // ==================== VOX-STYLE HIGHLIGHTER & EDITORIAL NOTE HELPERS ====================
@@ -2535,6 +2540,7 @@
       // 2. Check Regular-Interval Details / Floor Plan / Sq.Ft. / B-Roll Cutaway Schedule
       const isIntro = ed.showIntro && t < 3.6;
       const isOutro = ed.showOutro && t >= dur - 4;
+      let isBrollActive = false;
       const enabledBroll = [...state.broll.filter(b => b.enabled)];
       if (state.testImg && ed.testImgMode === "full") {
         enabledBroll.unshift({ id: "test_full", kind: "image", img: state.testImg, label: state.testImgName || "PLAN / IMAGE", enabled: true });
@@ -2546,12 +2552,13 @@
         const cutLen = dur >= 180 ? 4.2 : 3.2;
         if (slot >= 0 && within >= 2.0 && within <= 2.0 + cutLen) {
           const item = enabledBroll[slot % enabledBroll.length];
+          isBrollActive = true;
           drawBrollCutaway(ctx, w, h, item, (within - 2.0) / cutLen, isShort, s, ovS);
         }
       }
 
       // 2b. Floating Test / Floor Plan Image (PiP Corner Pop-Up)
-      if (state.testImg && ed.testImgMode === "pip" && !isIntro && !isOutro) {
+      if (state.testImg && ed.testImgMode === "pip" && !isIntro && !isOutro && !isBrollActive) {
         const pCycle = 8;
         const pWithin = (t - 3.6) % pCycle;
         if (t >= 3.6 && pWithin >= 0 && pWithin <= 5.5) {
@@ -2577,10 +2584,12 @@
         }
       }
 
-      // Vignette
-      const vig = ctx.createLinearGradient(0, h * 0.55, 0, h);
-      vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,0.62)");
-      ctx.fillStyle = vig; ctx.fillRect(0, h * 0.55, w, h * 0.45);
+      // Vignette (only over live/demo video frames, never over corporate B-roll slides)
+      if (!isBrollActive) {
+        const vig = ctx.createLinearGradient(0, h * 0.55, 0, h);
+        vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,0.62)");
+        ctx.fillStyle = vig; ctx.fillRect(0, h * 0.55, w, h * 0.45);
+      }
 
       const cs = ed.capStyle || "business";
       const isBusiness = cs === "business";
@@ -2588,32 +2597,33 @@
       const isBiz = isBusiness || isExecNavy;
       const isCinema = cs === "cinema";
       const isProStyle = cs === "pro" || isBusiness;
+      const isEmeraldTrust = cs === "pro";
       const isGlassStyle = cs === "glass" || isExecNavy;
       const isAgencyStyle = cs === "agency";
       const accent = isBiz ? "#c59b27" : (ed.hlColor || th.accent || "#b8860b");
       const navy = "#0f2942";
 
       // Subtle architectural frame brackets ONLY in Cinema HUD mode
-      if (isCinema && !isOutro) {
+      if (isCinema && !isOutro && !isBrollActive) {
         drawCornerBrackets(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 14 * s, "rgba(255,255,255,0.22)", 1.1);
       }
 
       // 3. Top Brand Bug & Property ID Badge
-      if (ed.showWatermark) {
+      if (ed.showWatermark && !isBrollActive) {
         const pad = 20 * s;
         ctx.save();
         const bw = 236 * s * ovS, bh = 38 * s * ovS;
-        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.95)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.72)");
-        roundRect(ctx, pad, pad, bw, bh, isBiz ? 6 * s : (isCinema ? 6 * s : 9 * s)); ctx.fill();
-        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.12)");
+        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.72)");
+        roundRect(ctx, pad, pad, bw, bh, isBiz || isEmeraldTrust ? 6 * s : (isCinema ? 6 * s : 9 * s)); ctx.fill();
+        ctx.strokeStyle = isProStyle ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.12)");
         ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = isBusiness ? navy : (isGlassStyle ? "#c59b27" : accent);
+        ctx.fillStyle = isBusiness ? navy : (isEmeraldTrust ? accent : (isGlassStyle ? "#c59b27" : accent));
         roundRect(ctx, pad + 5 * s, pad + 5 * s, bh - 10 * s, bh - 10 * s, 5 * s); ctx.fill();
-        ctx.fillStyle = (isGlassStyle && !isBusiness) ? "#0f2942" : "#ffffff";
+        ctx.fillStyle = (isGlassStyle && !isProStyle) ? "#0f2942" : "#ffffff";
         ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("KS", pad + 5 * s + (bh - 10 * s) / 2, pad + bh / 2 + 0.5);
-        ctx.textAlign = "left"; ctx.fillStyle = isBusiness ? navy : "#f8fafc";
+        ctx.textAlign = "left"; ctx.fillStyle = isProStyle ? (isBusiness ? navy : "#0f172a") : "#f8fafc";
         ctx.font = `700 ${12 * s * ovS}px system-ui, sans-serif`;
         ctx.fillText(state.brand.website, pad + bh + 4 * s, pad + (pr.showIdOnVideo && pr.idPosition === "top-left" ? bh * 0.35 : bh * 0.5));
         if (pr.showIdOnVideo && pr.idPosition === "top-left") {
@@ -2625,41 +2635,43 @@
       }
 
       // Separate ID Badge if positioned top-right or bottom-right
-      if (pr.showIdOnVideo && pr.idPosition !== "top-left" && !isOutro) {
+      if (pr.showIdOnVideo && pr.idPosition !== "top-left" && !isOutro && !isBrollActive) {
         ctx.save();
         ctx.font = `700 ${11.5 * s * ovS}px system-ui, sans-serif`;
         const txt = `ID: ${pr.id}`;
-        const bw = ctx.measureText(txt).width + 24 * s, bh = 28 * s * ovS;
+        const bw = ctx.measureText(txt).width + 28 * s, bh = 28 * s * ovS;
         const bx = w - bw - 20 * s;
         const by = pr.idPosition === "top-right" ? 20 * s : h - bh - (isShort ? 148 : 98) * s;
-        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.95)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.78)");
+        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.78)");
         roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
-        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.22)" : accent; ctx.lineWidth = 1.1; ctx.stroke();
-        ctx.fillStyle = isBusiness ? navy : "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.strokeStyle = isProStyle ? "rgba(15,41,66,0.22)" : accent; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = isProStyle ? (isBusiness ? navy : "#0f172a") : "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(txt, bx + bw / 2, by + bh / 2);
         ctx.restore();
       }
 
-      // Vector Location Telemetry Badge (zero emojis)
-      if (ed.animMapPin && !isIntro && !isOutro && !ed.highlightBadge) {
+      // Vector Location Telemetry Badge (zero emojis, generous padding so text never clips)
+      if (ed.animMapPin && !isIntro && !isOutro && !isBrollActive && !ed.highlightBadge) {
         ctx.save();
         const txt = pr.locality.toUpperCase();
         ctx.font = `600 ${10.5 * s * ovS}px system-ui, sans-serif`;
-        const bw = ctx.measureText(txt).width + 38 * s, bh = 26 * s * ovS;
+        const txtW = ctx.measureText(txt).width;
+        const bw = txtW + 52 * s, bh = 28 * s * ovS;
         const bx = isShort ? 20 * s : w - bw - 20 * s;
         const by = isShort ? 66 * s * ovS : 20 * s;
-        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.94)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
+        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
         roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
-        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
+        ctx.strokeStyle = isProStyle ? "rgba(15,41,66,0.16)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
         ctx.lineWidth = 1; ctx.stroke();
-        drawVecIcon(ctx, "pin", bx + 14 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
-        ctx.fillStyle = isBusiness ? navy : "#e2e8f0"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText(txt, bx + 26 * s, by + bh / 2 + 0.5);
+        drawVecIcon(ctx, "pin", bx + 16 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
+        ctx.fillStyle = isProStyle ? (isBusiness ? navy : "#0f172a") : "#e2e8f0";
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, bx + 30 * s, by + bh / 2 + 0.5);
         ctx.restore();
       }
 
       // Animated Feature Telemetry Chip (vector check icon, zero emojis)
-      if (ed.animEntities && !isIntro && !isOutro && pr.amenities.length) {
+      if (ed.animEntities && !isIntro && !isOutro && !isBrollActive && pr.amenities.length) {
         const idx = Math.floor(t / 3.2) % pr.amenities.length;
         const am = pr.amenities[idx];
         const fade = easeOutCubic(Math.min(1, (t % 3.2) / 0.35, (3.2 - (t % 3.2)) / 0.35));
@@ -2667,16 +2679,16 @@
         ctx.globalAlpha = Math.max(0, fade);
         const txt = ed.captionLang === "ml" ? (ML_AMENITY[am] || am) : am.toUpperCase();
         ctx.font = `600 ${10.5 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-        const bw = ctx.measureText(txt).width + 38 * s, bh = 26 * s * ovS;
+        const bw = ctx.measureText(txt).width + 48 * s, bh = 28 * s * ovS;
         const bx = 20 * s;
         const by = isShort ? 102 * s * ovS : 66 * s * ovS;
-        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.94)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
+        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
         roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
-        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
+        ctx.strokeStyle = isProStyle ? "rgba(15,41,66,0.16)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
         ctx.lineWidth = 1; ctx.stroke();
-        drawVecIcon(ctx, "check", bx + 14 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
-        ctx.fillStyle = isBusiness ? navy : "#f1f5f9"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        ctx.fillText(txt, bx + 26 * s, by + bh / 2 + 0.5);
+        drawVecIcon(ctx, "check", bx + 16 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
+        ctx.fillStyle = isProStyle ? (isBusiness ? navy : "#0f172a") : "#f1f5f9"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, bx + 30 * s, by + bh / 2 + 0.5);
         ctx.restore();
       }
 
@@ -2694,15 +2706,15 @@
         ctx.restore();
       }
 
-      // 4. Intro Hook Card (Business Slide / Executive Navy / Cinema HUD / Pro)
+      // 4. Intro Hook Card (Business Slide / Executive Navy / Emerald Trust / Cinema HUD)
       if (isIntro) {
-        const inP = easeOutExpo(Math.min(1, t / 0.55));
+        const inP = easeOutExpo(Math.min(1, t / 0.35));
         const outP = t > 3.1 ? Math.max(0, 1 - (t - 3.1) / 0.5) : 1;
         ctx.save();
-        ctx.globalAlpha = Math.max(0, inP * outP);
-        ctx.translate(0, (1 - inP) * 16 * s);
+        ctx.globalAlpha = Math.max(0, (0.92 + 0.08 * inP) * outP);
+        ctx.translate(0, (1 - inP) * 10 * s);
         const cw = isShort ? w * 0.88 : w * 0.66, ch = isShort ? 182 * s * ovS : 158 * s * ovS;
-        const cx = (w - cw) / 2, cy = isShort ? h * 0.22 : h * 0.27;
+        const cx = (w - cw) / 2, cy = isShort ? h * 0.24 : h * 0.30;
         if (isBiz) {
           ctx.shadowColor = "rgba(15,41,66,0.32)"; ctx.shadowBlur = 28 * s; ctx.shadowOffsetY = 10 * s;
           ctx.fillStyle = isExecNavy ? "rgba(15,41,66,0.96)" : "rgba(255,255,255,0.98)";
@@ -2724,9 +2736,9 @@
           ctx.fillStyle = accent; ctx.fillRect(w / 2 - ruleW / 2, cy + 36 * s * ovS, ruleW, 1.8 * s);
         } else if (isProStyle) {
           ctx.shadowColor = "rgba(15,23,42,0.26)"; ctx.shadowBlur = 24 * s; ctx.shadowOffsetY = 10 * s;
-          ctx.fillStyle = "rgba(255,255,255,0.96)"; roundRect(ctx, cx, cy, cw, ch, 12 * s); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.97)"; roundRect(ctx, cx, cy, cw, ch, 10 * s); ctx.fill();
           ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-          ctx.fillStyle = accent; roundRect(ctx, cx + cw * 0.34, cy, cw * 0.32, 3.5 * s, 2 * s); ctx.fill();
+          ctx.fillStyle = accent; roundRect(ctx, cx, cy, cw, 5 * s, 2 * s); ctx.fill();
         } else {
           ctx.fillStyle = isGlassStyle ? "rgba(11,15,25,0.88)" : th.dark + "f0";
           roundRect(ctx, cx, cy, cw, ch, 12 * s); ctx.fill();
@@ -2746,7 +2758,7 @@
         ctx.font = `700 ${(isShort ? 18 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         ctx.fillText(`${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}   •   ${priceShort()}`, w / 2, cy + ch - 42 * s * ovS);
 
-        ctx.fillStyle = isBusiness ? "#475569" : (isExecNavy ? "#cbd5e1" : (isProStyle ? "#475569" : "#94a3b8"));
+        ctx.fillStyle = isBusiness ? "#475569" : (isExecNavy ? "#cbd5e1" : (isProStyle ? "#475569" : "#cbd5e1"));
         ctx.font = `600 ${11.5 * s * ovS}px system-ui, sans-serif`;
         ctx.fillText(`${pr.locality.toUpperCase()}, ${pr.district.toUpperCase()}`, w / 2, cy + ch - 19 * s * ovS);
         ctx.restore();
@@ -2754,55 +2766,58 @@
 
       // 5. Outro Sales Slide CTA Card
       if (isOutro) {
-        const a = easeOutCubic(Math.min(1, (t - (dur - 4)) / 0.45));
-        ctx.save(); ctx.globalAlpha = Math.max(0, a);
-        if (isBusiness) {
+        const a = easeOutCubic(Math.min(1, 0.9 + (t - (dur - 4)) / 0.45));
+        ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, a));
+        if (isBusiness || isEmeraldTrust) {
+          const primaryCol = isEmeraldTrust ? "#047857" : navy;
+          const accentCol = isEmeraldTrust ? "#059669" : "#c59b27";
+          const eyebrowCol = isEmeraldTrust ? "#047857" : "#b8860b";
           const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-          bgGrad.addColorStop(0, "#ffffff"); bgGrad.addColorStop(1, "#f1f5f9");
+          bgGrad.addColorStop(0, "#ffffff"); bgGrad.addColorStop(1, isEmeraldTrust ? "#ecfdf5" : "#f1f5f9");
           ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = navy; ctx.fillRect(0, 0, w, 10 * s);
-          ctx.fillStyle = "#c59b27"; ctx.fillRect(0, 10 * s, w, 4 * s);
-          ctx.strokeStyle = "rgba(15,41,66,0.12)"; ctx.lineWidth = 1.6 * s;
+          ctx.fillStyle = primaryCol; ctx.fillRect(0, 0, w, 10 * s);
+          ctx.fillStyle = accentCol; ctx.fillRect(0, 10 * s, w, 4 * s);
+          ctx.strokeStyle = isEmeraldTrust ? "rgba(4,120,87,0.16)" : "rgba(15,41,66,0.12)"; ctx.lineWidth = 1.6 * s;
           roundRect(ctx, 28 * s, 32 * s, w - 56 * s, h - 60 * s, 10 * s); ctx.stroke();
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillStyle = "#b8860b"; ctx.font = `800 ${12.5 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "BOOK A PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.25);
-          ctx.fillStyle = navy; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.41);
-          ctx.fillStyle = "#475569"; ctx.font = `600 ${22 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.52);
-          ctx.fillStyle = navy;
-          roundRect(ctx, w * 0.18, h * 0.62, w * 0.64, 48 * s * ovS, 8 * s); ctx.fill();
-          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${15 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`WhatsApp "${pr.id}"  •  ${state.brand.website}`, w / 2, h * 0.62 + 24 * s * ovS);
-          ctx.fillStyle = "#64748b"; ctx.font = `600 ${11.5 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText("Google Maps Location & Full Specifications in Description", w / 2, h * 0.80);
+          ctx.fillStyle = eyebrowCol; ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "BOOK A PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.24);
+          ctx.fillStyle = primaryCol; ctx.font = `800 ${48 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.40);
+          ctx.fillStyle = "#334155"; ctx.font = `600 ${22 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.51);
+          ctx.fillStyle = primaryCol;
+          roundRect(ctx, w * 0.17, h * 0.61, w * 0.66, 50 * s * ovS, 8 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${15.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`WhatsApp "${pr.id}"  •  ${state.brand.website}`, w / 2, h * 0.61 + 25 * s * ovS);
+          ctx.fillStyle = "#475569"; ctx.font = `600 ${12 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText("Google Maps Location & Full Specifications in Description", w / 2, h * 0.78);
         } else {
           const bgGrad = ctx.createLinearGradient(0, 0, w, h);
           bgGrad.addColorStop(0, isExecNavy ? "#0b1f33" : "#050911"); bgGrad.addColorStop(1, isExecNavy ? "#143757" : (isGlassStyle ? "#181410" : "#071f18"));
           ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
           drawCornerBrackets(ctx, 32 * s, 32 * s, w - 64 * s, h - 64 * s, 24 * s, isExecNavy || isGlassStyle ? "#c59b27" : accent, 1.8 * s);
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = isExecNavy || isGlassStyle ? "#fde68a" : accent;
+          ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.24);
+          ctx.fillStyle = "#ffffff"; ctx.font = `800 ${48 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.40);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = `600 ${22 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.51);
           ctx.fillStyle = isExecNavy || isGlassStyle ? "#c59b27" : accent;
-          ctx.font = `700 ${12 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.27);
-          ctx.fillStyle = "#ffffff"; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.42);
-          ctx.fillStyle = "#cbd5e1"; ctx.font = `600 ${24 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.52);
-          ctx.fillStyle = isExecNavy || isGlassStyle ? "#c59b27" : accent;
-          roundRect(ctx, w * 0.18, h * 0.62, w * 0.64, 46 * s * ovS, 6 * s); ctx.fill();
+          roundRect(ctx, w * 0.17, h * 0.61, w * 0.66, 50 * s * ovS, 7 * s); ctx.fill();
           ctx.fillStyle = (isExecNavy || isGlassStyle || accent === "#f8fafc") ? "#0f2942" : "#ffffff";
-          ctx.font = `800 ${15 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`WHATSAPP "${pr.id}"  •  ${state.brand.website.toUpperCase()}`, w / 2, h * 0.62 + 23 * s * ovS);
-          ctx.fillStyle = "#94a3b8"; ctx.font = `500 ${11.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.font = `800 ${15.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`WHATSAPP "${pr.id}"  •  ${state.brand.website.toUpperCase()}`, w / 2, h * 0.61 + 25 * s * ovS);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = `600 ${12 * s * ovS}px system-ui, sans-serif`;
           ctx.fillText("Google Maps Pin & Full Specifications in Description", w / 2, h * 0.78);
         }
         ctx.restore();
       }
 
       // 6. Lower-Third Property Card (Cinema HUD / Pro / Glass / Presets — Zero Emojis, Specular Shimmer!)
-      if (ed.showLowerThird && !isIntro && !isOutro) {
+      if (ed.showLowerThird && !isIntro && !isOutro && !isBrollActive) {
         const style = ed.overlayStyle || "business";
         const pad = 20 * s;
         ctx.save();
@@ -2976,31 +2991,32 @@
       }
 
       // 6b. Custom Text Overlay Banner (EN / Malayalam)
-      if (ed.customTextOn && (ed.customText || "").trim() && !isOutro) {
+      if (ed.customTextOn && (ed.customText || "").trim() && !isIntro && !isOutro && !isBrollActive) {
         ctx.save();
         const txt = ed.customText.trim();
-        ctx.font = `700 ${(isShort ? 17.5 : 15.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-        const tw = Math.min(w * 0.86, ctx.measureText(txt).width + 38 * s);
+        ctx.font = `700 ${(isShort ? 16.5 : 14.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        const maxBannerW = w * 0.88;
+        let tw = Math.min(maxBannerW, ctx.measureText(txt).width + 42 * s);
         const thH = 34 * s * ovS;
         const bx = (w - tw) / 2, by = isShort ? h * 0.14 : 62 * s * ovS;
         ctx.shadowColor = "rgba(15,41,66,0.22)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
         ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.97)" : (isExecNavy ? "rgba(15,41,66,0.95)" : (isProStyle ? "rgba(255,255,255,0.96)" : (isGlassStyle ? "rgba(11,15,25,0.9)" : accent)));
-        roundRect(ctx, bx, by, tw, thH, isBiz ? 6 * s : 16 * s); ctx.fill();
+        roundRect(ctx, bx, by, tw, thH, isBiz || isEmeraldTrust ? 6 * s : 16 * s); ctx.fill();
         ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        if (isBusiness) {
+        if (isBusiness || isEmeraldTrust) {
           ctx.strokeStyle = "rgba(15,41,66,0.14)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
-          ctx.fillStyle = "#c59b27"; ctx.fillRect(bx, by + 6 * s, 4 * s, thH - 12 * s);
+          ctx.fillStyle = isEmeraldTrust ? "#047857" : "#c59b27"; ctx.fillRect(bx, by + 6 * s, 4 * s, thH - 12 * s);
         } else if (isExecNavy || isGlassStyle) {
           ctx.strokeStyle = "#c59b27"; ctx.lineWidth = 1.2 * s; ctx.stroke();
         }
         ctx.fillStyle = isBusiness ? navy : (isExecNavy ? "#ffffff" : (isProStyle ? "#0f172a" : (isGlassStyle ? "#d4af37" : "#ffffff")));
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(txt, w / 2 + (isBusiness ? 2 * s : 0), by + thH / 2 + 0.5);
+        ctx.fillText(txt, w / 2 + (isBusiness || isEmeraldTrust ? 2 * s : 0), by + thH / 2 + 0.5, maxBannerW - 28 * s);
         ctx.restore();
       }
 
       // 6c. Clean Architectural Info Cards / Editorial Fact Callouts
-      if (ed.editorialNotes && !isIntro && !isOutro) {
+      if (ed.editorialNotes && !isIntro && !isOutro && !isBrollActive) {
         const notes = [
           { lbl: "VERIFIED LISTING", main: `${pr.id} • ${priceShort()}`, sub: pr.negotiable ? "Direct Owner • Negotiable" : "Clear Title • Verified Price" },
           { lbl: "PROPERTY AREA", main: areaSummary(ed.captionLang === "ml" ? "ml" : "en"), sub: pr.cents ? `${Math.round(Number(pr.cents) * 435.6).toLocaleString()} sq.ft. total land` : pr.road },
@@ -3018,7 +3034,7 @@
       }
 
       // 7. Adjustable Captions (Business Slide / Executive Navy / Pro Lead-Gen / Cinema / Classic)
-      if (ed.captionLang !== "off" && !isOutro) {
+      if (ed.captionLang !== "off" && !isIntro && !isOutro && !isBrollActive) {
         const cue = state.captions.find(c => t >= c.start && t < c.end);
         if (cue) {
           const items = [];
@@ -3314,7 +3330,7 @@
         let dw = w, dh = h, dx = 0, dy = 0;
         if (bA > cA) { dw = h * bA; dx = (w - dw) / 2; } else { dh = w / bA; dy = (h - dh) / 2; }
         tCtx.drawImage(bgSrc, dx, dy, dw, dh);
-      } else drawDemoScene(tCtx, w, h, Number($("thumbScrub").value) || 6, state.videoDuration || DEMO_DURATION);
+      } else drawDemoScene(tCtx, w, h, Number($("thumbScrub").value) || 6, state.videoDuration || DEMO_DURATION, true);
       tCtx.filter = "none";
 
       const isBizThumb = tb.template === "business" || tb.template === "execnavy";
@@ -4329,10 +4345,16 @@
       const mCr = txt.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore|കോടി)/i), mLk = txt.match(/(\d+(?:\.\d+)?)\s*(?:lakh|ലക്ഷം)/i);
       if (mCr) { pr.price = mCr[1]; pr.priceUnit = "Crore"; } else if (mLk) { pr.price = mLk[1]; pr.priceUnit = "Lakhs"; }
 
-      const isMl = langHint === "ml-IN" || /[\u0D00-\u0D7F]/.test(txt);
-      // Split into clean natural caption phrases (up to 80 cues for 5-minute videos!)
-      let parts = txt.split(/[.!?\n।]+/).map(s => s.trim()).filter(s => s.length > 3);
-      if (parts.length === 1 && txt.split(/\s+/).length > 10) {
+      // Auto-detect Malayalam script from actual text (never mis-tag pure English text as Malayalam)
+      const hasMlChars = /[\u0D00-\u0D7F]/.test(txt);
+      const isMl = hasMlChars || (langHint === "ml-IN" && /[^\x00-\x7F]/.test(txt));
+      state.captureVoiceLang = isMl ? "ml-IN" : "en-IN";
+      if (typeof syncCapVoiceLangUI === "function") syncCapVoiceLangUI();
+
+      // Protect decimal numbers (e.g. 8.4, 1.45) and common abbreviations before splitting sentences
+      const safeTxt = txt.replace(/(\d)\.(\d)/g, "$1\uE000$2").replace(/\b(sq|ft|st|rd|dr|mr|mrs)\./gi, "$1\uE000");
+      let parts = safeTxt.split(/[.!?\n।]+/).map(s => s.replace(/\uE000/g, ".").trim()).filter(s => s.length > 3);
+      if (parts.length === 1 && txt.split(/\s+/).length > 12) {
         const ws = txt.split(/\s+/);
         parts = [];
         for (let i = 0; i < ws.length; i += 8) parts.push(ws.slice(i, i + 8).join(" "));
@@ -4349,10 +4371,9 @@
         }));
       }
 
-      // Auto-build crisp lead-generating Text Overlay banner from spoken content
-      const leadBanner = isMl
-        ? `${parts[0].slice(0, 44)}`
-        : `${pr.bhk || typeLabel("en")} • ${priceShort()} • ${pr.locality}`;
+      // Auto-build crisp lead-generating Text Overlay banner from spoken content (keep full price intact)
+      const rawBanner = isMl ? parts[0] : `${pr.bhk || typeLabel("en")} • ${priceShort()} • ${pr.locality}`;
+      const leadBanner = rawBanner.length > 64 ? rawBanner.slice(0, 64).replace(/\s+\S*$/, "").trim() : rawBanner;
       state.editor.customText = leadBanner;
       state.editor.customTextOn = true;
       if ($("customTextInput")) $("customTextInput").value = leadBanner;
@@ -4431,23 +4452,30 @@ _Reply with *${pr.id}* to book a site visit!_`;
 
       const siteClean = (state.brand.website || "keralapropertystar.com").replace(/^https?:\/\//, "");
       const brandTag = "#" + siteClean.split(".")[0].replace(/[^a-z0-9]/gi, "");
+      const clipTitle = (s, max = 96) => s.length <= max ? s : s.slice(0, max).replace(/\s+\S*$/, "").trim();
       const titles = [
-        `${pr.title} in ${pr.locality} | ${areaEn} | ${priceShort()} | ID ${pr.id}`,
-        `${pr.locality}-ൽ ${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം` : `${pr.bhk} വീട്`} വില്പനയ്ക്ക് | ${priceShort()}`,
-        `${priceShort()} ${pr.negotiable ? "(Negotiable)" : ""} — ${pr.title} | ${pr.locality} | ${siteClean}`,
-        `Verified ${isPlot ? `${pr.cents} Cent Plot` : `${pr.sqft} Sq.Ft. ${pr.bhk}`} in ${pr.locality} | Call ${p1}`,
-        `Tour This ${priceShort()} ${isPlot ? "Prime Plot" : `${pr.bhk} Villa`} near ${pr.locality} | ${pr.district}`
+        clipTitle(`${pr.bhk || typeLabel("en")} in ${pr.locality} | ${priceShort()} | ID ${pr.id}`),
+        clipTitle(`${pr.locality}-ൽ ${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം` : `${pr.bhk} വീട്`} വില്പനയ്ക്ക് | ${priceShort()}`),
+        clipTitle(`${priceShort()} ${pr.negotiable ? "(Negotiable)" : ""} — ${pr.title} | ${pr.locality}`),
+        clipTitle(`Verified ${isPlot ? `${pr.cents} Cent Plot` : `${pr.sqft} Sq.Ft. ${pr.bhk}`} in ${pr.locality} | Call ${p1}`),
+        clipTitle(`Tour This ${priceShort()} ${isPlot ? "Prime Plot" : `${pr.bhk} Villa`} near ${pr.locality}`)
       ];
       const box = $("titleOptions"); box.innerHTML = "";
       titles.forEach(t => {
         const b = document.createElement("button"); b.type = "button";
         b.className = "w-full text-left px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs cursor-pointer font-ml";
         b.textContent = t;
-        b.addEventListener("click", () => { $("selectedTitle").value = t; $("titleCharCount").textContent = t.length; });
+        b.addEventListener("click", () => {
+          $("selectedTitle").value = t;
+          $("titleCharCount").textContent = t.length;
+          $("titleCharCount").style.color = t.length > 100 ? "#dc2626" : "";
+        });
         box.appendChild(b);
       });
       if (!$("selectedTitle").value || $("selectedTitle").dataset.auto === "1") {
-        $("selectedTitle").value = titles[0]; $("selectedTitle").dataset.auto = "1"; $("titleCharCount").textContent = titles[0].length;
+        $("selectedTitle").value = titles[0]; $("selectedTitle").dataset.auto = "1";
+        $("titleCharCount").textContent = titles[0].length;
+        $("titleCharCount").style.color = titles[0].length > 100 ? "#dc2626" : "";
       }
 
       const approx = pr.cents ? Math.round(Number(pr.cents) * 435.6).toLocaleString() : "";
@@ -4811,7 +4839,7 @@ Website: https://${siteClean}
       const c = document.createElement("canvas"); c.width = 1280; c.height = 720;
       const g = c.getContext("2d");
       if (!state.usingDemo && srcVideo.readyState >= 2) g.drawImage(srcVideo, 0, 0, 1280, 720);
-      else drawDemoScene(g, 1280, 720, Number($("thumbScrub").value) || 6, state.videoDuration);
+      else drawDemoScene(g, 1280, 720, Number($("thumbScrub").value) || 6, state.videoDuration, true);
       state.grabbedThumbCanvas = c; state.customThumbImg = null; renderThumbnail();
     }
 

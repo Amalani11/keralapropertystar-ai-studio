@@ -645,11 +645,11 @@
             <!-- Voiceover & Audio Mixer Panel -->
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold">Voiceover &amp; Audio Mixer (Preview Before Download)</span>
-                <span id="voStatusBadge" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">TTS Ready</span>
+                <span class="text-xs font-semibold">Voiceover &amp; Audio Mixer (2 Voices + Personas)</span>
+                <span id="voStatusBadge" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">Voice A Ready</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
-                <div class="sm:col-span-5">
+                <div class="sm:col-span-6">
                   <select id="voModeSelect" class="field-input py-1.5 text-xs">
                     <option value="tts" selected>Script Voice (Live Preview)</option>
                     <option value="record">Record My Voice (Embedded)</option>
@@ -657,24 +657,50 @@
                     <option value="none">No Voiceover</option>
                   </select>
                 </div>
-                <div class="sm:col-span-4">
+                <div class="sm:col-span-6">
                   <select id="voLangSelect" class="field-input py-1.5 text-xs">
-                    <option value="en-IN" selected>English (India)</option>
-                    <option value="ml-IN">Malayalam (മലയാളം)</option>
+                    <option value="en-IN" selected>English (India) Narration</option>
+                    <option value="ml-IN">Malayalam (മലയാളം) Narration</option>
                   </select>
                 </div>
-                <div class="sm:col-span-3 flex items-center gap-1">
-                  <span class="text-[var(--muted-foreground)] shrink-0">Rate</span>
-                  <input id="voRateSlider" type="range" min="0.8" max="1.3" step="0.05" value="1" class="w-full" />
-                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <label class="space-y-1">
+                  <span class="flex items-center justify-between text-[var(--muted-foreground)]">
+                    <span class="font-semibold text-[var(--foreground)]">Voice Option A (Primary)</span>
+                    <button id="useVoiceABtn" type="button" class="seg-btn px-1.5 py-0.5 rounded text-[10px] font-semibold cursor-pointer border border-[var(--border)]" data-active="true">Active</button>
+                  </span>
+                  <select id="voVoiceASelect" class="field-input py-1.5 text-xs" aria-label="Voice Option A"></select>
+                </label>
+                <label class="space-y-1">
+                  <span class="flex items-center justify-between text-[var(--muted-foreground)]">
+                    <span class="font-semibold text-[var(--foreground)]">Voice Option B (Alternate)</span>
+                    <button id="useVoiceBBtn" type="button" class="seg-btn px-1.5 py-0.5 rounded text-[10px] font-semibold cursor-pointer border border-[var(--border)]" data-active="false">Use B</button>
+                  </span>
+                  <select id="voVoiceBSelect" class="field-input py-1.5 text-xs" aria-label="Voice Option B"></select>
+                </label>
+              </div>
+              <div id="voActiveSummary" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                Active Voice: Priya — Clear Female Host (en-IN) • Warm, trustworthy lead-gen tone
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <label class="space-y-1">
+                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Speed / Rate</span><span id="voRateVal" class="font-mono">0.98×</span></span>
+                  <input id="voRateSlider" type="range" min="0.75" max="1.35" step="0.02" value="0.98" class="w-full" />
+                </label>
+                <label class="space-y-1">
+                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Voice Pitch</span><span id="voPitchVal" class="font-mono">1.08</span></span>
+                  <input id="voPitchSlider" type="range" min="0.70" max="1.35" step="0.02" value="1.08" class="w-full" />
+                </label>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button id="voRecordBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">🎙 Record Voiceover</button>
+                <button id="voTestBtn" type="button" class="btn-primary text-xs px-2.5 py-1.5">🔊 Test Voice A</button>
+                <button id="voTestBBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">🔊 Test Voice B</button>
+                <button id="voRecordBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">🎙 Record Mic</button>
                 <div class="file-hit-area btn-secondary text-xs px-2.5 py-1.5 inline-flex items-center justify-center">
                   📁 Upload MP3/WAV
                   <input id="voFileInput" type="file" accept="audio/*" class="file-hit-input" aria-label="Upload voiceover audio" />
                 </div>
-                <button id="voTestBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">🔊 Test Voice</button>
                 <button id="voClearBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">Clear</button>
               </div>
               <div class="grid grid-cols-3 gap-2.5 text-xs pt-1">
@@ -692,7 +718,7 @@
                 </label>
               </div>
               <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">
-                Tap <strong>🔊 + Voice</strong> to hear video + voiceover together before downloading. <strong>Recorded or uploaded voiceover</strong> is permanently embedded into the exported file; browser TTS plays live during preview only.
+                Compare <strong>Voice A</strong> vs <strong>Voice B</strong> before recording. <strong>Recorded or uploaded voiceover</strong> is permanently embedded into exported videos; browser TTS plays live during preview only (voices vary by phone OS).
               </p>
             </div>
 
@@ -708,7 +734,8 @@
                 </div>
                 <div class="sm:col-span-3">
                   <select id="overlayStyleSelect" class="field-input py-1.5 text-xs">
-                    <option value="classic" selected>Classic Card</option>
+                    <option value="pro" selected>Pro Lead-Gen</option>
+                    <option value="classic">Classic Card</option>
                     <option value="corner">Corner Spec</option>
                     <option value="minimal">Minimal Ticker</option>
                     <option value="centered">Centered Hook</option>
@@ -729,30 +756,34 @@
             <!-- Caption & Overlay Size Controls -->
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold">Creator Style, Highlighter &amp; Notes (Vox / Raj Shamani)</span>
+                <span class="text-xs font-semibold">Professional Lead-Gen Style &amp; Caption Design</span>
                 <button id="resetSizesBtn" type="button" class="text-xs text-[var(--primary)] underline cursor-pointer">Reset</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs items-center">
                 <div class="sm:col-span-5">
                   <select id="capStyleSelect" class="field-input py-1.5 text-xs">
-                    <option value="hybrid" selected>Vox × Raj Hybrid (Highlighter + Pop)</option>
-                    <option value="vox">Vox Highlighter (Marker Sweep)</option>
-                    <option value="raj">Raj Shamani Bold (1-2 Word Pop)</option>
-                    <option value="paper">Editorial Paper Note Card</option>
-                    <option value="classic">Classic Dark Caption Bar</option>
+                    <option value="pro" selected>Pro Lead-Gen (Clean White Card)</option>
+                    <option value="glass">Luxury Gold Glass (Dark Frosted)</option>
+                    <option value="agency">Modern Emerald Agency (High-Trust)</option>
+                    <option value="vox">Minimal Editorial Highlighter</option>
+                    <option value="raj">Bold Reels Closer (2-Word Pop)</option>
+                    <option value="hybrid">Editorial × Closer Hybrid</option>
+                    <option value="classic">Classic Broadcast Subtitle</option>
+                    <option value="paper">Documentary Paper Note</option>
                   </select>
                 </div>
                 <div class="sm:col-span-4">
                   <select id="hlColorSelect" class="field-input py-1.5 text-xs">
-                    <option value="#ffe600" selected>Marker: Vox Yellow</option>
-                    <option value="#86efac">Marker: Mint Green</option>
-                    <option value="#fca5a5">Marker: Editorial Coral</option>
-                    <option value="#7dd3fc">Marker: Sky Cyan</option>
+                    <option value="#059669" selected>Accent: Trust Emerald</option>
+                    <option value="#d97706">Accent: Luxury Gold</option>
+                    <option value="#ffe600">Accent: Editorial Yellow</option>
+                    <option value="#0284c7">Accent: Royal Sky</option>
+                    <option value="#dc2626">Accent: Urgent Red</option>
                   </select>
                 </div>
                 <div class="sm:col-span-3">
                   <label class="flex items-center gap-1.5 cursor-pointer text-xs">
-                    <input id="editorialNotesToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Vox Notes
+                    <input id="editorialNotesToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Info Cards
                   </label>
                 </div>
               </div>
@@ -939,7 +970,11 @@
               <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Enable voiceover in Malayalam">ML Voiceover</button>
               <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Show overlay reference guide">Ref guide</button>
               <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Preview with voiceover">Preview + Voice</button>
-              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Apply Vox highlighter and editorial notes">Vox style</button>
+              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Apply Pro Lead-Gen clean white style">Pro Lead-Gen</button>
+              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Apply Luxury Gold Glass style">Gold Glass</button>
+              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Switch to Voice A and preview">Voice A</button>
+              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Switch to Voice B and preview">Voice B</button>
+              <button type="button" class="ai-chip chip-btn px-2 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmd="Apply Vox highlighter and editorial notes">Editorial style</button>
             </div>
             <div id="aiChatLog" class="space-y-1.5 max-h-[160px] overflow-y-auto pr-1 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-2"></div>
             <form id="aiChatForm" class="flex gap-2">
@@ -999,9 +1034,13 @@
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div><label class="field-label" for="thumbTemplate">Template</label>
                 <select id="thumbTemplate" class="field-input">
-                  <option value="vox" selected>Vox Editorial Highlighter</option>
-                  <option value="bold">Bold Price Banner</option><option value="split">Luxury Split Card</option>
-                  <option value="minimal">Minimal Gold</option><option value="highctr">High-CTR YouTube</option>
+                  <option value="pro" selected>Pro Lead-Gen (Clean White Card)</option>
+                  <option value="glass">Luxury Gold Glass (Dark)</option>
+                  <option value="split">Luxury Split Card</option>
+                  <option value="bold">Bold Price Banner</option>
+                  <option value="minimal">Minimal Gold</option>
+                  <option value="highctr">High-CTR YouTube</option>
+                  <option value="vox">Editorial Highlighter</option>
                 </select>
               </div>
               <div><label class="field-label" for="thumbLang">Text Language</label>
@@ -1058,13 +1097,18 @@
                 </select>
               </div>
             </div>
+            <div id="scriptVoiceBadge" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+              <span>Voice: <strong id="scriptVoiceName" class="text-[var(--foreground)]">Priya — Clear Female Host</strong></span>
+              <span class="font-mono text-[10px]">Synced with Tab 2 (Voice A / B)</span>
+            </div>
             <textarea id="voiceoverOutput" rows="11" class="field-input text-xs leading-relaxed font-ml"></textarea>
             <div class="flex flex-wrap gap-2">
               <button id="regenScriptBtn" type="button" class="btn-secondary text-xs">↻ Refresh</button>
-              <button id="speakScriptBtn" type="button" class="btn-secondary text-xs">🔊 Preview</button>
+              <button id="speakScriptBtn" type="button" class="btn-primary text-xs">🔊 Preview Voice A</button>
+              <button id="speakScriptBBtn" type="button" class="btn-secondary text-xs">🔊 Preview Voice B</button>
               <button id="stopSpeakBtn" type="button" class="btn-secondary text-xs hidden">■ Stop</button>
               <button id="copyScriptBtn" type="button" class="btn-secondary text-xs">Copy</button>
-              <button id="scriptToCaptionsBtn" type="button" class="btn-primary text-xs">Send to Captions</button>
+              <button id="scriptToCaptionsBtn" type="button" class="btn-secondary text-xs">Send to Captions</button>
             </div>
           </div>
         </div>
@@ -1243,19 +1287,30 @@
     };
 
     const OVERLAY_THEMES = {
-      emerald: { primary: "#065f46", dark: "#062c22", accent: "#f59e0b", pillText: "#111827" },
-      dark:    { primary: "#18181b", dark: "#09090b", accent: "#eab308", pillText: "#111827" },
-      royal:   { primary: "#1e3a5f", dark: "#0b192c", accent: "#fbbf24", pillText: "#0f172a" },
-      coral:   { primary: "#9a3412", dark: "#431407", accent: "#fcd34d", pillText: "#111827" }
+      emerald: { primary: "#065f46", dark: "#062c22", accent: "#059669", gold: "#d97706", pillText: "#ffffff" },
+      dark:    { primary: "#18181b", dark: "#09090b", accent: "#d4af37", gold: "#eab308", pillText: "#09090b" },
+      royal:   { primary: "#1e3a5f", dark: "#0b192c", accent: "#0284c7", gold: "#f59e0b", pillText: "#ffffff" },
+      coral:   { primary: "#9a3412", dark: "#431407", accent: "#ea580c", gold: "#f59e0b", pillText: "#ffffff" }
     };
+
+    const VOICE_PERSONAS = [
+      { id: "female_host",      name: "Priya",   title: "Clear Female Host",        pitch: 1.08, rate: 0.98, gender: "female", desc: "Warm, trustworthy lead-gen tone" },
+      { id: "male_anchor",      name: "Arjun",   title: "Warm Male Anchor",         pitch: 0.92, rate: 0.96, gender: "male",   desc: "Confident real-estate presenter" },
+      { id: "luxury_narrator",  name: "Vikram",  title: "Deep Luxury Narrator",     pitch: 0.80, rate: 0.89, gender: "male",   desc: "Calm, upscale villa narration" },
+      { id: "lead_closer",      name: "Meera",   title: "Crisp Lead Closer",        pitch: 1.04, rate: 1.05, gender: "female", desc: "Direct, high-conversion CTA" },
+      { id: "kerala_guide",     name: "Ananya",  title: "Calm Kerala Guide",        pitch: 1.12, rate: 0.93, gender: "female", desc: "Soft, clear Malayalam & English" },
+      { id: "corporate_pro",    name: "Rohan",   title: "Executive Presenter",      pitch: 0.95, rate: 1.00, gender: "male",   desc: "Clean broadcast newsroom style" },
+      { id: "energetic_shorts", name: "Kiran",   title: "Energetic Shorts Host",    pitch: 1.06, rate: 1.12, gender: "male",   desc: "Fast, punchy Reels & Shorts" },
+      { id: "investor_advisor", name: "Lakshmi", title: "Property Advisor (ROI)",   pitch: 0.96, rate: 0.94, gender: "female", desc: "Authoritative investment tone" }
+    ];
 
     const GRADE_PRESETS = {
       natural:   { b: 100, c: 100, s: 100, w: 0 },
-      warm:      { b: 103, c: 106, s: 116, w: 8 },
+      warm:      { b: 103, c: 106, s: 112, w: 6 },
       raj:       { b: 94,  c: 122, s: 108, w: 6 },
-      bright:    { b: 112, c: 105, s: 110, w: 2 },
+      bright:    { b: 110, c: 105, s: 108, w: 2 },
       cinematic: { b: 96,  c: 116, s: 92,  w: 0 },
-      hdr:       { b: 102, c: 122, s: 128, w: 4 }
+      hdr:       { b: 102, c: 120, s: 122, w: 3 }
     };
 
     const PERF_CONFIG = {
@@ -1319,9 +1374,9 @@
         capSize: 1.0,
         ovSize: 1.0,
         capOffset: 0,
-        capBg: 76,
+        capBg: 88,
         gradePreset: "warm",
-        grade: { b: 103, c: 106, s: 116, w: 8 },
+        grade: { b: 103, c: 106, s: 112, w: 6 },
         theme: "emerald",
         music: "luxury",
         reframe: "blur",
@@ -1339,16 +1394,20 @@
         animKenBurns: true,
         voMode: "tts",
         voLang: "en-IN",
-        voRate: 1.0,
+        voVoiceA: "persona:female_host",
+        voVoiceB: "persona:male_anchor",
+        activeVoiceSlot: "a",
+        voRate: 0.98,
+        voPitch: 1.08,
         volOrig: 85,
         volVo: 100,
         volMusic: 35,
         customTextOn: false,
         customText: "Verified Listing • Direct Site Visit",
-        overlayStyle: "classic",
+        overlayStyle: "pro",
         refGuide: "none",
-        capStyle: "hybrid",
-        hlColor: "#ffe600",
+        capStyle: "pro",
+        hlColor: "#059669",
         editorialNotes: true,
         testImgMode: "pip"
       },
@@ -1365,9 +1424,9 @@
       ],
 
       thumb: {
-        mode: "16:9", template: "vox", lang: "both", scale: 1.0,
+        mode: "16:9", template: "pro", lang: "both", scale: 1.0,
         badge: "FOR SALE", headline: "4 BHK LUXURY VILLA",
-        subheadline: "തൃപ്പൂണിത്തുറയിൽ ആഡംബര വില്ല", showPhone: true, showId: true
+        subheadline: "തൃപ്പൂണിത്തുറയിൽ ആഡംബര വില്ല", showPhone: true, showId: true,
       },
 
       script: { lang: "en", style: "professional", format: "full" },
@@ -1576,54 +1635,108 @@
       ctx.restore();
     }
 
+    function drawCleanInfoCard(ctx, x, y, label, mainText, subText, prog, s, ovS, styleMode, accentColor) {
+      const p = Math.max(0, Math.min(1, prog));
+      const ease = Math.min(1, p * 3.8);
+      const isDark = styleMode === "glass" || styleMode === "agency";
+      ctx.save();
+      ctx.translate(x, y + (1 - ease) * 10 * s);
+      ctx.globalAlpha = ease;
+
+      ctx.font = `700 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+      const mw = ctx.measureText(mainText).width;
+      ctx.font = `500 ${11 * s * ovS}px system-ui, sans-serif`;
+      const sw = subText ? ctx.measureText(subText).width : 0;
+      const cardW = Math.max(195 * s * ovS, Math.max(mw, sw) + 34 * s);
+      const cardH = (subText ? 66 : 48) * s * ovS;
+
+      // Soft architectural elevation shadow
+      ctx.shadowColor = "rgba(15, 23, 42, 0.24)";
+      ctx.shadowBlur = 18 * s;
+      ctx.shadowOffsetY = 6 * s;
+      ctx.fillStyle = isDark ? "rgba(11, 15, 25, 0.88)" : "rgba(255, 255, 255, 0.96)";
+      roundRect(ctx, 0, 0, cardW, cardH, 10 * s);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Hairline border
+      ctx.strokeStyle = styleMode === "glass" ? "rgba(212, 175, 55, 0.65)" : (isDark ? "rgba(255,255,255,0.16)" : "rgba(15,23,42,0.08)");
+      ctx.lineWidth = 1.2 * s;
+      roundRect(ctx, 0, 0, cardW, cardH, 10 * s);
+      ctx.stroke();
+
+      // Slim vertical accent strip
+      ctx.fillStyle = styleMode === "glass" ? "#d4af37" : accentColor;
+      roundRect(ctx, 0, 10 * s * ovS, 3.5 * s, cardH - 20 * s * ovS, 2 * s);
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = styleMode === "glass" ? "#d4af37" : accentColor;
+      ctx.font = `700 ${9.5 * s * ovS}px system-ui, sans-serif`;
+      ctx.fillText(label.toUpperCase(), 14 * s, 16 * s * ovS);
+
+      ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+      ctx.font = `700 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+      ctx.fillText(mainText, 14 * s, 34 * s * ovS);
+
+      if (subText) {
+        ctx.fillStyle = isDark ? "#cbd5e1" : "#475569";
+        ctx.font = `500 ${11 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(subText, 14 * s, 52 * s * ovS);
+      }
+      ctx.restore();
+    }
+
     function drawVoxPaperNote(ctx, x, y, label, mainText, subText, prog, s, ovS, hlColor) {
+      const styleMode = state.editor.capStyle || "pro";
+      if (styleMode === "pro" || styleMode === "glass" || styleMode === "agency" || styleMode === "classic") {
+        return drawCleanInfoCard(ctx, x, y, label, mainText, subText, prog, s, ovS, styleMode, hlColor || "#059669");
+      }
       const p = Math.max(0, Math.min(1, prog));
       const ease = Math.min(1, p * 4);
       const sweep = Math.max(0, Math.min(1, (p - 0.12) * 2.4));
       ctx.save();
-      ctx.translate(x, y + (1 - ease) * 14 * s);
-      ctx.rotate(-0.022); // signature editorial tilt
+      ctx.translate(x, y + (1 - ease) * 12 * s);
       ctx.globalAlpha = ease;
 
       ctx.font = `800 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
       const mw = ctx.measureText(mainText).width;
       ctx.font = `600 ${11 * s * ovS}px system-ui, sans-serif`;
       const sw = subText ? ctx.measureText(subText).width : 0;
-      const cardW = Math.max(175 * s * ovS, Math.max(mw, sw) + 34 * s);
+      const cardW = Math.max(185 * s * ovS, Math.max(mw, sw) + 34 * s);
       const cardH = (subText ? 68 : 50) * s * ovS;
 
-      // Hard editorial ink shadow
-      ctx.fillStyle = "rgba(0,0,0,0.52)";
-      ctx.fillRect(5 * s, 6 * s, cardW, cardH);
+      ctx.shadowColor = "rgba(0,0,0,0.32)";
+      ctx.shadowBlur = 14 * s;
+      ctx.shadowOffsetY = 4 * s;
+      ctx.fillStyle = "#faf8f3";
+      roundRect(ctx, 0, 0, cardW, cardH, 8 * s);
+      ctx.fill();
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = "rgba(24,24,27,0.2)";
+      ctx.lineWidth = 1.2 * s;
+      ctx.stroke();
 
-      // Warm newsprint paper background
-      ctx.fillStyle = "#f7f3e6";
-      ctx.fillRect(0, 0, cardW, cardH);
-      ctx.strokeStyle = "#18181b";
-      ctx.lineWidth = 2 * s;
-      ctx.strokeRect(0, 0, cardW, cardH);
-
-      // Left red documentary accent tab
       ctx.fillStyle = "#dc2626";
-      ctx.fillRect(0, 0, 5 * s, cardH);
+      ctx.fillRect(0, 0, 4 * s, cardH);
 
-      // Label (small caps editorial tag)
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#dc2626";
-      ctx.font = `800 ${10 * s * ovS}px monospace`;
+      ctx.fillStyle = "#b91c1c";
+      ctx.font = `700 ${9.5 * s * ovS}px monospace`;
       ctx.fillText(label.toUpperCase(), 14 * s, 14 * s * ovS);
 
-      // Animated Vox marker sweep behind main text
       drawVoxHighlightSweep(ctx, 13 * s, 23 * s * ovS, mw + 6 * s, 20 * s * ovS, sweep, hlColor);
 
-      // Crisp dark ink main text
-      ctx.fillStyle = "#111111";
+      ctx.fillStyle = "#111827";
       ctx.font = `800 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
       ctx.fillText(mainText, 14 * s, 33 * s * ovS);
 
       if (subText) {
-        ctx.fillStyle = "#3f3f46";
+        ctx.fillStyle = "#475569";
         ctx.font = `600 ${11 * s * ovS}px system-ui, sans-serif`;
         ctx.fillText(subText, 14 * s, 53 * s * ovS);
       }
@@ -1634,17 +1747,20 @@
     function drawBrollCutaway(ctx, w, h, item, localProg, isShort, s, ovS) {
       const th = OVERLAY_THEMES[state.editor.theme] || OVERLAY_THEMES.emerald;
       const pr = state.property;
-      const isVox = state.editor.capStyle === "vox" || state.editor.capStyle === "paper";
-      const hl = state.editor.hlColor || "#ffe600";
+      const cs = state.editor.capStyle || "pro";
+      const isProLight = cs === "pro";
+      const isGlass = cs === "glass";
+      const isVox = cs === "vox" || cs === "paper";
+      const hl = state.editor.hlColor || "#059669";
       const ease = Math.min(1, localProg / 0.16, (1 - localProg) / 0.16);
-      const slideY = state.videoMeta.animStyle === "slide" ? (1 - ease) * 32 * s : 0;
-      const popS = state.videoMeta.animStyle === "pop" ? 0.92 + 0.08 * ease : 1;
+      const slideY = state.videoMeta.animStyle === "slide" ? (1 - ease) * 24 * s : 0;
+      const popS = state.videoMeta.animStyle === "pop" ? 0.94 + 0.06 * ease : 1;
       const sweepP = Math.min(1, localProg / 0.35);
 
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, ease));
       if (item.kind === "image" && item.img) {
-        const kb = state.editor.animKenBurns ? (1.0 + localProg * 0.1) : 1.0;
+        const kb = state.editor.animKenBurns ? (1.0 + localProg * 0.09) : 1.0;
         const iw = item.img.width, ih = item.img.height;
         const iA = iw / ih, cA = w / h;
         let dw = w, dh = h;
@@ -1654,44 +1770,48 @@
         ctx.drawImage(item.img, (w - dw) / 2, (h - dh) / 2, dw, dh);
         ctx.filter = "none";
 
-        // B-roll label (Vox paper marker tag or dark pill)
         const lbl = `${item.label || "PROPERTY VIEW"}`.toUpperCase();
-        if (isVox) {
-          drawVoxPaperNote(ctx, 20 * s, (isShort ? 120 : 76) * s + slideY, "B-ROLL VIEW", lbl, pr.locality, Math.min(1, localProg * 2), s, ovS, hl);
-        } else {
-          ctx.fillStyle = th.dark + "dd";
-          ctx.font = `700 ${15 * s * ovS}px system-ui, sans-serif`;
-          const lw = ctx.measureText(lbl).width + 32 * s;
-          roundRect(ctx, 20 * s, (isShort ? 120 : 76) * s + slideY, lw, 34 * s * ovS, 17 * s);
-          ctx.fill();
-          ctx.fillStyle = th.accent;
-          ctx.textBaseline = "middle";
-          ctx.fillText("📷 " + lbl, 33 * s, (isShort ? 120 : 76) * s + slideY + 17 * s * ovS);
-        }
+        drawVoxPaperNote(ctx, 20 * s, (isShort ? 120 : 76) * s + slideY, "FEATURED VIEW", lbl, pr.locality, Math.min(1, localProg * 2), s, ovS, hl);
       } else {
-        // Animated Procedural Real Estate Entity Card (Vox Paper Editorial Board vs Dark Theme)
-        if (isVox) {
-          ctx.fillStyle = "#f4efe2";
+        if (isProLight) {
+          ctx.fillStyle = "#f8fafc";
           ctx.fillRect(0, 0, w, h);
-          // Subtle editorial dot grid
-          ctx.fillStyle = "rgba(24,24,27,0.1)";
+          const gr = ctx.createLinearGradient(0, 0, w, h);
+          gr.addColorStop(0, "rgba(5,150,105,0.06)");
+          gr.addColorStop(1, "rgba(217,119,6,0.05)");
+          ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(15,23,42,0.08)";
+          ctx.lineWidth = 1.5 * s;
+          roundRect(ctx, 18 * s, 18 * s, w - 36 * s, h - 36 * s, 14 * s);
+          ctx.stroke();
+        } else if (isGlass) {
+          const gr = ctx.createLinearGradient(0, 0, w, h);
+          gr.addColorStop(0, "#0b1120");
+          gr.addColorStop(1, "#111827");
+          ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "rgba(212,175,55,0.45)";
+          ctx.lineWidth = 1.5 * s;
+          roundRect(ctx, 20 * s, 20 * s, w - 40 * s, h - 40 * s, 14 * s);
+          ctx.stroke();
+        } else if (isVox) {
+          ctx.fillStyle = "#f7f4ec";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(24,24,27,0.08)";
           const step = Math.round(30 * s);
           for (let gx = step; gx < w; gx += step) {
             for (let gy = step; gy < h; gy += step) {
               ctx.fillRect(gx, gy, 2, 2);
             }
           }
-          // Thin ink frame
-          ctx.strokeStyle = "#18181b";
-          ctx.lineWidth = 4 * s;
+          ctx.strokeStyle = "rgba(24,24,27,0.2)";
+          ctx.lineWidth = 2 * s;
           ctx.strokeRect(18 * s, 18 * s, w - 36 * s, h - 36 * s);
         } else {
-          ctx.fillStyle = th.dark + "f0";
+          ctx.fillStyle = th.dark + "f4";
           ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = th.accent + "25";
-          ctx.lineWidth = 2 * s;
-          ctx.beginPath();
-          ctx.arc(w / 2, h / 2, (120 + localProg * 180) * s, 0, Math.PI * 2);
+          ctx.strokeStyle = th.accent + "30";
+          ctx.lineWidth = 1.5 * s;
+          roundRect(ctx, 18 * s, 18 * s, w - 36 * s, h - 36 * s, 14 * s);
           ctx.stroke();
         }
 
@@ -1701,146 +1821,165 @@
         ctx.textBaseline = "middle";
 
         if (item.cardType === "specs") {
-          const hdr = `PROPERTY SNAPSHOT • ${pr.id}`;
-          ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
+          const hdr = `PROPERTY OVERVIEW  •  ${pr.id}`;
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const hw = ctx.measureText(hdr).width + 24 * s;
             drawVoxHighlightSweep(ctx, -hw / 2, -124 * s, hw, 28 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
+            ctx.fillStyle = "#111827";
           } else {
-            ctx.fillStyle = th.accent;
+            ctx.fillStyle = isGlass ? "#d4af37" : (isProLight ? hl : "#34d399");
           }
-          ctx.fillText(hdr, 0, -110 * s);
+          ctx.fillText(hdr, 0, -108 * s);
           const stats = pr.type === "plot"
             ? [[`${pr.cents || 0}`, "CENTS"], [`${Math.round(Number(pr.cents || 0) * 435.6)}`, "SQ.FT."], [priceShort(), "PRICE"]]
             : [[`${pr.bhk}`, "CONFIG"], [`${pr.sqft || 0}`, "SQ.FT."], [`${pr.cents || 0}`, "CENTS"]];
-          const gap = isShort ? 145 * s : 210 * s;
+          const gap = isShort ? 148 * s : 212 * s;
           stats.forEach((st, i) => {
             const x = (i - 1) * gap;
-            const cw = (isShort ? 124 : 176) * s, ch = 124 * s;
-            if (isVox) {
-              ctx.fillStyle = "rgba(0,0,0,0.18)";
-              ctx.fillRect(x - cw / 2 + 5 * s, -62 * s + 6 * s, cw, ch);
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(x - cw / 2, -62 * s, cw, ch);
-              ctx.strokeStyle = "#18181b"; ctx.lineWidth = 3 * s;
-              ctx.strokeRect(x - cw / 2, -62 * s, cw, ch);
-              drawVoxHighlightSweep(ctx, x - cw / 2 + 12 * s, 14 * s, cw - 24 * s, 26 * s, sweepP, hl);
-              ctx.fillStyle = "#111111";
-              ctx.font = `900 ${(isShort ? 28 : 34) * s * ovS}px system-ui, sans-serif`;
-              ctx.fillText(st[0], x, -16 * s);
-              ctx.fillStyle = "#111111";
-              ctx.font = `800 ${13 * s * ovS}px monospace`;
-              ctx.fillText(st[1], x, 27 * s);
-            } else {
-              ctx.fillStyle = th.primary;
-              roundRect(ctx, x - cw / 2, -62 * s, cw, ch, 16 * s);
-              ctx.fill();
-              ctx.strokeStyle = th.accent; ctx.lineWidth = 2.5 * s; ctx.stroke();
-              ctx.fillStyle = "#ffffff";
-              ctx.font = `900 ${(isShort ? 28 : 34) * s * ovS}px system-ui, sans-serif`;
+            const cw = (isShort ? 130 : 184) * s, ch = 120 * s;
+            ctx.save();
+            if (isProLight) {
+              ctx.shadowColor = "rgba(15,23,42,0.1)"; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 6 * s;
+              ctx.fillStyle = "#ffffff"; roundRect(ctx, x - cw / 2, -60 * s, cw, ch, 12 * s); ctx.fill();
+              ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+              ctx.strokeStyle = "rgba(15,23,42,0.08)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+              ctx.fillStyle = hl; ctx.fillRect(x - cw / 2 + 24 * s, -60 * s, cw - 48 * s, 3 * s);
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `800 ${(isShort ? 26 : 32) * s * ovS}px system-ui, sans-serif`;
               ctx.fillText(st[0], x, -12 * s);
-              ctx.fillStyle = th.accent;
-              ctx.font = `700 ${13 * s * ovS}px system-ui, sans-serif`;
-              ctx.fillText(st[1], x, 30 * s);
+              ctx.fillStyle = "#64748b";
+              ctx.font = `700 ${11.5 * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[1], x, 28 * s);
+            } else if (isGlass) {
+              ctx.fillStyle = "rgba(255,255,255,0.06)"; roundRect(ctx, x - cw / 2, -60 * s, cw, ch, 12 * s); ctx.fill();
+              ctx.strokeStyle = "rgba(212,175,55,0.5)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = `800 ${(isShort ? 26 : 32) * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[0], x, -12 * s);
+              ctx.fillStyle = "#d4af37";
+              ctx.font = `700 ${11.5 * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[1], x, 28 * s);
+            } else if (isVox) {
+              ctx.shadowColor = "rgba(0,0,0,0.12)"; ctx.shadowBlur = 12 * s; ctx.shadowOffsetY = 4 * s;
+              ctx.fillStyle = "#ffffff"; roundRect(ctx, x - cw / 2, -60 * s, cw, ch, 8 * s); ctx.fill();
+              ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+              ctx.strokeStyle = "#18181b"; ctx.lineWidth = 1.5 * s; ctx.stroke();
+              drawVoxHighlightSweep(ctx, x - cw / 2 + 12 * s, 14 * s, cw - 24 * s, 24 * s, sweepP, hl);
+              ctx.fillStyle = "#111827";
+              ctx.font = `900 ${(isShort ? 27 : 33) * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[0], x, -15 * s);
+              ctx.fillStyle = "#111827";
+              ctx.font = `800 ${12 * s * ovS}px monospace`;
+              ctx.fillText(st[1], x, 26 * s);
+            } else {
+              ctx.fillStyle = th.primary; roundRect(ctx, x - cw / 2, -60 * s, cw, ch, 12 * s); ctx.fill();
+              ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+              ctx.fillStyle = "#ffffff";
+              ctx.font = `800 ${(isShort ? 26 : 32) * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[0], x, -12 * s);
+              ctx.fillStyle = "#fde68a";
+              ctx.font = `700 ${11.5 * s * ovS}px system-ui, sans-serif`;
+              ctx.fillText(st[1], x, 28 * s);
             }
+            ctx.restore();
           });
-          ctx.fillStyle = isVox ? "#27272a" : "#e2e8f0";
-          ctx.font = `700 ${16 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillStyle = (isVox || isProLight) ? "#334155" : "#e2e8f0";
+          ctx.font = `600 ${15 * s * ovS}px system-ui, sans-serif`;
           ctx.fillText(`${pr.facing} Facing  •  ${pr.road}  •  ${pr.furnishing}`, 0, 96 * s);
         } else if (item.cardType === "map") {
-          const mHdr = "📍 PRIME KERALA LOCATION";
-          ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
+          const mHdr = "PRIME KERALA LOCATION";
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const mw = ctx.measureText(mHdr).width + 24 * s;
-            drawVoxHighlightSweep(ctx, -mw / 2, -112 * s, mw, 28 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
-          } else ctx.fillStyle = th.accent;
+            drawVoxHighlightSweep(ctx, -mw / 2, -112 * s, mw, 26 * s * ovS, sweepP, hl);
+            ctx.fillStyle = "#111827";
+          } else ctx.fillStyle = isGlass ? "#d4af37" : (isProLight ? hl : "#34d399");
           ctx.fillText(mHdr, 0, -96 * s);
-          const pulse = 1 + Math.sin(localProg * Math.PI * 6) * 0.14;
-          ctx.fillStyle = "#dc2626";
+          const pulse = 1 + Math.sin(localProg * Math.PI * 6) * 0.1;
+          ctx.fillStyle = isProLight ? hl : "#dc2626";
           ctx.beginPath(); ctx.arc(0, -18 * s, 26 * s * pulse, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = isVox ? "#111111" : "#ffffff"; ctx.lineWidth = 2.5 * s; ctx.stroke();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5 * s; ctx.stroke();
           ctx.fillStyle = "#ffffff";
-          ctx.font = `900 ${22 * s}px system-ui, sans-serif`;
+          ctx.font = `900 ${20 * s}px system-ui, sans-serif`;
           ctx.fillText("📍", 0, -17 * s);
           const locTxt = `${pr.locality}, ${pr.district}`;
-          ctx.font = `900 ${(isShort ? 30 : 34) * s * ovS}px system-ui, sans-serif`;
+          ctx.font = `800 ${(isShort ? 28 : 34) * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const lw = ctx.measureText(locTxt).width + 24 * s;
             drawVoxHighlightSweep(ctx, -lw / 2, 22 * s, lw, 40 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
-          } else ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = "#111827";
+          } else ctx.fillStyle = isProLight ? "#0f172a" : "#ffffff";
           ctx.fillText(locTxt, 0, 42 * s);
-          ctx.fillStyle = isVox ? "#27272a" : "#cbd5e1";
-          ctx.font = `700 ${16 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillStyle = (isVox || isProLight) ? "#475569" : "#cbd5e1";
+          ctx.font = `600 ${15 * s * ovS}px system-ui, sans-serif`;
           wrapLines(ctx, pr.nearby, w * 0.78, 2).forEach((ln, i) => ctx.fillText(ln, 0, (82 + i * 24) * s));
         } else if (item.cardType === "plan") {
-          // Architectural Floor / Plot Plan Blueprint Card
           const pHdr = pr.type === "plot" ? "PLOT LAYOUT & DIMENSIONS" : "FLOOR PLAN & AREA LAYOUT";
-          ctx.font = `900 ${18 * s * ovS}px system-ui, sans-serif`;
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const pw = ctx.measureText(pHdr).width + 24 * s;
             drawVoxHighlightSweep(ctx, -pw / 2, -134 * s, pw, 26 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
-          } else ctx.fillStyle = th.accent;
+            ctx.fillStyle = "#111827";
+          } else ctx.fillStyle = isGlass ? "#d4af37" : (isProLight ? hl : "#34d399");
           ctx.fillText(pHdr, 0, -121 * s);
 
-          const bw = (isShort ? 260 : 390) * s, bh = (isShort ? 175 : 155) * s;
+          const bw = (isShort ? 270 : 400) * s, bh = (isShort ? 175 : 155) * s;
           ctx.save();
-          ctx.fillStyle = isVox ? "#ffffff" : "rgba(15,23,42,0.75)";
-          ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-          ctx.strokeStyle = isVox ? "#111111" : th.accent;
-          ctx.lineWidth = 3 * s;
-          ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
-          // Interior room/plot lines
-          ctx.lineWidth = 1.6 * s;
+          if (isProLight) { ctx.shadowColor = "rgba(15,23,42,0.12)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 6 * s; }
+          ctx.fillStyle = (isVox || isProLight) ? "#ffffff" : "rgba(15,23,42,0.82)";
+          roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 10 * s);
+          ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = isGlass ? "#d4af37" : (isProLight ? hl : (isVox ? "#111827" : th.accent));
+          ctx.lineWidth = 2 * s;
+          roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 10 * s);
+          ctx.stroke();
+          ctx.lineWidth = 1.4 * s;
           if (pr.type === "plot") {
             ctx.setLineDash([7 * s, 5 * s]);
             ctx.strokeRect(-bw * 0.42, -bh * 0.36, bw * 0.84, bh * 0.72);
             ctx.setLineDash([]);
-            ctx.fillStyle = isVox ? "#111111" : "#ffffff";
-            ctx.font = `900 ${(isShort ? 26 : 30) * s * ovS}px system-ui, sans-serif`;
+            ctx.fillStyle = (isVox || isProLight) ? "#0f172a" : "#ffffff";
+            ctx.font = `800 ${(isShort ? 26 : 30) * s * ovS}px system-ui, sans-serif`;
             ctx.fillText(`${pr.cents || 0} CENTS`, 0, -8 * s);
-            ctx.fillStyle = "#dc2626";
+            ctx.fillStyle = isGlass ? "#d4af37" : hl;
             ctx.font = `700 ${14 * s * ovS}px monospace`;
             ctx.fillText(`≈ ${Math.round(Number(pr.cents || 0) * 435.6).toLocaleString()} SQ.FT.`, 0, 22 * s);
           } else {
             ctx.beginPath();
-            ctx.moveTo(0, -bh / 2); ctx.lineTo(0, bh / 2);
-            ctx.moveTo(-bw / 2, 0); ctx.lineTo(bw / 2, 0);
+            ctx.moveTo(0, -bh / 2 + 12 * s); ctx.lineTo(0, bh / 2 - 12 * s);
+            ctx.moveTo(-bw / 2 + 12 * s, 0); ctx.lineTo(bw / 2 - 12 * s, 0);
             ctx.stroke();
-            ctx.fillStyle = isVox ? "#111111" : "#ffffff";
-            ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
+            ctx.fillStyle = (isVox || isProLight) ? "#0f172a" : "#f8fafc";
+            ctx.font = `700 ${13 * s * ovS}px system-ui, sans-serif`;
             ctx.fillText("LIVING & HALL", -bw * 0.25, -bh * 0.25);
             ctx.fillText("KITCHEN", bw * 0.25, -bh * 0.25);
             ctx.fillText(pr.bhk || "BEDROOMS", -bw * 0.25, bh * 0.25);
             ctx.fillText(pr.baths || "BATHS", bw * 0.25, bh * 0.25);
           }
-          // Road strip bottom
-          ctx.fillStyle = "#334155";
-          ctx.fillRect(-bw / 2, bh / 2 + 8 * s, bw, 22 * s);
-          ctx.fillStyle = "#fef3c7";
-          ctx.font = `700 ${11 * s * ovS}px monospace`;
-          ctx.fillText(`ROAD: ${pr.road || "TAR ROAD"}  •  ${pr.facing.toUpperCase()} FACING`, 0, bh / 2 + 19 * s);
-          // Compass badge top-right
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath(); ctx.arc(bw / 2 - 20 * s, -bh / 2 + 20 * s, 14 * s, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#ffffff"; ctx.font = `900 ${11 * s}px monospace`;
+          ctx.fillStyle = "#1e293b";
+          roundRect(ctx, -bw / 2, bh / 2 + 8 * s, bw, 24 * s, 6 * s);
+          ctx.fill();
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `600 ${11 * s * ovS}px monospace`;
+          ctx.fillText(`ROAD: ${pr.road || "TAR ROAD"}  •  ${pr.facing.toUpperCase()} FACING`, 0, bh / 2 + 20 * s);
+          ctx.fillStyle = isGlass ? "#d4af37" : hl;
+          ctx.beginPath(); ctx.arc(bw / 2 - 20 * s, -bh / 2 + 20 * s, 13 * s, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = isGlass ? "#0f172a" : "#ffffff"; ctx.font = `800 ${11 * s}px system-ui, sans-serif`;
           ctx.fillText((pr.facing || "E")[0].toUpperCase(), bw / 2 - 20 * s, -bh / 2 + 20 * s);
           ctx.restore();
-          ctx.fillStyle = isVox ? "#27272a" : "#e2e8f0";
-          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`${pr.sqft ? pr.sqft + " sq.ft. built-up • " : ""}${pr.cents || 0} cent land • ID ${pr.id}`, 0, bh / 2 + 48 * s);
+          ctx.fillStyle = (isVox || isProLight) ? "#334155" : "#e2e8f0";
+          ctx.font = `600 ${14 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`${pr.sqft ? pr.sqft + " sq.ft. built-up  •  " : ""}${pr.cents || 0} cent land  •  ID ${pr.id}`, 0, bh / 2 + 52 * s);
         } else if (item.cardType === "sqft") {
-          // Sq.Ft., Cent & Rate Breakdown Card
-          const sHdr = "SQ.FT. AREA & PRICE BREAKDOWN";
-          ctx.font = `900 ${18 * s * ovS}px system-ui, sans-serif`;
+          const sHdr = "AREA & PRICE BREAKDOWN";
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const sw = ctx.measureText(sHdr).width + 24 * s;
             drawVoxHighlightSweep(ctx, -sw / 2, -124 * s, sw, 26 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
-          } else ctx.fillStyle = th.accent;
+            ctx.fillStyle = "#111827";
+          } else ctx.fillStyle = isGlass ? "#d4af37" : (isProLight ? hl : "#34d399");
           ctx.fillText(sHdr, 0, -110 * s);
           const totalLandSqft = pr.cents ? Math.round(Number(pr.cents) * 435.6) : 0;
           const totalRs = pr.priceUnit === "Crore" ? Number(pr.price || 0) * 10000000 : pr.priceUnit === "Lakhs" ? Number(pr.price || 0) * 100000 : 0;
@@ -1852,58 +1991,67 @@
             ["PRICE", priceDisplay("en")],
             [pr.type === "plot" ? "RATE / CENT" : "RATE / SQ.FT.", pr.type === "plot" && perCent ? `≈ ₹${perCent} L / Cent` : perSqft ? `≈ ₹${perSqft.toLocaleString()} / sq.ft.` : pr.priceUnit]
           ];
-          const rw = (isShort ? 310 : 440) * s, rh = 38 * s;
+          const rw = (isShort ? 320 : 460) * s, rh = 38 * s;
           rows.forEach((r, i) => {
             const ry = -62 * s + i * (rh + 10 * s);
-            ctx.fillStyle = isVox ? "#ffffff" : th.primary;
-            ctx.fillRect(-rw / 2, ry, rw, rh);
-            ctx.strokeStyle = isVox ? "#18181b" : th.accent; ctx.lineWidth = 2 * s;
-            ctx.strokeRect(-rw / 2, ry, rw, rh);
-            ctx.fillStyle = isVox ? hl : th.accent;
-            ctx.fillRect(-rw / 2, ry, 118 * s, rh);
-            ctx.textAlign = "center"; ctx.fillStyle = "#111111";
-            ctx.font = `800 ${11 * s * ovS}px monospace`;
-            ctx.fillText(r[0], -rw / 2 + 59 * s, ry + rh / 2);
-            ctx.textAlign = "left"; ctx.fillStyle = isVox ? "#111111" : "#ffffff";
-            ctx.font = `800 ${14 * s * ovS}px system-ui, sans-serif`;
-            ctx.fillText(r[1], -rw / 2 + 132 * s, ry + rh / 2);
+            ctx.fillStyle = (isVox || isProLight) ? "#ffffff" : (isGlass ? "rgba(255,255,255,0.06)" : th.primary);
+            roundRect(ctx, -rw / 2, ry, rw, rh, 8 * s); ctx.fill();
+            ctx.strokeStyle = isGlass ? "rgba(212,175,55,0.45)" : (isProLight ? "rgba(15,23,42,0.1)" : (isVox ? "#18181b" : "rgba(255,255,255,0.18)"));
+            ctx.lineWidth = 1.2 * s;
+            roundRect(ctx, -rw / 2, ry, rw, rh, 8 * s); ctx.stroke();
+            ctx.fillStyle = isGlass ? "#d4af37" : (isVox ? hl : (isProLight ? hl : th.accent));
+            roundRect(ctx, -rw / 2, ry, 122 * s, rh, 8 * s); ctx.fill();
+            ctx.textAlign = "center";
+            ctx.fillStyle = (isGlass || isVox) ? "#0f172a" : "#ffffff";
+            ctx.font = `700 ${11 * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText(r[0], -rw / 2 + 61 * s, ry + rh / 2);
+            ctx.textAlign = "left";
+            ctx.fillStyle = (isVox || isProLight) ? "#0f172a" : "#f8fafc";
+            ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText(r[1], -rw / 2 + 136 * s, ry + rh / 2);
           });
           ctx.textAlign = "center";
         } else {
           const aHdr = "KEY AMENITIES & HIGHLIGHTS";
-          ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
           if (isVox) {
             const aw = ctx.measureText(aHdr).width + 24 * s;
-            drawVoxHighlightSweep(ctx, -aw / 2, -122 * s, aw, 28 * s * ovS, sweepP, hl);
-            ctx.fillStyle = "#111111";
-          } else ctx.fillStyle = th.accent;
+            drawVoxHighlightSweep(ctx, -aw / 2, -122 * s, aw, 26 * s * ovS, sweepP, hl);
+            ctx.fillStyle = "#111827";
+          } else ctx.fillStyle = isGlass ? "#d4af37" : (isProLight ? hl : "#34d399");
           ctx.fillText(aHdr, 0, -108 * s);
           const list = pr.amenities.slice(0, 6);
           const cols = isShort ? 2 : 3;
-          const cw = (isShort ? 195 : 225) * s, ch = 54 * s;
+          const cw = (isShort ? 200 : 230) * s, ch = 52 * s;
           list.forEach((a, i) => {
             const col = i % cols, row = Math.floor(i / cols);
             const x = (col - (cols - 1) / 2) * (cw + 16 * s);
             const y = -40 * s + row * (ch + 16 * s);
-            if (isVox) {
-              ctx.fillStyle = "rgba(0,0,0,0.16)";
-              ctx.fillRect(x - cw / 2 + 4 * s, y - ch / 2 + 5 * s, cw, ch);
-              ctx.fillStyle = "#ffffff";
-              ctx.fillRect(x - cw / 2, y - ch / 2, cw, ch);
-              ctx.strokeStyle = "#18181b"; ctx.lineWidth = 2.5 * s;
-              ctx.strokeRect(x - cw / 2, y - ch / 2, cw, ch);
-              ctx.fillStyle = hl;
-              ctx.fillRect(x - cw / 2, y - ch / 2, 7 * s, ch);
-              ctx.fillStyle = "#111111";
+            ctx.save();
+            if (isProLight) {
+              ctx.shadowColor = "rgba(15,23,42,0.08)"; ctx.shadowBlur = 12 * s; ctx.shadowOffsetY = 4 * s;
+              ctx.fillStyle = "#ffffff"; roundRect(ctx, x - cw / 2, y - ch / 2, cw, ch, 10 * s); ctx.fill();
+              ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+              ctx.strokeStyle = "rgba(15,23,42,0.08)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+              ctx.fillStyle = hl; roundRect(ctx, x - cw / 2, y - ch / 2 + 10 * s, 4 * s, ch - 20 * s, 2 * s); ctx.fill();
+              ctx.fillStyle = "#0f172a";
+            } else if (isGlass) {
+              ctx.fillStyle = "rgba(255,255,255,0.06)"; roundRect(ctx, x - cw / 2, y - ch / 2, cw, ch, 10 * s); ctx.fill();
+              ctx.strokeStyle = "rgba(212,175,55,0.45)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+              ctx.fillStyle = "#f8fafc";
+            } else if (isVox) {
+              ctx.fillStyle = "#ffffff"; roundRect(ctx, x - cw / 2, y - ch / 2, cw, ch, 8 * s); ctx.fill();
+              ctx.strokeStyle = "#18181b"; ctx.lineWidth = 1.5 * s; ctx.stroke();
+              ctx.fillStyle = hl; ctx.fillRect(x - cw / 2, y - ch / 2, 5 * s, ch);
+              ctx.fillStyle = "#111827";
             } else {
-              ctx.fillStyle = th.primary;
-              roundRect(ctx, x - cw / 2, y - ch / 2, cw, ch, 12 * s);
-              ctx.fill();
-              ctx.strokeStyle = th.accent + "99"; ctx.lineWidth = 1.5 * s; ctx.stroke();
+              ctx.fillStyle = th.primary; roundRect(ctx, x - cw / 2, y - ch / 2, cw, ch, 10 * s); ctx.fill();
+              ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
               ctx.fillStyle = "#ffffff";
             }
-            ctx.font = `700 ${(isShort ? 14 : 15) * s * ovS}px system-ui, sans-serif`;
-            ctx.fillText(`${AMENITY_ICON[a] || "✅"} ${a}`, x, y);
+            ctx.font = `600 ${(isShort ? 13.5 : 14.5) * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText(`${AMENITY_ICON[a] || "✓"} ${a}`, x, y);
+            ctx.restore();
           });
         }
       }
@@ -2116,111 +2264,181 @@
         ctx.restore();
       }
 
-      // 4. Intro Hook Card
+      // 4. Intro Hook Card (Clean Pro / Gold Glass / Agency / Editorial)
+      const isProStyle = ed.capStyle === "pro";
+      const isGlassStyle = ed.capStyle === "glass";
+      const isAgencyStyle = ed.capStyle === "agency";
+      const accent = ed.hlColor || th.accent || "#059669";
       if (isIntro) {
         const a = Math.min(1, t / 0.3, (3.6 - t) / 0.4);
         ctx.save(); ctx.globalAlpha = Math.max(0, a);
-        const cw = isShort ? w * 0.88 : w * 0.64, ch = isShort ? 180 * s * ovS : 148 * s * ovS;
+        const cw = isShort ? w * 0.88 : w * 0.64, ch = isShort ? 176 * s * ovS : 148 * s * ovS;
         const cx = (w - cw) / 2, cy = isShort ? h * 0.2 : h * 0.28;
-        ctx.fillStyle = th.dark + "ea"; roundRect(ctx, cx, cy, cw, ch, 16 * s); ctx.fill();
-        ctx.strokeStyle = th.accent; ctx.lineWidth = 3 * s; ctx.stroke();
+        ctx.shadowColor = "rgba(15,23,42,0.28)"; ctx.shadowBlur = 24 * s; ctx.shadowOffsetY = 10 * s;
+        if (isProStyle) {
+          ctx.fillStyle = "rgba(255,255,255,0.96)"; roundRect(ctx, cx, cy, cw, ch, 14 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = "rgba(15,23,42,0.08)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+          ctx.fillStyle = accent; roundRect(ctx, cx + cw * 0.3, cy, cw * 0.4, 4 * s, 2 * s); ctx.fill();
+        } else if (isGlassStyle) {
+          ctx.fillStyle = "rgba(11,15,25,0.88)"; roundRect(ctx, cx, cy, cw, ch, 14 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = "rgba(212,175,55,0.7)"; ctx.lineWidth = 1.5 * s; ctx.stroke();
+        } else {
+          ctx.fillStyle = th.dark + "f0"; roundRect(ctx, cx, cy, cw, ch, 14 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = isAgencyStyle ? accent : "rgba(255,255,255,0.2)"; ctx.lineWidth = 2 * s; ctx.stroke();
+        }
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillStyle = th.accent;
-        const pill = ed.captionLang === "ml" ? "വില്പനയ്ക്ക്" : "FOR SALE";
-        ctx.font = `800 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        const pill = ed.captionLang === "ml" ? "വെരിഫൈഡ് • വില്പനയ്ക്ക്" : "VERIFIED LISTING • FOR SALE";
+        ctx.font = `700 ${11.5 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         const pw = ctx.measureText(pill).width + 28 * s;
-        roundRect(ctx, w / 2 - pw / 2, cy - 14 * s, pw, 28 * s, 14 * s); ctx.fill();
-        ctx.fillStyle = th.pillText; ctx.fillText(pill, w / 2, cy);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `800 ${(isShort ? 28 : 26) * s * ovS}px system-ui, sans-serif`;
-        wrapLines(ctx, pr.title, cw - 30 * s, 2).forEach((ln, i) => ctx.fillText(ln, w / 2, cy + (44 + i * 30) * s * ovS));
-        ctx.fillStyle = th.accent;
-        ctx.font = `700 ${(isShort ? 20 : 18) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
+        roundRect(ctx, w / 2 - pw / 2, cy - 13 * s, pw, 26 * s, 13 * s); ctx.fill();
+        ctx.fillStyle = isGlassStyle ? "#0f172a" : "#ffffff";
+        ctx.fillText(pill, w / 2, cy);
+        ctx.fillStyle = isProStyle ? "#0f172a" : "#ffffff";
+        ctx.font = `800 ${(isShort ? 26 : 25) * s * ovS}px system-ui, sans-serif`;
+        wrapLines(ctx, pr.title, cw - 36 * s, 2).forEach((ln, i) => ctx.fillText(ln, w / 2, cy + (44 + i * 29) * s * ovS));
+        ctx.fillStyle = isGlassStyle ? "#d4af37" : (isProStyle ? accent : "#34d399");
+        ctx.font = `700 ${(isShort ? 19 : 17.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         ctx.fillText(`${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}  •  ${priceShort()}`, w / 2, cy + ch - 46 * s * ovS);
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = `600 ${14 * s * ovS}px system-ui, sans-serif`;
-        ctx.fillText(`📍 ${pr.locality}, ${pr.district}${pr.showIdOnVideo ? " • " + pr.id : ""}`, w / 2, cy + ch - 20 * s * ovS);
+        ctx.fillStyle = isProStyle ? "#475569" : "#cbd5e1";
+        ctx.font = `600 ${13 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(`📍 ${pr.locality}, ${pr.district}${pr.showIdOnVideo ? "  •  ID: " + pr.id : ""}`, w / 2, cy + ch - 21 * s * ovS);
         ctx.restore();
       }
 
-      // 5. Outro CTA Card
+      // 5. Outro CTA Card (Clean High-Converting Lead Capture)
       if (isOutro) {
         const a = Math.min(1, (t - (dur - 4)) / 0.35);
         ctx.save(); ctx.globalAlpha = Math.max(0, a);
-        ctx.fillStyle = th.dark + "f0"; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = th.accent; ctx.lineWidth = 4 * s;
-        roundRect(ctx, 24 * s, 24 * s, w - 48 * s, h - 48 * s, 18 * s); ctx.stroke();
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        if (isProStyle) { bgGrad.addColorStop(0, "#0b192c"); bgGrad.addColorStop(1, "#064e3b"); }
+        else if (isGlassStyle) { bgGrad.addColorStop(0, "#09090b"); bgGrad.addColorStop(1, "#18181b"); }
+        else { bgGrad.addColorStop(0, th.dark); bgGrad.addColorStop(1, "#09090b"); }
+        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = isGlassStyle ? "rgba(212,175,55,0.65)" : "rgba(255,255,255,0.18)";
+        ctx.lineWidth = 1.8 * s;
+        roundRect(ctx, 26 * s, 26 * s, w - 52 * s, h - 52 * s, 16 * s); ctx.stroke();
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillStyle = th.accent;
-        ctx.font = `700 ${19 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-        ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിന് വിളിക്കൂ / വാട്സാപ്പ്" : "CALL / WHATSAPP FOR SITE VISIT", w / 2, h * 0.27);
-        ctx.fillStyle = "#ffffff"; ctx.font = `900 ${46 * s * ovS}px monospace`;
-        ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.41);
-        ctx.fillStyle = "#e2e8f0"; ctx.font = `800 ${32 * s * ovS}px monospace`;
-        ctx.fillText(fmtPhone(state.brand.phone2), w / 2, h * 0.51);
-        ctx.fillStyle = th.accent; roundRect(ctx, w * 0.2, h * 0.61, w * 0.6, 46 * s * ovS, 23 * s); ctx.fill();
-        ctx.fillStyle = th.pillText; ctx.font = `800 ${19 * s * ovS}px system-ui, sans-serif`;
-        ctx.fillText(`${state.brand.website}${pr.showIdOnVideo ? " • " + pr.id : ""}`, w / 2, h * 0.61 + 23 * s * ovS);
-        ctx.fillStyle = "#cbd5e1"; ctx.font = `600 ${15 * s * ovS}px system-ui, sans-serif`;
-        ctx.fillText("📍 Google Maps link & full details in description", w / 2, h * 0.79);
+        ctx.fillStyle = isGlassStyle ? "#d4af37" : "#34d399";
+        ctx.font = `700 ${16 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "BOOK YOUR PRIVATE SITE VISIT TODAY", w / 2, h * 0.25);
+        ctx.fillStyle = "#ffffff"; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.40);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${28 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(`Alt: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.50);
+        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
+        roundRect(ctx, w * 0.18, h * 0.60, w * 0.64, 46 * s * ovS, 23 * s); ctx.fill();
+        ctx.fillStyle = isGlassStyle ? "#0f172a" : "#ffffff";
+        ctx.font = `700 ${16.5 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(`WhatsApp "${pr.id}"  •  ${state.brand.website}`, w / 2, h * 0.60 + 23 * s * ovS);
+        ctx.fillStyle = "#94a3b8"; ctx.font = `500 ${14 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText("📍 Google Maps link, Sq.Ft. details & brochure in description", w / 2, h * 0.78);
         ctx.restore();
       }
 
-      // 6. Lower-Third Property Card with Overlay Style Presets & Pulse Price Badge
+      // 6. Lower-Third Property Card (Pro Lead-Gen / Gold Glass / Agency / Presets)
       if (ed.showLowerThird && !isIntro && !isOutro) {
-        const style = ed.overlayStyle || "classic";
+        const style = ed.overlayStyle || "pro";
         const pad = 16 * s;
         ctx.save();
-        if (style === "corner") {
-          const cw = Math.min(w * 0.62, 340 * s * ovS), ch = 82 * s * ovS;
-          const cx = pad, cy = h - ch - (isShort ? 26 : 18) * s;
-          ctx.fillStyle = th.dark + "e6"; roundRect(ctx, cx, cy, cw, ch, 12 * s); ctx.fill();
-          ctx.strokeStyle = th.accent; ctx.lineWidth = 2 * s; ctx.stroke();
-          ctx.textAlign = "left"; ctx.textBaseline = "middle";
-          ctx.fillStyle = th.accent; ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`${priceShort()}  •  ${pr.id}`, cx + 14 * s, cy + ch * 0.3);
-          ctx.fillStyle = "#fff"; ctx.font = `700 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-          ctx.fillText(areaSummary(ed.captionLang === "ml" ? "ml" : "en"), cx + 14 * s, cy + ch * 0.6);
-          ctx.fillStyle = "#cbd5e1"; ctx.font = `600 ${12 * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`📍 ${pr.locality}`, cx + 14 * s, cy + ch * 0.84);
-        } else if (style === "minimal") {
-          const bh = 38 * s * ovS, by = h - bh - 12 * s;
-          ctx.fillStyle = th.dark + "dd"; ctx.fillRect(0, by, w, bh);
-          ctx.fillStyle = th.accent; ctx.fillRect(0, by, w, 3 * s);
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillStyle = "#fff"; ctx.font = `700 ${(isShort ? 13 : 14) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-          ctx.fillText(`${pr.id}  •  ${priceShort()}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}  •  ${pr.locality}  •  📞 ${fmtPhone(state.brand.phone1)}`, w / 2, by + bh / 2 + 1);
-        } else if (style === "centered") {
-          const cw = w * 0.78, ch = 56 * s * ovS, cx = (w - cw) / 2, cy = h - ch - (isShort ? 36 : 22) * s;
-          ctx.fillStyle = th.dark + "e0"; roundRect(ctx, cx, cy, cw, ch, 28 * s); ctx.fill();
-          ctx.strokeStyle = th.accent; ctx.lineWidth = 2.5 * s; ctx.stroke();
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillStyle = "#fff"; ctx.font = `800 ${(isShort ? 16 : 18) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-          ctx.fillText(`${priceShort()}  |  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}  |  📞 ${fmtPhone(state.brand.phone1)}`, w / 2, cy + ch / 2);
-        } else {
-          const barH = (isShort ? 108 : 74) * s * ovS;
+        if (style === "pro" || isProStyle && style === "classic") {
+          const barH = (isShort ? 104 : 74) * s * ovS;
           const barY = h - barH - (isShort ? 22 : 16) * s;
-          ctx.fillStyle = th.dark + "e6"; roundRect(ctx, pad, barY, w - pad * 2, barH, 11 * s); ctx.fill();
-          ctx.fillStyle = th.accent; roundRect(ctx, pad, barY, 6 * s, barH, 3 * s); ctx.fill();
+          ctx.shadowColor = "rgba(15,23,42,0.28)"; ctx.shadowBlur = 20 * s; ctx.shadowOffsetY = 6 * s;
+          ctx.fillStyle = "rgba(255,255,255,0.97)";
+          roundRect(ctx, pad, barY, w - pad * 2, barH, 12 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.fillStyle = accent;
+          roundRect(ctx, pad, barY + 12 * s, 4.5 * s, barH - 24 * s, 2.5 * s); ctx.fill();
 
           ctx.textAlign = "left"; ctx.textBaseline = "middle";
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `800 ${(isShort ? 18 : 17) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-          ctx.fillText(isShort ? areaSummary(ed.captionLang === "ml" ? "ml" : "en") : `${pr.title} • ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}`, pad + 18 * s, barY + barH * 0.32);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `800 ${(isShort ? 17.5 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(isShort ? areaSummary(ed.captionLang === "ml" ? "ml" : "en") : `${pr.title}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}`, pad + 18 * s, barY + barH * 0.34);
 
-          ctx.fillStyle = "#cbd5e1";
-          ctx.font = `600 ${(isShort ? 14 : 13) * s * ovS}px system-ui, sans-serif`;
-          ctx.fillText(`📍 ${pr.locality} • 📞 ${fmtPhone(state.brand.phone1)} / ${fmtPhone(state.brand.phone2)}`, pad + 18 * s, barY + barH * 0.69);
+          ctx.fillStyle = "#475569";
+          ctx.font = `600 ${(isShort ? 13 : 12.5) * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`📍 ${pr.locality}  •  Book Visit: ${fmtPhone(state.brand.phone1)}${pr.showIdOnVideo ? "  •  " + pr.id : ""}`, pad + 18 * s, barY + barH * 0.69);
 
           const pTxt = priceShort();
-          const pulse = ed.animPulsePrice ? (1 + Math.sin(t * 4.5) * 0.04) : 1;
+          const pulse = ed.animPulsePrice ? (1 + Math.sin(t * 3.8) * 0.025) : 1;
           ctx.save();
-          ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
-          const pw = ctx.measureText(pTxt).width + 24 * s, ph = 40 * s * ovS;
-          const px = w - pad - pw / 2 - 12 * s, py = barY + (isShort ? 28 * s : barH / 2);
+          ctx.font = `800 ${18 * s * ovS}px system-ui, sans-serif`;
+          const pw = ctx.measureText(pTxt).width + 26 * s, ph = 38 * s * ovS;
+          const px = w - pad - pw / 2 - 12 * s, py = barY + (isShort ? 27 * s : barH / 2);
           ctx.translate(px, py); ctx.scale(pulse, pulse);
-          ctx.fillStyle = th.accent; roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 9 * s); ctx.fill();
-          ctx.fillStyle = th.pillText; ctx.textAlign = "center"; ctx.fillText(pTxt, 0, 1);
+          ctx.fillStyle = accent; roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 9 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.fillText(pTxt, 0, 1);
+          ctx.restore();
+        } else if (isGlassStyle && style !== "minimal" && style !== "centered" && style !== "corner") {
+          const barH = (isShort ? 104 : 74) * s * ovS;
+          const barY = h - barH - (isShort ? 22 : 16) * s;
+          ctx.fillStyle = "rgba(11,15,25,0.88)";
+          roundRect(ctx, pad, barY, w - pad * 2, barH, 12 * s); ctx.fill();
+          ctx.strokeStyle = "rgba(212,175,55,0.65)"; ctx.lineWidth = 1.3 * s; ctx.stroke();
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `700 ${(isShort ? 17.5 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(isShort ? areaSummary(ed.captionLang === "ml" ? "ml" : "en") : `${pr.title}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}`, pad + 18 * s, barY + barH * 0.34);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = `500 ${(isShort ? 13 : 12.5) * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`📍 ${pr.locality}  •  Call / WA: ${fmtPhone(state.brand.phone1)}  •  ${pr.id}`, pad + 18 * s, barY + barH * 0.69);
+          const pTxt = priceShort();
+          ctx.font = `800 ${18 * s * ovS}px system-ui, sans-serif`;
+          const pw = ctx.measureText(pTxt).width + 26 * s, ph = 38 * s * ovS;
+          const px = w - pad - pw - 12 * s, py = barY + (isShort ? 8 * s : (barH - ph) / 2);
+          ctx.fillStyle = "#d4af37"; roundRect(ctx, px, py, pw, ph, 8 * s); ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.textAlign = "center"; ctx.fillText(pTxt, px + pw / 2, py + ph / 2 + 1);
+        } else if (style === "corner") {
+          const cw = Math.min(w * 0.62, 340 * s * ovS), ch = 80 * s * ovS;
+          const cx = pad, cy = h - ch - (isShort ? 26 : 18) * s;
+          ctx.fillStyle = "rgba(11,15,25,0.9)"; roundRect(ctx, cx, cy, cw, ch, 10 * s); ctx.fill();
+          ctx.strokeStyle = isGlassStyle ? "rgba(212,175,55,0.65)" : accent; ctx.lineWidth = 1.5 * s; ctx.stroke();
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = isGlassStyle ? "#d4af37" : "#34d399"; ctx.font = `800 ${18 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`${priceShort()}  •  ${pr.id}`, cx + 14 * s, cy + ch * 0.3);
+          ctx.fillStyle = "#fff"; ctx.font = `700 ${13.5 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(areaSummary(ed.captionLang === "ml" ? "ml" : "en"), cx + 14 * s, cy + ch * 0.6);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = `500 ${12 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`📍 ${pr.locality}`, cx + 14 * s, cy + ch * 0.84);
+        } else if (style === "minimal") {
+          const bh = 36 * s * ovS, by = h - bh - 12 * s;
+          ctx.fillStyle = "rgba(11,15,25,0.88)"; ctx.fillRect(0, by, w, bh);
+          ctx.fillStyle = accent; ctx.fillRect(0, by, w, 2.5 * s);
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fff"; ctx.font = `600 ${(isShort ? 12.5 : 13.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(`${pr.id}  •  ${priceShort()}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}  •  ${pr.locality}  •  WA: ${fmtPhone(state.brand.phone1)}`, w / 2, by + bh / 2 + 1);
+        } else if (style === "centered") {
+          const cw = w * 0.78, ch = 52 * s * ovS, cx = (w - cw) / 2, cy = h - ch - (isShort ? 36 : 22) * s;
+          ctx.fillStyle = "rgba(11,15,25,0.88)"; roundRect(ctx, cx, cy, cw, ch, 26 * s); ctx.fill();
+          ctx.strokeStyle = isGlassStyle ? "#d4af37" : accent; ctx.lineWidth = 1.5 * s; ctx.stroke();
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fff"; ctx.font = `700 ${(isShort ? 15 : 17) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(`${priceShort()}  |  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}  |  Call ${fmtPhone(state.brand.phone1)}`, w / 2, cy + ch / 2);
+        } else {
+          const barH = (isShort ? 104 : 74) * s * ovS;
+          const barY = h - barH - (isShort ? 22 : 16) * s;
+          ctx.fillStyle = th.dark + "ee"; roundRect(ctx, pad, barY, w - pad * 2, barH, 11 * s); ctx.fill();
+          ctx.fillStyle = accent; roundRect(ctx, pad, barY, 5 * s, barH, 3 * s); ctx.fill();
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `800 ${(isShort ? 17.5 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(isShort ? areaSummary(ed.captionLang === "ml" ? "ml" : "en") : `${pr.title}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}`, pad + 18 * s, barY + barH * 0.34);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = `600 ${(isShort ? 13 : 12.5) * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`📍 ${pr.locality}  •  Call / WA: ${fmtPhone(state.brand.phone1)} / ${fmtPhone(state.brand.phone2)}`, pad + 18 * s, barY + barH * 0.69);
+          const pTxt = priceShort();
+          const pulse = ed.animPulsePrice ? (1 + Math.sin(t * 4.0) * 0.03) : 1;
+          ctx.save();
+          ctx.font = `800 ${18 * s * ovS}px system-ui, sans-serif`;
+          const pw = ctx.measureText(pTxt).width + 24 * s, ph = 38 * s * ovS;
+          const px = w - pad - pw / 2 - 12 * s, py = barY + (isShort ? 27 * s : barH / 2);
+          ctx.translate(px, py); ctx.scale(pulse, pulse);
+          ctx.fillStyle = accent; roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 9 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.fillText(pTxt, 0, 1);
           ctx.restore();
         }
         ctx.restore();
@@ -2230,51 +2448,40 @@
       if (ed.customTextOn && (ed.customText || "").trim() && !isOutro) {
         ctx.save();
         const txt = ed.customText.trim();
-        const isVoxStyle = ed.capStyle === "vox" || ed.capStyle === "paper";
-        const hl = ed.hlColor || "#ffe600";
-        ctx.font = `800 ${(isShort ? 20 : 18) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        ctx.font = `700 ${(isShort ? 18 : 16) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         const tw = Math.min(w * 0.86, ctx.measureText(txt).width + 32 * s);
-        const thH = 34 * s * ovS;
+        const thH = 32 * s * ovS;
         const bx = (w - tw) / 2, by = isShort ? h * 0.14 : 62 * s * ovS;
-        if (isVoxStyle) {
-          ctx.translate(w / 2, by + thH / 2);
-          ctx.rotate(-0.012);
-          ctx.fillStyle = "rgba(0,0,0,0.45)";
-          ctx.fillRect(-tw / 2 + 4 * s, -thH / 2 + 4 * s, tw, thH);
-          ctx.fillStyle = hl;
-          ctx.fillRect(-tw / 2, -thH / 2, tw, thH);
-          ctx.strokeStyle = "#111111"; ctx.lineWidth = 2 * s;
-          ctx.strokeRect(-tw / 2, -thH / 2, tw, thH);
-          ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(txt, 0, 1);
-        } else {
-          ctx.fillStyle = th.accent;
-          roundRect(ctx, bx, by, tw, thH, 17 * s); ctx.fill();
-          ctx.fillStyle = th.pillText; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(txt, w / 2, by + thH / 2);
-        }
+        ctx.shadowColor = "rgba(15,23,42,0.22)"; ctx.shadowBlur = 12 * s; ctx.shadowOffsetY = 4 * s;
+        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isGlassStyle ? "rgba(11,15,25,0.9)" : accent);
+        roundRect(ctx, bx, by, tw, thH, 16 * s); ctx.fill();
+        ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        if (isGlassStyle) { ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 1.2 * s; ctx.stroke(); }
+        ctx.fillStyle = isProStyle ? "#0f172a" : (isGlassStyle ? "#d4af37" : "#ffffff");
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, w / 2, by + thH / 2 + 0.5);
         ctx.restore();
       }
 
-      // 6c. Vox-Style Editorial Paper Notes (Documentary Fact Callouts)
+      // 6c. Clean Architectural Info Cards / Editorial Fact Callouts
       if (ed.editorialNotes && !isIntro && !isOutro) {
         const notes = [
-          { lbl: "LISTING NOTE", main: `${pr.id} • ${priceShort()}`, sub: pr.negotiable ? "Price Negotiable" : "Verified Asking Price" },
-          { lbl: "AREA FACT", main: areaSummary(ed.captionLang === "ml" ? "ml" : "en"), sub: pr.cents ? `${Math.round(Number(pr.cents) * 435.6).toLocaleString()} sq.ft. total land` : pr.road },
-          { lbl: "LOCATION NOTE", main: `${pr.locality}`, sub: (pr.nearby || "").split("•")[0]?.trim() || pr.district }
+          { lbl: "VERIFIED LISTING", main: `${pr.id} • ${priceShort()}`, sub: pr.negotiable ? "Direct Owner • Negotiable" : "Clear Title • Verified Price" },
+          { lbl: "PROPERTY AREA", main: areaSummary(ed.captionLang === "ml" ? "ml" : "en"), sub: pr.cents ? `${Math.round(Number(pr.cents) * 435.6).toLocaleString()} sq.ft. total land` : pr.road },
+          { lbl: "PRIME LOCATION", main: `${pr.locality}`, sub: (pr.nearby || "").split("•")[0]?.trim() || pr.district }
         ];
         const cycle = 7.5;
         const idx = Math.floor((t - 3.6) / cycle);
         const within = (t - 3.6) - idx * cycle;
         if (idx >= 0 && within >= 0 && within <= 4.4) {
           const note = notes[idx % notes.length];
-          const nx = isShort ? 20 * s : w - 258 * s * ovS;
+          const nx = isShort ? 20 * s : w - 262 * s * ovS;
           const ny = isShort ? 148 * s * ovS : 62 * s * ovS;
-          drawVoxPaperNote(ctx, nx, ny, note.lbl, note.main, note.sub, within / 1.4, s, ovS, ed.hlColor || "#ffe600");
+          drawVoxPaperNote(ctx, nx, ny, note.lbl, note.main, note.sub, within / 1.4, s, ovS, accent);
         }
       }
 
-      // 7. Adjustable Captions (Vox Highlighter / Paper Note Card / Classic Dark Bar)
+      // 7. Adjustable Captions (Pro Lead-Gen / Luxury Glass / Agency / Editorial / Closer / Classic)
       if (ed.captionLang !== "off" && !isOutro) {
         const cue = state.captions.find(c => t >= c.start && t < c.end);
         if (cue) {
@@ -2287,35 +2494,76 @@
           }
           if (items.length) {
             ctx.save();
-            const capStyle = ed.capStyle || "hybrid";
-            const hl = ed.hlColor || "#ffe600";
+            const capStyle = ed.capStyle || "pro";
+            const hl = ed.hlColor || "#059669";
             const cueAge = Math.max(0, t - cue.start);
-            const popIn = cueAge < 0.24 ? (0.84 + 0.22 * Math.sin((cueAge / 0.24) * Math.PI * 0.7)) : 1.0;
+            const popIn = cueAge < 0.2 ? (0.94 + 0.06 * (cueAge / 0.2)) : 1.0;
             const cueProg = Math.max(0, Math.min(1, cueAge / Math.min(0.9, Math.max(0.35, cue.end - cue.start))));
             const maxW = w * 0.88, rendered = [];
             items.forEach(it => {
-              const fSize = (isShort ? 25 : 20) * s * capS;
-              ctx.font = `${capStyle === "classic" ? 700 : 800} ${fSize}px ${it.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
-              wrapLines(ctx, it.txt, maxW - 32 * s, 2).forEach(l => rendered.push({ l, fSize, ml: it.ml }));
+              const fSize = (isShort ? 23.5 : 19) * s * capS;
+              ctx.font = `700 ${fSize}px ${it.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+              wrapLines(ctx, it.txt, maxW - 36 * s, 2).forEach(l => rendered.push({ l, fSize, ml: it.ml }));
             });
-            const lh = (isShort ? 34 : 29) * s * capS;
-            const boxH = rendered.length * lh + 18 * s;
+            const lh = (isShort ? 33 : 28) * s * capS;
+            const boxH = rendered.length * lh + 20 * s;
             let widest = 0;
             rendered.forEach(r => {
-              ctx.font = `${capStyle === "classic" ? 700 : 800} ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+              ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
               widest = Math.max(widest, ctx.measureText(r.l).width);
             });
-            const boxW = Math.min(maxW, widest + 38 * s);
+            const boxW = Math.min(maxW, widest + 42 * s);
             const bx = (w - boxW) / 2;
-            const by = h - (isShort ? 148 : 102) * s * ovS - ed.capOffset * s - boxH;
+            const by = h - (isShort ? 146 : 102) * s * ovS - ed.capOffset * s - boxH;
             if (capStyle !== "raj" && popIn !== 1.0) {
               ctx.translate(w / 2, by + boxH / 2);
               ctx.scale(popIn, popIn);
               ctx.translate(-w / 2, -(by + boxH / 2));
             }
 
-            if (capStyle === "raj") {
-              // Signature Raj Shamani Shorts rhythm: 1-2 words at a time, small white italic + BIG RED / GOLD key word!
+            if (capStyle === "pro") {
+              if (ed.capBg > 0) {
+                ctx.shadowColor = "rgba(15,23,42,0.22)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 5 * s;
+                ctx.fillStyle = `rgba(255,255,255,${Math.min(0.98, Math.max(0.75, ed.capBg / 100))})`;
+                roundRect(ctx, bx, by, boxW, boxH, 12 * s); ctx.fill();
+                ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+                ctx.strokeStyle = "rgba(15,23,42,0.08)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+                ctx.fillStyle = hl;
+                roundRect(ctx, bx + 16 * s, by + boxH - 4 * s, Math.max(24 * s, (boxW - 32 * s) * Math.max(0.18, cueProg)), 3 * s, 2 * s);
+                ctx.fill();
+              }
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              rendered.forEach((r, i) => {
+                ctx.font = `${r.ml ? 700 : 700} ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.fillStyle = (r.ml && ed.captionLang === "both") ? hl : "#0f172a";
+                ctx.fillText(r.l, w / 2, by + 10 * s + lh * i + lh / 2 - 1);
+              });
+            } else if (capStyle === "glass") {
+              if (ed.capBg > 0) {
+                ctx.fillStyle = `rgba(11,15,25,${Math.max(0.72, ed.capBg / 100)})`;
+                roundRect(ctx, bx, by, boxW, boxH, 12 * s); ctx.fill();
+                ctx.strokeStyle = "rgba(212,175,55,0.65)"; ctx.lineWidth = 1.3 * s; ctx.stroke();
+              }
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              rendered.forEach((r, i) => {
+                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.fillStyle = (r.ml && ed.captionLang === "both") ? "#d4af37" : "#f8fafc";
+                ctx.fillText(r.l, w / 2, by + 10 * s + lh * i + lh / 2);
+              });
+            } else if (capStyle === "agency") {
+              if (ed.capBg > 0) {
+                ctx.fillStyle = `rgba(6,44,34,${Math.max(0.78, ed.capBg / 100)})`;
+                roundRect(ctx, bx, by, boxW, boxH, 10 * s); ctx.fill();
+                ctx.fillStyle = "#d97706";
+                roundRect(ctx, bx, by + 8 * s, 4 * s, boxH - 16 * s, 2 * s); ctx.fill();
+              }
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              rendered.forEach((r, i) => {
+                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.fillStyle = (r.ml && ed.captionLang === "both") ? "#fde68a" : "#ffffff";
+                ctx.fillText(r.l, w / 2, by + 10 * s + lh * i + lh / 2);
+              });
+            } else if (capStyle === "raj") {
               const baseTxt = ed.captionLang === "ml" ? (cue.ml || cue.en) : (cue.en || cue.ml);
               const words = String(baseTxt || "").trim().split(/\s+/).filter(Boolean);
               const chunkCount = Math.max(1, Math.ceil(words.length / 2));
@@ -2324,48 +2572,42 @@
               const w1 = words[ci * 2] || "";
               const w2 = words[ci * 2 + 1] || "";
               const isKey = /₹|\d|cr|lakh|cent|sq|bhk|sale|metro|id|വില്പന|സെന്റ്|വില/i.test(w2 || w1);
-              const pop = 0.92 + 0.08 * Math.min(1, ((cProg * chunkCount) % 1) * 5);
+              const pop = 0.94 + 0.06 * Math.min(1, ((cProg * chunkCount) % 1) * 5);
               ctx.save();
               ctx.translate(w / 2, h - (isShort ? 185 : 132) * s * ovS - ed.capOffset * s);
               ctx.scale(pop, pop);
               ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
               if (w1 && w2) {
-                ctx.font = `italic 600 ${(isShort ? 26 : 22) * s * capS}px Georgia, "Noto Sans Malayalam", serif`;
-                ctx.fillStyle = "rgba(255,255,255,0.94)";
-                ctx.strokeStyle = "rgba(0,0,0,0.85)"; ctx.lineWidth = 4 * s;
-                ctx.strokeText(w1, 0, -24 * s * capS);
+                ctx.font = `600 ${(isShort ? 24 : 20) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+                ctx.fillStyle = "rgba(255,255,255,0.96)";
                 ctx.fillText(w1, 0, -24 * s * capS);
-                ctx.font = `900 ${(isShort ? 44 : 38) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-                ctx.fillStyle = isKey ? "#ef4444" : (ed.hlColor || "#ffe600");
-                ctx.strokeStyle = "#000000"; ctx.lineWidth = 6 * s;
-                ctx.strokeText(w2.toUpperCase(), 0, 14 * s * capS);
-                ctx.fillText(w2.toUpperCase(), 0, 14 * s * capS);
+                ctx.font = `900 ${(isShort ? 42 : 36) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+                ctx.fillStyle = isKey ? "#fbbf24" : "#ffffff";
+                ctx.fillText(w2.toUpperCase(), 0, 12 * s * capS);
               } else {
                 const only = (w1 || w2).toUpperCase();
-                ctx.font = `900 ${(isShort ? 46 : 38) * s * capS}px Georgia, "Noto Sans Malayalam", serif`;
-                ctx.fillStyle = isKey ? "#ef4444" : "#ffffff";
-                ctx.strokeStyle = "#000000"; ctx.lineWidth = 6 * s;
-                ctx.strokeText(only, 0, 0); ctx.fillText(only, 0, 0);
+                ctx.font = `900 ${(isShort ? 44 : 36) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+                ctx.fillStyle = isKey ? "#fbbf24" : "#ffffff";
+                ctx.fillText(only, 0, 0);
               }
-              if (ed.captionLang === "both" && cue.ml && ed.captionLang !== "en") {
-                ctx.font = `700 ${(isShort ? 18 : 16) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-                ctx.fillStyle = ed.hlColor || "#ffe600";
-                ctx.strokeText(cue.ml.slice(0, 40), 0, 48 * s * capS);
-                ctx.fillText(cue.ml.slice(0, 40), 0, 48 * s * capS);
+              if (ed.captionLang === "both" && cue.ml) {
+                ctx.font = `700 ${(isShort ? 17 : 15) * s * capS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+                ctx.fillStyle = "#fde68a";
+                ctx.fillText(cue.ml.slice(0, 42), 0, 46 * s * capS);
               }
               ctx.restore();
             } else if (capStyle === "hybrid") {
-              // Vox × Raj Hybrid: dark editorial ink strip + active-word golden marker sweep + red impact numbers
               if (ed.capBg > 0) {
-                ctx.fillStyle = `rgba(10,10,12,${Math.max(0.66, ed.capBg / 100)})`;
-                ctx.fillRect(bx, by, boxW, boxH);
-                ctx.fillStyle = "#ef4444";
-                ctx.fillRect(bx, by, 5 * s, boxH);
+                ctx.fillStyle = `rgba(11,15,25,${Math.max(0.7, ed.capBg / 100)})`;
+                roundRect(ctx, bx, by, boxW, boxH, 10 * s); ctx.fill();
+                ctx.fillStyle = hl;
+                ctx.fillRect(bx, by + 8 * s, 4 * s, boxH - 16 * s);
               }
               ctx.textAlign = "left"; ctx.textBaseline = "middle";
               rendered.forEach((r, i) => {
-                ctx.font = `900 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
-                const ly = by + 9 * s + lh * i + lh / 2;
+                ctx.font = `800 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                const ly = by + 10 * s + lh * i + lh / 2;
                 const words = r.l.split(/\s+/);
                 const fullW = ctx.measureText(r.l).width;
                 let wx = w / 2 - fullW / 2;
@@ -2375,51 +2617,45 @@
                   const cleanW = ctx.measureText(wd).width;
                   const isPrice = /₹|\d|cr|lakh|cent|bhk|sqft/i.test(wd);
                   if (wi === activeIdx) {
-                    drawVoxHighlightSweep(ctx, wx - 4 * s, ly - r.fSize * 0.56, cleanW + 8 * s, r.fSize * 1.12, 1, isPrice ? "#ef4444" : hl);
-                    ctx.fillStyle = isPrice ? "#ffffff" : "#111111";
+                    drawVoxHighlightSweep(ctx, wx - 4 * s, ly - r.fSize * 0.54, cleanW + 8 * s, r.fSize * 1.1, 1, isPrice ? "#d97706" : hl);
+                    ctx.fillStyle = "#ffffff";
                   } else {
-                    ctx.fillStyle = isPrice ? hl : "#ffffff";
+                    ctx.fillStyle = isPrice ? "#fde68a" : "#ffffff";
                   }
                   ctx.fillText(wd, wx, ly);
                   wx += ww;
                 });
               });
             } else if (capStyle === "paper") {
-              ctx.translate(w / 2, by + boxH / 2);
-              ctx.rotate(-0.011);
-              ctx.fillStyle = "rgba(0,0,0,0.48)";
-              ctx.fillRect(-boxW / 2 + 5 * s, -boxH / 2 + 6 * s, boxW, boxH);
-              ctx.fillStyle = "#f7f3e6";
-              ctx.fillRect(-boxW / 2, -boxH / 2, boxW, boxH);
-              ctx.strokeStyle = "#18181b"; ctx.lineWidth = 2.5 * s;
-              ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
-              ctx.fillStyle = "#dc2626";
-              ctx.fillRect(-boxW / 2, -boxH / 2, 6 * s, boxH);
+              ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
+              ctx.fillStyle = "#faf8f3";
+              roundRect(ctx, bx, by, boxW, boxH, 8 * s); ctx.fill();
+              ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+              ctx.fillStyle = "#dc2626"; ctx.fillRect(bx, by, 5 * s, boxH);
               ctx.textAlign = "center"; ctx.textBaseline = "middle";
               rendered.forEach((r, i) => {
-                ctx.font = `800 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
                 const rw = ctx.measureText(r.l).width;
-                const ly = -boxH / 2 + 9 * s + lh * i + lh / 2;
-                drawVoxHighlightSweep(ctx, -rw / 2 - 4 * s, ly - r.fSize * 0.56, rw + 8 * s, r.fSize * 1.12, cueProg, hl);
-                ctx.fillStyle = "#111111";
-                ctx.fillText(r.l, 0, ly);
+                const ly = by + 10 * s + lh * i + lh / 2;
+                drawVoxHighlightSweep(ctx, w / 2 - rw / 2 - 4 * s, ly - r.fSize * 0.54, rw + 8 * s, r.fSize * 1.1, cueProg, "#fef08a");
+                ctx.fillStyle = "#111827";
+                ctx.fillText(r.l, w / 2, ly);
               });
             } else if (capStyle === "vox") {
               if (ed.capBg > 0) {
-                ctx.fillStyle = `rgba(17,17,17,${Math.max(0.55, ed.capBg / 100)})`;
-                ctx.fillRect(bx, by, boxW, boxH);
-                ctx.fillStyle = hl;
-                ctx.fillRect(bx, by, 5 * s, boxH);
+                ctx.fillStyle = `rgba(17,24,39,${Math.max(0.62, ed.capBg / 100)})`;
+                roundRect(ctx, bx, by, boxW, boxH, 8 * s); ctx.fill();
+                ctx.fillStyle = hl; ctx.fillRect(bx, by, 4 * s, boxH);
               }
               ctx.textAlign = "center"; ctx.textBaseline = "middle";
               rendered.forEach((r, i) => {
-                ctx.font = `800 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
                 const rw = ctx.measureText(r.l).width;
-                const ly = by + 9 * s + lh * i + lh / 2;
+                const ly = by + 10 * s + lh * i + lh / 2;
                 const sweepTarget = r.ml && ed.captionLang === "both" ? Math.min(1, Math.max(0, (cueProg - 0.15) * 1.2)) : cueProg;
                 if (i === 0 || ed.captionLang === "both") {
-                  drawVoxHighlightSweep(ctx, w / 2 - rw / 2 - 6 * s, ly - r.fSize * 0.58, rw + 12 * s, r.fSize * 1.16, sweepTarget, hl);
-                  ctx.fillStyle = "#111111";
+                  drawVoxHighlightSweep(ctx, w / 2 - rw / 2 - 6 * s, ly - r.fSize * 0.56, rw + 12 * s, r.fSize * 1.12, sweepTarget, "#fef08a");
+                  ctx.fillStyle = "#111827";
                 } else {
                   ctx.fillStyle = "#ffffff";
                 }
@@ -2432,10 +2668,10 @@
               }
               ctx.textAlign = "center"; ctx.textBaseline = "middle";
               rendered.forEach((r, i) => {
-                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
-                ctx.fillStyle = (r.ml && ed.captionLang === "both") ? th.accent : "#ffffff";
-                if (ed.capBg < 35) { ctx.strokeStyle = "rgba(0,0,0,0.85)"; ctx.lineWidth = 3 * s; ctx.strokeText(r.l, w / 2, by + 9 * s + lh * i + lh / 2); }
-                ctx.fillText(r.l, w / 2, by + 9 * s + lh * i + lh / 2);
+                ctx.font = `600 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.fillStyle = (r.ml && ed.captionLang === "both") ? "#fde68a" : "#ffffff";
+                if (ed.capBg < 35) { ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.lineWidth = 2.5 * s; ctx.strokeText(r.l, w / 2, by + 10 * s + lh * i + lh / 2); }
+                ctx.fillText(r.l, w / 2, by + 10 * s + lh * i + lh / 2);
               });
             }
             ctx.restore();
@@ -2489,128 +2725,192 @@
       } else drawDemoScene(tCtx, w, h, Number($("thumbScrub").value) || 6, state.videoDuration || DEMO_DURATION);
       tCtx.filter = "none";
 
+      const isProThumb = tb.template === "pro";
+      const isGlassThumb = tb.template === "glass";
       const isVoxThumb = tb.template === "vox";
-      const hl = state.editor.hlColor || "#ffe600";
-      if (isVoxThumb) {
-        // Light documentary vignette + subtle crisp black frame
-        tCtx.fillStyle = "rgba(0,0,0,0.22)"; tCtx.fillRect(0, 0, w, h);
-        const g = tCtx.createLinearGradient(0, h * 0.42, 0, h);
-        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(17,17,17,0.82)");
-        tCtx.fillStyle = g; tCtx.fillRect(0, h * 0.42, w, h * 0.58);
-        tCtx.strokeStyle = "#111111"; tCtx.lineWidth = 14; tCtx.strokeRect(7, 7, w - 14, h - 14);
-        tCtx.strokeStyle = hl; tCtx.lineWidth = 4; tCtx.strokeRect(16, 16, w - 32, h - 32);
-      } else if (tb.template === "split" && !isShort) {
-        const g = tCtx.createLinearGradient(0, 0, w * 0.65, 0);
-        g.addColorStop(0, th.dark + "f5"); g.addColorStop(0.75, th.dark + "dd"); g.addColorStop(1, "rgba(0,0,0,0)");
-        tCtx.fillStyle = g; tCtx.fillRect(0, 0, w * 0.72, h);
-        tCtx.strokeStyle = th.accent; tCtx.lineWidth = 10; tCtx.strokeRect(5, 5, w - 10, h - 10);
-      } else if (tb.template === "highctr") {
-        tCtx.fillStyle = "rgba(0,0,0,0.34)"; tCtx.fillRect(0, 0, w, h);
-        tCtx.fillStyle = th.primary + "e6";
-        tCtx.beginPath(); tCtx.moveTo(0, h * 0.56); tCtx.lineTo(w, h * 0.42); tCtx.lineTo(w, h); tCtx.lineTo(0, h); tCtx.closePath(); tCtx.fill();
-        tCtx.strokeStyle = th.accent; tCtx.lineWidth = 10; tCtx.strokeRect(5, 5, w - 10, h - 10);
-      } else {
-        const g = tCtx.createLinearGradient(0, h * 0.3, 0, h);
-        g.addColorStop(0, "rgba(0,0,0,0.08)"); g.addColorStop(1, "rgba(0,0,0,0.82)");
+      const hl = state.editor.hlColor || "#059669";
+
+      if (isProThumb || isGlassThumb) {
+        // Subtle clean gradient scrim — keeps property photo bright & inviting
+        const g = tCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "rgba(15,23,42,0.28)");
+        g.addColorStop(0.45, "rgba(15,23,42,0.04)");
+        g.addColorStop(1, "rgba(15,23,42,0.68)");
         tCtx.fillStyle = g; tCtx.fillRect(0, 0, w, h);
-        tCtx.strokeStyle = th.accent; tCtx.lineWidth = 10; tCtx.strokeRect(5, 5, w - 10, h - 10);
-      }
 
-      // Badge
-      tCtx.font = `900 ${36 * ts}px system-ui, sans-serif`;
-      const bw = tCtx.measureText(tb.badge).width + 48;
-      if (isVoxThumb) {
-        tCtx.fillStyle = "rgba(0,0,0,0.5)"; tCtx.fillRect(42, 42, bw, 62 * ts);
-        tCtx.fillStyle = "#dc2626"; tCtx.fillRect(36, 36, bw, 62 * ts);
-        tCtx.strokeStyle = "#111111"; tCtx.lineWidth = 3; tCtx.strokeRect(36, 36, bw, 62 * ts);
-        tCtx.fillStyle = "#fff";
-      } else {
-        tCtx.fillStyle = (tb.badge === "URGENT SALE" || tb.badge === "PRICE REDUCED") ? "#dc2626" : th.accent;
-        roundRect(tCtx, 36, 36, bw, 62 * ts, 12); tCtx.fill();
-        tCtx.fillStyle = (tb.badge === "URGENT SALE" || tb.badge === "PRICE REDUCED") ? "#fff" : "#111827";
-      }
-      tCtx.textAlign = "left"; tCtx.textBaseline = "middle";
-      tCtx.fillText(tb.badge, 60, 36 + 31 * ts);
+        // Top-left verified badge
+        tCtx.font = `700 ${26 * ts}px system-ui, sans-serif`;
+        const bTxt = `✓ ${tb.badge}`;
+        const bw = tCtx.measureText(bTxt).width + 44;
+        tCtx.fillStyle = isGlassThumb ? "#d4af37" : hl;
+        roundRect(tCtx, 36, 36, bw, 52 * ts, 26 * ts); tCtx.fill();
+        tCtx.fillStyle = isGlassThumb ? "#0f172a" : "#ffffff";
+        tCtx.textAlign = "left"; tCtx.textBaseline = "middle";
+        tCtx.fillText(bTxt, 58, 36 + 26 * ts);
 
-      // ID Pill
-      if (tb.showId && pr.showIdOnVideo) {
-        const idTxt = `${state.brand.website} • ${pr.id}`;
-        tCtx.font = `700 ${22 * ts}px monospace`;
-        const iw = tCtx.measureText(idTxt).width + 32;
-        const ix = isShort ? 36 : w - iw - 36, iy = isShort ? 114 : 40;
-        tCtx.fillStyle = isVoxThumb ? "#f7f3e6" : "rgba(0,0,0,0.74)";
-        roundRect(tCtx, ix, iy, iw, 48, isVoxThumb ? 2 : 10); tCtx.fill();
-        if (isVoxThumb) { tCtx.strokeStyle = "#111111"; tCtx.lineWidth = 2.5; tCtx.stroke(); }
-        tCtx.fillStyle = isVoxThumb ? "#111111" : "#fff"; tCtx.fillText(idTxt, ix + 16, iy + 24);
-      }
+        // Top-right Brand + Property ID pill
+        if (tb.showId && pr.showIdOnVideo) {
+          const idTxt = `${state.brand.website}  •  ${pr.id}`;
+          tCtx.font = `600 ${21 * ts}px system-ui, sans-serif`;
+          const iw = tCtx.measureText(idTxt).width + 36;
+          const ix = isShort ? 36 : w - iw - 36, iy = isShort ? 104 : 38;
+          tCtx.fillStyle = isGlassThumb ? "rgba(11,15,25,0.88)" : "rgba(255,255,255,0.95)";
+          roundRect(tCtx, ix, iy, iw, 48, 24); tCtx.fill();
+          if (isGlassThumb) { tCtx.strokeStyle = "rgba(212,175,55,0.65)"; tCtx.lineWidth = 2; tCtx.stroke(); }
+          tCtx.fillStyle = isGlassThumb ? "#f8fafc" : "#0f172a";
+          tCtx.fillText(idTxt, ix + 18, iy + 24);
+        }
 
-      // Price Burst
-      const pTxt = priceShort();
-      tCtx.font = `900 ${78 * ts}px system-ui, sans-serif`;
-      const pW = tCtx.measureText(pTxt).width + 54;
-      const pX = isShort ? 36 : (tb.template === "split" ? 40 : w - pW - 40);
-      const pY = isShort ? h * 0.48 : (tb.template === "split" ? h * 0.50 : 126);
-      if (isVoxThumb) {
+        // Bottom crisp lead-gen card
+        const cardX = 36, cardW = w - 72;
+        const cardH = isShort ? 370 * ts : (tb.showPhone ? 250 * ts : 200 * ts);
+        const cardY = h - cardH - (tb.showPhone ? 86 : 36);
         tCtx.save();
-        tCtx.translate(pX + pW / 2, pY + 53 * ts); tCtx.rotate(0.025);
-        tCtx.fillStyle = "rgba(0,0,0,0.55)"; tCtx.fillRect(-pW / 2 + 8, -53 * ts + 8, pW, 106 * ts);
-        tCtx.fillStyle = hl; tCtx.fillRect(-pW / 2, -53 * ts, pW, 106 * ts);
-        tCtx.strokeStyle = "#111111"; tCtx.lineWidth = 4; tCtx.strokeRect(-pW / 2, -53 * ts, pW, 106 * ts);
-        tCtx.fillStyle = "#111111"; tCtx.textAlign = "center"; tCtx.fillText(pTxt, 0, 2);
+        tCtx.shadowColor = "rgba(15,23,42,0.34)"; tCtx.shadowBlur = 32; tCtx.shadowOffsetY = 12;
+        tCtx.fillStyle = isGlassThumb ? "rgba(11,15,25,0.90)" : "rgba(255,255,255,0.96)";
+        roundRect(tCtx, cardX, cardY, cardW, cardH, 22); tCtx.fill();
+        tCtx.shadowColor = "transparent"; tCtx.shadowBlur = 0; tCtx.shadowOffsetY = 0;
+        tCtx.strokeStyle = isGlassThumb ? "rgba(212,175,55,0.7)" : "rgba(15,23,42,0.08)";
+        tCtx.lineWidth = isGlassThumb ? 2.5 : 1.5; tCtx.stroke();
+        // Slim accent bar left
+        tCtx.fillStyle = isGlassThumb ? "#d4af37" : hl;
+        roundRect(tCtx, cardX, cardY + 26, 8, cardH - 52, 4); tCtx.fill();
         tCtx.restore();
+
+        // Price pill inside card (top-right on 16:9, top-left on 9:16)
+        const pTxt = priceShort();
+        tCtx.font = `900 ${(isShort ? 56 : 62) * ts}px system-ui, sans-serif`;
+        const pW = tCtx.measureText(pTxt).width + 52;
+        const pH = (isShort ? 78 : 88) * ts;
+        const pX = isShort ? cardX + 34 : cardX + cardW - pW - 34;
+        const pY = isShort ? cardY + 28 : cardY + 34;
+        tCtx.fillStyle = isGlassThumb ? "#d4af37" : hl;
+        roundRect(tCtx, pX, pY, pW, pH, 16); tCtx.fill();
+        tCtx.fillStyle = isGlassThumb ? "#0f172a" : "#ffffff";
+        tCtx.textAlign = "center"; tCtx.textBaseline = "middle";
+        tCtx.fillText(pTxt, pX + pW / 2, pY + pH / 2 + 2);
+
+        // Headline & Malayalam subheadline inside card
+        tCtx.textAlign = "left";
+        const maxTW = isShort ? cardW - 68 : cardW - pW - 104;
+        let ty = isShort ? pY + pH + 54 * ts : cardY + 68 * ts;
+        if (tb.lang === "en" || tb.lang === "both") {
+          tCtx.fillStyle = isGlassThumb ? "#f8fafc" : "#0f172a";
+          tCtx.font = `800 ${(isShort ? 44 : 46) * ts}px system-ui, sans-serif`;
+          wrapLines(tCtx, tb.headline.toUpperCase(), maxTW, 2).forEach(ln => { tCtx.fillText(ln, cardX + 38, ty); ty += 54 * ts; });
+        }
+        if (tb.lang === "ml" || tb.lang === "both") {
+          tCtx.fillStyle = isGlassThumb ? "#d4af37" : hl;
+          tCtx.font = `700 ${(isShort ? 32 : 31) * ts}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          wrapLines(tCtx, tb.subheadline, maxTW, 1).forEach(ln => { tCtx.fillText(ln, cardX + 38, ty + 4); ty += 42 * ts; });
+        }
+        tCtx.fillStyle = isGlassThumb ? "#cbd5e1" : "#475569";
+        tCtx.font = `600 ${(isShort ? 26 : 24) * ts}px system-ui, sans-serif`;
+        tCtx.fillText(`📍 ${pr.locality}  •  ${areaSummary("en")}`, cardX + 38, cardY + cardH - 36 * ts);
+
+        // Clean full-width CTA footer strip
+        if (tb.showPhone) {
+          tCtx.fillStyle = isGlassThumb ? "#09090b" : "#0f172a";
+          tCtx.fillRect(0, h - 72, w, 72);
+          tCtx.fillStyle = isGlassThumb ? "#d4af37" : "#34d399";
+          tCtx.textAlign = "center"; tCtx.textBaseline = "middle";
+          tCtx.font = `700 ${isShort ? 29 : 31}px system-ui, sans-serif`;
+          tCtx.fillText(isShort ? `Book Visit • WA ${fmtPhone(state.brand.phone1)}` : `BOOK SITE VISIT  •  CALL / WHATSAPP: ${fmtPhone(state.brand.phone1)}  |  ${fmtPhone(state.brand.phone2)}`, w / 2, h - 36);
+        }
       } else {
-        tCtx.fillStyle = th.accent; roundRect(tCtx, pX, pY, pW, 106 * ts, 16); tCtx.fill();
-        tCtx.fillStyle = "#111827"; tCtx.fillText(pTxt, pX + 27, pY + 54 * ts);
-      }
+        if (isVoxThumb) {
+          tCtx.fillStyle = "rgba(0,0,0,0.22)"; tCtx.fillRect(0, 0, w, h);
+          const g = tCtx.createLinearGradient(0, h * 0.42, 0, h);
+          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(17,17,17,0.84)");
+          tCtx.fillStyle = g; tCtx.fillRect(0, h * 0.42, w, h * 0.58);
+          tCtx.strokeStyle = "#111827"; tCtx.lineWidth = 10; tCtx.strokeRect(5, 5, w - 10, h - 10);
+        } else if (tb.template === "split" && !isShort) {
+          const g = tCtx.createLinearGradient(0, 0, w * 0.65, 0);
+          g.addColorStop(0, th.dark + "f5"); g.addColorStop(0.75, th.dark + "dd"); g.addColorStop(1, "rgba(0,0,0,0)");
+          tCtx.fillStyle = g; tCtx.fillRect(0, 0, w * 0.72, h);
+          tCtx.strokeStyle = th.accent; tCtx.lineWidth = 6; tCtx.strokeRect(3, 3, w - 6, h - 6);
+        } else if (tb.template === "highctr") {
+          tCtx.fillStyle = "rgba(0,0,0,0.34)"; tCtx.fillRect(0, 0, w, h);
+          tCtx.fillStyle = th.primary + "e6";
+          tCtx.beginPath(); tCtx.moveTo(0, h * 0.56); tCtx.lineTo(w, h * 0.42); tCtx.lineTo(w, h); tCtx.lineTo(0, h); tCtx.closePath(); tCtx.fill();
+          tCtx.strokeStyle = th.accent; tCtx.lineWidth = 6; tCtx.strokeRect(3, 3, w - 6, h - 6);
+        } else {
+          const g = tCtx.createLinearGradient(0, h * 0.3, 0, h);
+          g.addColorStop(0, "rgba(0,0,0,0.08)"); g.addColorStop(1, "rgba(0,0,0,0.82)");
+          tCtx.fillStyle = g; tCtx.fillRect(0, 0, w, h);
+          tCtx.strokeStyle = th.accent; tCtx.lineWidth = 6; tCtx.strokeRect(3, 3, w - 6, h - 6);
+        }
 
-      // Headlines (Vox tilted newsprint + marker highlighter sweep!)
-      let yc = isShort ? h * 0.62 : (tb.template === "split" ? h * 0.24 : h - (tb.showPhone ? 245 : 175));
-      const maxW = tb.template === "split" && !isShort ? w * 0.56 : w - 90;
-      if (tb.lang === "en" || tb.lang === "both") {
-        tCtx.font = `900 ${60 * ts}px system-ui, sans-serif`;
-        const hLines = wrapLines(tCtx, tb.headline.toUpperCase(), maxW, 2);
-        hLines.forEach(ln => {
-          if (isVoxThumb) {
-            const lw = tCtx.measureText(ln).width + 32;
-            tCtx.save();
-            tCtx.translate(40, yc); tCtx.rotate(-0.012);
-            tCtx.fillStyle = "rgba(0,0,0,0.48)"; tCtx.fillRect(6, -33 * ts + 6, lw, 66 * ts);
-            tCtx.fillStyle = "#f7f3e6"; tCtx.fillRect(0, -33 * ts, lw, 66 * ts);
-            drawVoxHighlightSweep(tCtx, 10, -25 * ts, lw - 20, 50 * ts, 1, hl);
-            tCtx.strokeStyle = "#111111"; tCtx.lineWidth = 3; tCtx.strokeRect(0, -33 * ts, lw, 66 * ts);
-            tCtx.fillStyle = "#111111"; tCtx.textAlign = "left"; tCtx.fillText(ln, 16, 2);
-            tCtx.restore();
-          } else {
-            tCtx.fillStyle = "#fff"; tCtx.shadowColor = "rgba(0,0,0,0.85)"; tCtx.shadowBlur = 12;
-            tCtx.fillText(ln, 40, yc); tCtx.shadowBlur = 0;
-          }
-          yc += 72 * ts;
-        });
-      }
-      if (tb.lang === "ml" || tb.lang === "both") {
-        tCtx.font = `800 ${42 * ts}px "Noto Sans Malayalam", system-ui, sans-serif`;
-        wrapLines(tCtx, tb.subheadline, maxW, 2).forEach(ln => {
-          if (isVoxThumb) {
-            const lw = tCtx.measureText(ln).width + 26;
-            tCtx.fillStyle = "#111111"; tCtx.fillRect(40, yc - 24 * ts, lw, 52 * ts);
-            tCtx.fillStyle = hl; tCtx.fillRect(40, yc - 24 * ts, 6, 52 * ts);
-            tCtx.fillStyle = "#f7f3e6"; tCtx.textAlign = "left"; tCtx.fillText(ln, 54, yc + 2);
-          } else {
-            tCtx.fillStyle = tb.lang === "ml" ? "#fff" : th.accent;
-            tCtx.shadowColor = "rgba(0,0,0,0.85)"; tCtx.shadowBlur = 10;
-            tCtx.fillText(ln, 40, yc + 4); tCtx.shadowBlur = 0;
-          }
-          yc += 58 * ts;
-        });
-      }
+        tCtx.font = `800 ${32 * ts}px system-ui, sans-serif`;
+        const bw = tCtx.measureText(tb.badge).width + 44;
+        tCtx.fillStyle = (tb.badge === "URGENT SALE" || tb.badge === "PRICE REDUCED") ? "#dc2626" : (isVoxThumb ? "#dc2626" : th.accent);
+        roundRect(tCtx, 36, 36, bw, 58 * ts, isVoxThumb ? 6 : 12); tCtx.fill();
+        tCtx.fillStyle = "#ffffff";
+        tCtx.textAlign = "left"; tCtx.textBaseline = "middle";
+        tCtx.fillText(tb.badge, 58, 36 + 29 * ts);
 
-      tCtx.fillStyle = "#f1f5f9"; tCtx.font = `700 ${30 * ts}px system-ui, sans-serif`;
-      tCtx.fillText(`📍 ${pr.locality} • ${areaSummary("en")}`, 40, isShort ? h - 148 : h - (tb.showPhone ? 108 : 44));
+        if (tb.showId && pr.showIdOnVideo) {
+          const idTxt = `${state.brand.website} • ${pr.id}`;
+          tCtx.font = `700 ${21 * ts}px monospace`;
+          const iw = tCtx.measureText(idTxt).width + 32;
+          const ix = isShort ? 36 : w - iw - 36, iy = isShort ? 112 : 40;
+          tCtx.fillStyle = isVoxThumb ? "#faf8f3" : "rgba(0,0,0,0.74)";
+          roundRect(tCtx, ix, iy, iw, 46, isVoxThumb ? 4 : 10); tCtx.fill();
+          tCtx.fillStyle = isVoxThumb ? "#111827" : "#fff"; tCtx.fillText(idTxt, ix + 16, iy + 23);
+        }
 
-      if (tb.showPhone) {
-        tCtx.fillStyle = isVoxThumb ? "#111111" : th.dark; tCtx.fillRect(10, h - 84, w - 20, 74);
-        tCtx.fillStyle = isVoxThumb ? hl : th.accent; tCtx.textAlign = "center"; tCtx.font = `900 ${isShort ? 34 : 36}px monospace`;
-        tCtx.fillText(isShort ? `📞 ${fmtPhone(state.brand.phone1)}` : `📞 CALL / WHATSAPP: ${fmtPhone(state.brand.phone1)}  |  ${fmtPhone(state.brand.phone2)}`, w / 2, h - 47);
+        const pTxt = priceShort();
+        tCtx.font = `900 ${74 * ts}px system-ui, sans-serif`;
+        const pW = tCtx.measureText(pTxt).width + 52;
+        const pX = isShort ? 36 : (tb.template === "split" ? 40 : w - pW - 40);
+        const pY = isShort ? h * 0.48 : (tb.template === "split" ? h * 0.50 : 126);
+        tCtx.fillStyle = isVoxThumb ? "#fef08a" : th.accent;
+        roundRect(tCtx, pX, pY, pW, 102 * ts, isVoxThumb ? 8 : 16); tCtx.fill();
+        tCtx.fillStyle = isVoxThumb ? "#111827" : "#ffffff";
+        tCtx.fillText(pTxt, pX + 26, pY + 52 * ts);
+
+        let yc = isShort ? h * 0.62 : (tb.template === "split" ? h * 0.24 : h - (tb.showPhone ? 245 : 175));
+        const maxW = tb.template === "split" && !isShort ? w * 0.56 : w - 90;
+        if (tb.lang === "en" || tb.lang === "both") {
+          tCtx.font = `800 ${56 * ts}px system-ui, sans-serif`;
+          wrapLines(tCtx, tb.headline.toUpperCase(), maxW, 2).forEach(ln => {
+            if (isVoxThumb) {
+              const lw = tCtx.measureText(ln).width + 30;
+              tCtx.fillStyle = "#faf8f3"; roundRect(tCtx, 40, yc - 32 * ts, lw, 64 * ts, 6); tCtx.fill();
+              drawVoxHighlightSweep(tCtx, 50, yc - 24 * ts, lw - 20, 48 * ts, 1, "#fef08a");
+              tCtx.fillStyle = "#111827"; tCtx.textAlign = "left"; tCtx.fillText(ln, 54, yc + 2);
+            } else {
+              tCtx.fillStyle = "#fff"; tCtx.shadowColor = "rgba(0,0,0,0.8)"; tCtx.shadowBlur = 12;
+              tCtx.fillText(ln, 40, yc); tCtx.shadowBlur = 0;
+            }
+            yc += 70 * ts;
+          });
+        }
+        if (tb.lang === "ml" || tb.lang === "both") {
+          tCtx.font = `700 ${40 * ts}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          wrapLines(tCtx, tb.subheadline, maxW, 2).forEach(ln => {
+            if (isVoxThumb) {
+              const lw = tCtx.measureText(ln).width + 26;
+              tCtx.fillStyle = "#111827"; roundRect(tCtx, 40, yc - 24 * ts, lw, 52 * ts, 6); tCtx.fill();
+              tCtx.fillStyle = "#fef08a"; tCtx.fillRect(40, yc - 24 * ts, 5, 52 * ts);
+              tCtx.fillStyle = "#faf8f3"; tCtx.textAlign = "left"; tCtx.fillText(ln, 54, yc + 2);
+            } else {
+              tCtx.fillStyle = tb.lang === "ml" ? "#fff" : "#fde68a";
+              tCtx.shadowColor = "rgba(0,0,0,0.8)"; tCtx.shadowBlur = 10;
+              tCtx.fillText(ln, 40, yc + 4); tCtx.shadowBlur = 0;
+            }
+            yc += 56 * ts;
+          });
+        }
+
+        tCtx.fillStyle = "#f1f5f9"; tCtx.font = `700 ${28 * ts}px system-ui, sans-serif`;
+        tCtx.fillText(`📍 ${pr.locality}  •  ${areaSummary("en")}`, 40, isShort ? h - 144 : h - (tb.showPhone ? 106 : 44));
+
+        if (tb.showPhone) {
+          tCtx.fillStyle = isVoxThumb ? "#111827" : th.dark; tCtx.fillRect(0, h - 78, w, 78);
+          tCtx.fillStyle = isVoxThumb ? "#fef08a" : "#ffffff"; tCtx.textAlign = "center"; tCtx.font = `800 ${isShort ? 32 : 34}px system-ui, sans-serif`;
+          tCtx.fillText(isShort ? `📞 ${fmtPhone(state.brand.phone1)}` : `📞 CALL / WHATSAPP: ${fmtPhone(state.brand.phone1)}  |  ${fmtPhone(state.brand.phone2)}`, w / 2, h - 39);
+        }
       }
       tCtx.restore();
 
@@ -2707,17 +3007,148 @@
       return -1;
     }
 
-    function speakTtsVoiceover(startAtZero = false) {
-      if (!("speechSynthesis" in window)) return;
+    function getVoicePersonaById(pid) {
+      return VOICE_PERSONAS.find(v => v.id === pid) || VOICE_PERSONAS[0];
+    }
+
+    function getRawVoiceKey(slot = null) {
+      const useSlot = slot || state.editor.activeVoiceSlot || "a";
+      return useSlot === "b" ? (state.editor.voVoiceB || "persona:male_anchor") : (state.editor.voVoiceA || "persona:female_host");
+    }
+
+    function resolveVoiceConfig(slot = null) {
+      const useSlot = slot || state.editor.activeVoiceSlot || "a";
+      const key = getRawVoiceKey(useSlot);
+      const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+      const lang = state.editor.voLang || "en-IN";
+      if (key.startsWith("os:")) {
+        const uri = key.slice(3);
+        const match = voices.find(v => v.voiceURI === uri) || null;
+        return {
+          slot: useSlot,
+          key,
+          isPersona: false,
+          name: match ? match.name.replace(/^Google\s+/i, "").split("(")[0].trim() : "System Voice",
+          fullLabel: match ? `${match.name} (${match.lang})` : "Device Default Voice",
+          desc: "System voice from your phone/browser",
+          pitch: Number(state.editor.voPitch || 1.0),
+          rate: Number(state.editor.voRate || 1.0),
+          osVoice: match,
+          lang: (match && match.lang) ? match.lang : lang
+        };
+      }
+      const persona = getVoicePersonaById(key.replace(/^persona:/, ""));
+      // Best-effort match to an OS voice matching language + gender hint
+      const femaleRe = /female|woman|veena|lekha|priya|aditi|raveena|samantha|victoria|karen|moira|zira|aria|jenny|ava|swati|sangeeta|neerja/i;
+      const maleRe = /male|man|rishi|prabhat|daniel|alex|david|mark|andrew|arjun|ravi|george|oliver/i;
+      const langPrefix = lang.split("-")[0].toLowerCase();
+      const langMatches = voices.filter(v => (v.lang || "").toLowerCase().startsWith(langPrefix));
+      const pool = langMatches.length ? langMatches : voices;
+      const targetRe = persona.gender === "female" ? femaleRe : maleRe;
+      const preferred = pool.find(v => (v.lang || "").toLowerCase() === lang.toLowerCase() && targetRe.test(v.name))
+        || pool.find(v => targetRe.test(v.name))
+        || pool.find(v => (v.lang || "").toLowerCase() === lang.toLowerCase())
+        || pool[0] || null;
+      return {
+        slot: useSlot,
+        key,
+        isPersona: true,
+        name: persona.name,
+        fullLabel: `${persona.name} — ${persona.title}`,
+        desc: persona.desc,
+        pitch: persona.pitch,
+        rate: persona.rate,
+        osVoice: preferred,
+        lang
+      };
+    }
+
+    function populateVoiceSelects() {
+      const selA = $("voVoiceASelect"), selB = $("voVoiceBSelect");
+      if (!selA || !selB) return;
+      const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices().slice() : [];
+      voices.sort((a, b) => {
+        const rank = (v) => {
+          const l = (v.lang || "").toLowerCase();
+          if (l.startsWith("ml")) return 0;
+          if (l === "en-in") return 1;
+          if (l.startsWith("en-gb")) return 2;
+          if (l.startsWith("en-us")) return 3;
+          if (l.startsWith("en")) return 4;
+          return 5;
+        };
+        return rank(a) - rank(b) || a.name.localeCompare(b.name);
+      });
+      const fill = (sel, selectedKey) => {
+        sel.innerHTML = "";
+        const g1 = document.createElement("optgroup");
+        g1.label = "Curated Voice Personas (Always Ready)";
+        VOICE_PERSONAS.forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = `persona:${p.id}`;
+          opt.textContent = `${p.name} — ${p.title}`;
+          g1.appendChild(opt);
+        });
+        sel.appendChild(g1);
+        if (voices.length) {
+          const g2 = document.createElement("optgroup");
+          g2.label = `Your Device Voices (${voices.length} found)`;
+          voices.slice(0, 30).forEach(v => {
+            const opt = document.createElement("option");
+            opt.value = `os:${v.voiceURI}`;
+            opt.textContent = `${v.name.slice(0, 32)} (${v.lang})`;
+            g2.appendChild(opt);
+          });
+          sel.appendChild(g2);
+        }
+        if ([...sel.options].some(o => o.value === selectedKey)) sel.value = selectedKey;
+        else sel.selectedIndex = sel === selA ? 0 : 1;
+      };
+      fill(selA, state.editor.voVoiceA);
+      fill(selB, state.editor.voVoiceB);
+      syncVoiceUI();
+    }
+
+    function syncVoiceUI() {
+      const slot = state.editor.activeVoiceSlot || "a";
+      const cfg = resolveVoiceConfig(slot);
+      if ($("useVoiceABtn")) { $("useVoiceABtn").dataset.active = String(slot === "a"); $("useVoiceABtn").textContent = slot === "a" ? "Active" : "Use A"; }
+      if ($("useVoiceBBtn")) { $("useVoiceBBtn").dataset.active = String(slot === "b"); $("useVoiceBBtn").textContent = slot === "b" ? "Active" : "Use B"; }
+      if ($("voActiveSummary")) $("voActiveSummary").textContent = `Active (${slot.toUpperCase()}): ${cfg.fullLabel} (${state.editor.voLang || "en-IN"}) • ${cfg.desc}`;
+      if ($("voStatusBadge") && state.editor.voMode === "tts") $("voStatusBadge").textContent = `Voice ${slot.toUpperCase()}: ${cfg.name}`;
+      if ($("voRateSlider")) $("voRateSlider").value = state.editor.voRate;
+      if ($("voRateVal")) $("voRateVal").textContent = Number(state.editor.voRate || 1).toFixed(2) + "×";
+      if ($("voPitchSlider")) $("voPitchSlider").value = state.editor.voPitch;
+      if ($("voPitchVal")) $("voPitchVal").textContent = Number(state.editor.voPitch || 1).toFixed(2);
+      if ($("scriptVoiceName")) $("scriptVoiceName").textContent = `${cfg.fullLabel} (Voice ${slot.toUpperCase()})`;
+    }
+
+    function buildVoiceTestPhrase(slot = null) {
+      const cfg = resolveVoiceConfig(slot);
+      const pr = state.property, p1 = fmtPhone(state.brand.phone1);
+      const site = state.brand.website || "keralapropertystar.com";
+      if (state.editor.voLang === "ml-IN") {
+        return `നമസ്കാരം, ഞാൻ ${cfg.name} — ${site}. ${pr.locality}, ${pr.district}-ൽ വെരിഫൈ ചെയ്ത ${areaSummary("ml")} പ്രോപ്പർട്ടി, വില ${priceDisplay("ml")}. പ്രോപ്പർട്ടി ഐഡി ${pr.id}. സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ അല്ലെങ്കിൽ വാട്സാപ്പ് ചെയ്യൂ: ${p1}.`;
+      }
+      return `Hello, this is ${cfg.name} from ${site}. Presenting Property ${pr.id} — a verified ${typeLabel("en")} in ${pr.locality}, ${pr.district}, offering ${areaSummary("en")} at ${priceDisplay("en")}. Want to schedule a direct site visit? Call or WhatsApp ${p1} today and quote ${pr.id}.`;
+    }
+
+    function speakTtsVoiceover(slot = null, customText = "") {
+      if (!("speechSynthesis" in window)) { showToast("Voice preview isn't supported in this browser."); return; }
       window.speechSynthesis.cancel();
-      const raw = ($("voiceoverOutput") && $("voiceoverOutput").value.trim()) ||
+      const useSlot = slot || state.editor.activeVoiceSlot || "a";
+      const cfg = resolveVoiceConfig(useSlot);
+      const raw = customText || ($("voiceoverOutput") && $("voiceoverOutput").value.trim()) ||
         state.captions.map(c => state.editor.voLang === "ml-IN" ? (c.ml || c.en) : (c.en || c.ml)).join(". ");
-      const clean = raw.replace(/\[[^\]]+\]/g, " ").replace(/[•✅━]/g, " ").trim();
+      const clean = String(raw).replace(/\[[^\]]+\]/g, " ").replace(/[•✅━✓]/g, " ").replace(/\n+/g, " ").trim();
       if (!clean) return;
       const utt = new SpeechSynthesisUtterance(clean);
-      utt.lang = state.editor.voLang || "en-IN";
-      utt.rate = state.editor.voRate || 1.0;
+      if (cfg.osVoice) utt.voice = cfg.osVoice;
+      utt.lang = cfg.lang || state.editor.voLang || "en-IN";
+      utt.rate = Math.max(0.7, Math.min(1.4, Number(state.editor.voRate || cfg.rate || 1.0)));
+      utt.pitch = Math.max(0.65, Math.min(1.4, Number(state.editor.voPitch || cfg.pitch || 1.0)));
       utt.volume = Math.max(0, Math.min(1, (state.editor.volVo || 100) / 100));
+      utt.onend = () => { if ($("stopSpeakBtn")) $("stopSpeakBtn").classList.add("hidden"); };
       window.speechSynthesis.speak(utt);
     }
 
@@ -2730,7 +3161,7 @@
         voAudio.playbackRate = state.editor.speed;
         voAudio.play().catch(() => {});
       } else if (state.editor.voMode === "tts") {
-        speakTtsVoiceover();
+        speakTtsVoiceover(state.editor.activeVoiceSlot || "a");
       }
     }
 
@@ -3039,24 +3470,49 @@
         $("thumbTemplate").value = "vox";
         acts.push("Applied Vox-style highlighter captions, editorial notes & thumbnail");
       }
-      if (l.includes("mint highlight") || l.includes("green marker")) { state.editor.hlColor = "#86efac"; $("hlColorSelect").value = "#86efac"; acts.push("Set highlighter color to Mint Green"); }
-      else if (l.includes("coral highlight") || l.includes("red marker")) { state.editor.hlColor = "#fca5a5"; $("hlColorSelect").value = "#fca5a5"; acts.push("Set highlighter color to Editorial Coral"); }
-      else if (l.includes("sky highlight") || l.includes("blue marker")) { state.editor.hlColor = "#7dd3fc"; $("hlColorSelect").value = "#7dd3fc"; acts.push("Set highlighter color to Sky Cyan"); }
-      else if (l.includes("yellow highlight") || l.includes("yellow marker")) { state.editor.hlColor = "#ffe600"; $("hlColorSelect").value = "#ffe600"; acts.push("Set highlighter color to Vox Yellow"); }
-      if (l.includes("classic caption")) { state.editor.capStyle = "classic"; $("capStyleSelect").value = "classic"; acts.push("Switched captions to Classic Dark Bar"); }
-      if (l.includes("hide notes") || l.includes("no notes")) { state.editor.editorialNotes = false; $("editorialNotesToggle").checked = false; acts.push("Hid editorial paper notes"); }
+      if (l.includes("pro lead") || l.includes("pro style") || l.includes("clean white") || l.includes("clean style")) {
+        state.editor.capStyle = "pro"; state.editor.overlayStyle = "pro"; state.editor.hlColor = "#059669"; state.thumb.template = "pro";
+        $("capStyleSelect").value = "pro"; $("overlayStyleSelect").value = "pro"; $("hlColorSelect").value = "#059669"; $("thumbTemplate").value = "pro";
+        acts.push("Applied Pro Lead-Gen (Clean White) video & thumbnail style");
+      }
+      if (l.includes("gold glass") || l.includes("luxury glass")) {
+        state.editor.capStyle = "glass"; state.editor.hlColor = "#d97706"; state.thumb.template = "glass";
+        $("capStyleSelect").value = "glass"; $("hlColorSelect").value = "#d97706"; $("thumbTemplate").value = "glass";
+        acts.push("Applied Luxury Gold Glass video & thumbnail style");
+      }
+      if (l.includes("agency style") || l.includes("emerald agency")) {
+        state.editor.capStyle = "agency"; state.editor.hlColor = "#059669";
+        $("capStyleSelect").value = "agency"; $("hlColorSelect").value = "#059669";
+        acts.push("Applied Modern Emerald Agency style");
+      }
+      if (l.includes("voice a")) {
+        state.editor.activeVoiceSlot = "a"; syncVoiceUI();
+        if (l.includes("preview") || l.includes("test")) speakTtsVoiceover("a", buildVoiceTestPhrase("a"));
+        acts.push(`Switched active voice to Option A (${resolveVoiceConfig("a").name})`);
+      } else if (l.includes("voice b")) {
+        state.editor.activeVoiceSlot = "b"; syncVoiceUI();
+        if (l.includes("preview") || l.includes("test")) speakTtsVoiceover("b", buildVoiceTestPhrase("b"));
+        acts.push(`Switched active voice to Option B (${resolveVoiceConfig("b").name})`);
+      }
+      if (l.includes("mint highlight") || l.includes("green marker") || l.includes("emerald")) { state.editor.hlColor = "#059669"; $("hlColorSelect").value = "#059669"; acts.push("Set accent color to Trust Emerald"); }
+      else if (l.includes("coral highlight") || l.includes("red marker")) { state.editor.hlColor = "#dc2626"; $("hlColorSelect").value = "#dc2626"; acts.push("Set accent color to Urgent Red"); }
+      else if (l.includes("sky highlight") || l.includes("blue marker")) { state.editor.hlColor = "#0284c7"; $("hlColorSelect").value = "#0284c7"; acts.push("Set accent color to Royal Sky"); }
+      else if (l.includes("gold")) { state.editor.hlColor = "#d97706"; $("hlColorSelect").value = "#d97706"; acts.push("Set accent color to Luxury Gold"); }
+      else if (l.includes("yellow highlight") || l.includes("yellow marker")) { state.editor.hlColor = "#ffe600"; $("hlColorSelect").value = "#ffe600"; acts.push("Set accent color to Editorial Yellow"); }
+      if (l.includes("classic caption")) { state.editor.capStyle = "classic"; $("capStyleSelect").value = "classic"; acts.push("Switched captions to Classic Broadcast Subtitle"); }
+      if (l.includes("hide notes") || l.includes("no notes")) { state.editor.editorialNotes = false; $("editorialNotesToggle").checked = false; acts.push("Hid floating info cards"); }
       if (l.includes("raj") || l.includes("shamani") || l.includes("black frame")) {
         state.editor.capStyle = l.includes("hybrid") ? "hybrid" : "raj";
         state.editor.reframe = "blackcard";
         applyGradePreset("raj");
         $("capStyleSelect").value = state.editor.capStyle;
         $("reframeSelect").value = "blackcard";
-        acts.push("Applied Raj Shamani Bold style, moody studio grade & black-frame card");
+        acts.push("Applied Bold Reels Closer style & black-frame card");
       }
       if (l.includes("hybrid") && !l.includes("raj")) {
         state.editor.capStyle = "hybrid";
         $("capStyleSelect").value = "hybrid";
-        acts.push("Applied Vox × Raj Hybrid style");
+        acts.push("Applied Editorial × Closer Hybrid style");
       }
       if (l.includes("anim test") || l.includes("test animation")) {
         if ($("animTestBtn")) $("animTestBtn").click();
@@ -3079,7 +3535,7 @@
         state.segments = state.segments.map(s => ({ ...s, keep: s.start < tgt, end: s.end > tgt && s.start < tgt ? tgt : s.end }));
         acts.push(`Trimmed timeline to ~${tgt}s`);
       }
-      if (!acts.length) acts.push('Try: "cut pauses", "auto b-roll", "bigger text", "ML voiceover", "preview with voice", "ref guide", "minimal overlay", "download preview", or "export srt".');
+      if (!acts.length) acts.push('Try: "Pro Lead-Gen", "Gold Glass", "Voice A", "Voice B", "cut pauses", "auto b-roll", "bigger text", "ML voiceover", or "export srt".');
       resizePreviewCanvas(); renderTimeline(); renderThumbnail();
       addAiMsg("ai", "Done! " + acts.join(" • "));
     }
@@ -3097,12 +3553,13 @@
     function generateDefaultCaptions() {
       const pr = state.property, dur = Math.max(8, state.videoDuration || DEMO_DURATION), step = dur / 5;
       const isPlot = pr.type === "plot", p1 = fmtPhone(state.brand.phone1);
+      const firstLandmark = (pr.nearby || "").split("•")[0]?.trim() || pr.district;
       const rows = [
-        { en: `FOR SALE in ${pr.locality}, ${pr.district}!`, ml: `${pr.locality}, ${pr.district}-ൽ വില്പനയ്ക്ക്!` },
-        { en: isPlot ? `${pr.cents} Cent Plot • ID ${pr.id}` : `${pr.title} • ${areaSummary("en")}`, ml: `${areaSummary("ml")} • ഐഡി ${pr.id}` },
-        { en: `Price: ${priceDisplay("en")} • ${pr.facing} Facing`, ml: `വില: ${priceDisplay("ml")}` },
-        { en: pr.amenities.slice(0, 4).join(" • "), ml: pr.amenities.slice(0, 3).map(a => ML_AMENITY[a] || a).join(" • ") },
-        { en: `Call/WhatsApp ${p1} • ${state.brand.website}`, ml: `വിളിക്കൂ: ${p1} • ${state.brand.website}` }
+        { en: `Verified ${isPlot ? "Plot" : pr.bhk + " Home"} in ${pr.locality}`, ml: `${pr.locality}-ൽ വെരിഫൈ ചെയ്ത ${typeLabel("ml")}` },
+        { en: `${areaSummary("en")}  •  ${pr.facing} Facing  •  ${pr.road}`, ml: `${areaSummary("ml")}  •  ${pr.facing} ഫേസിംഗ്` },
+        { en: `Asking ${priceDisplay("en")}  •  ID: ${pr.id}`, ml: `വില: ${priceDisplay("ml")}  •  ഐഡി: ${pr.id}` },
+        { en: `${pr.amenities.slice(0, 3).join(" • ")}  •  ${firstLandmark}`, ml: `${pr.amenities.slice(0, 3).map(a => ML_AMENITY[a] || a).join(" • ")}` },
+        { en: `Book a site visit • Call / WA ${p1}`, ml: `സൈറ്റ് വിസിറ്റിന് വിളിക്കൂ: ${p1}` }
       ];
       state.captions = rows.map((r, i) => ({ id: "c" + i, start: Number((i * step).toFixed(1)), end: Number((i === 4 ? dur : (i + 1) * step).toFixed(1)), en: r.en, ml: r.ml }));
     }
@@ -3140,15 +3597,18 @@ _Reply with *${pr.id}* to book a site visit!_`;
       const mapLine = pr.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(pr.locality + " " + pr.district + " Kerala")}`;
       const amEn = pr.amenities.slice(0, 6).join(", ");
       const amMl = pr.amenities.slice(0, 6).map(a => ML_AMENITY[a] || a).join(", ");
+      const vCfg = resolveVoiceConfig(state.editor.activeVoiceSlot || "a");
+      const vAlt = resolveVoiceConfig(state.editor.activeVoiceSlot === "b" ? "a" : "b");
+      if ($("scriptVoiceName")) $("scriptVoiceName").textContent = `${vCfg.fullLabel} (Voice ${(state.editor.activeVoiceSlot || "a").toUpperCase()})`;
 
       if (state.script.lang === "ml") {
         $("voiceoverOutput").value = state.script.format === "shorts"
-          ? `[0:00–0:05 ഹുക്ക്]\n${pr.locality}-ൽ വില്പനയ്ക്ക്! ${areaMl} — വില ${priceDisplay("ml")}!\n[0:05–0:22 പ്രധാന സവിശേഷതകൾ]\n• ${state.videoMeta.entities}\n• സൗകര്യങ്ങൾ: ${amMl}\n[0:22–0:35 കോൺടാക്റ്റ്]\nപ്രോപ്പർട്ടി ഐഡി ${pr.id}. വിളിക്കൂ: ${p1} | ${p2}`
-          : `[0:00–0:08 ഇൻട്രോ]\n${state.brand.website}-ലേക്ക് സ്വാഗതം! ${pr.locality}, ${pr.district}-ലെ ${typeLabel("ml")} (ഐഡി: ${pr.id}).\n[0:08–0:28 വിശദാംശങ്ങൾ]\n${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം, ${pr.road} സൗകര്യം.` : `${pr.cents} സെന്റിൽ ${pr.sqft} സ്ക്വയർ ഫീറ്റ് ${pr.bhk} ${typeLabel("ml")}.`}\nദൃശ്യങ്ങൾ: ${state.videoMeta.entities}\n[0:28–0:48 സൗകര്യങ്ങളും ലൊക്കേഷനും]\n${amMl}. സമീപം: ${pr.nearby}.\n[0:48–1:00 വില & വിളിക്കേണ്ട നമ്പർ]\nവില: ${priceDisplay("ml")}. വിളിക്കൂ: ${p1} | ${p2}. ഗൂഗിൾ മാപ്പ് ലിങ്ക് ഡിസ്ക്രിപ്ഷനിൽ!`;
+          ? `[Voiceover: ${vCfg.fullLabel} | Malayalam]\n[0:00–0:05 ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vCfg.name} — ${state.brand.website}. ${pr.locality}-ൽ വെരിഫൈ ചെയ്ത ${typeLabel("ml")}, ${areaMl}, വില ${priceDisplay("ml")}!\n[0:05–0:22 പ്രധാന സവിശേഷതകൾ]\n${amMl}. സമീപം: ${(pr.nearby || "").split("•")[0]?.trim() || pr.district}.\n[0:22–0:35 സൈറ്റ് വിസിറ്റ് CTA]\nപ്രോപ്പർട്ടി ഐഡി ${pr.id}. സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ / വാട്സാപ്പ് ചെയ്യൂ: ${p1} | ${p2}.`
+          : `[Voiceover: ${vCfg.fullLabel} | Malayalam]\n[0:00–0:08 സ്വാഗതം & ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vCfg.name} — ${state.brand.website}. ഇന്ന് കാണിക്കുന്നത് ${pr.locality}, ${pr.district}-ലെ വെരിഫൈ ചെയ്ത ${typeLabel("ml")} (ഐഡി: ${pr.id}).\n[0:08–0:28 പ്രോപ്പർട്ടി വിശദാംശങ്ങൾ]\n${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം, ${pr.road} സൗകര്യം, ${pr.facing} ഫേസിംഗ്.` : `${pr.cents} സെന്റിൽ ${pr.sqft} സ്ക്വയർ ഫീറ്റ് ${pr.bhk} ${typeLabel("ml")} — ${pr.furnishing}.`}\nപ്രധാന ദൃശ്യങ്ങൾ: ${state.videoMeta.entities}.\n[0:28–0:46 സൗകര്യങ്ങളും ലൊക്കേഷനും]\n${amMl}. സമീപം: ${pr.nearby}.\n[0:46–1:00 വില & കോൺടാക്റ്റ്]\nവില: ${priceDisplay("ml")}. നേരിട്ട് കാണാനും കൂടുതൽ വിവരങ്ങൾക്കും "${pr.id}" എന്ന് വാട്സാപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ വിളിക്കൂ: ${p1} | ${p2}. ഗൂഗിൾ മാപ്പ് ലിങ്ക് ഡിസ്ക്രിപ്ഷനിലുണ്ട്.`;
       } else {
         $("voiceoverOutput").value = state.script.format === "shorts"
-          ? `[0:00–0:05 HOOK]\nDon't miss this ${typeLabel("en")} in ${pr.locality}! ${areaEn} at ${priceDisplay("en")}!\n[0:05–0:22 HIGHLIGHTS]\n• ${state.videoMeta.entities}\n• ${amEn}\n[0:22–0:35 CTA]\nID: ${pr.id}. Call/WhatsApp ${p1} | ${p2}!`
-          : `[0:00–0:08 INTRO]\nWelcome to ${state.brand.website}! Today we tour Property ID ${pr.id} — ${pr.title} in ${pr.locality}, ${pr.district} (ideal for ${state.videoMeta.audience}).\n[0:08–0:28 TOUR & SPECS]\n${isPlot ? `Spread across ${pr.cents} cents (~${Math.round(Number(pr.cents || 0) * 435.6)} sq.ft.) with ${pr.road} access.` : `${pr.sqft} sq.ft. built-up area on ${pr.cents} cents, featuring ${pr.bhk}, ${pr.baths}, and ${pr.furnishing} finish.`}\nKey shots: ${state.videoMeta.entities}\n[0:28–0:48 AMENITIES]\n${amEn}. Nearby: ${pr.nearby}.\n[0:48–1:00 PRICE & CONTACT]\nAsking price: ${priceDisplay("en")}. Call or WhatsApp ${p1} | ${p2} (ID ${pr.id}). Google Maps link is in the description!`;
+          ? `[Voiceover: ${vCfg.fullLabel} | Lead-Gen Short]\n[0:00–0:05 HOOK]\nLooking for a verified ${isPlot ? "plot" : pr.bhk + " home"} in ${pr.locality}? Hi, I'm ${vCfg.name} from ${state.brand.website} — take a quick look at ${pr.id}.\n[0:05–0:22 KEY VALUE]\n${areaEn} at ${priceDisplay("en")}. Highlights: ${amEn}.\n[0:22–0:35 DIRECT CTA]\nReady to visit? Call or WhatsApp ${p1} today and mention Property ${pr.id}.`
+          : `[Voiceover: ${vCfg.fullLabel} | Professional Lead-Gen]\n[0:00–0:08 INTRO & TRUST HOOK]\nHello, I'm ${vCfg.name} from ${state.brand.website}. Today we present Property ${pr.id} — a verified ${typeLabel("en").toLowerCase()} in ${pr.locality}, ${pr.district}, ideal for ${state.videoMeta.audience.toLowerCase()}.\n[0:08–0:28 SPECS & WALKTHROUGH]\n${isPlot ? `Spread across ${pr.cents} cents (~${Math.round(Number(pr.cents || 0) * 435.6)} sq.ft.) with ${pr.road} frontage and clear title deed.` : `Offering ${pr.sqft} sq.ft. built-up area on ${pr.cents} cents, with ${pr.bhk}, ${pr.baths}, and a ${pr.furnishing.toLowerCase()} finish.`}\nHighlights on camera: ${state.videoMeta.entities}.\n[0:28–0:46 AMENITIES & LOCATION]\n${amEn}. Conveniently located near ${pr.nearby}.\n[0:46–1:00 PRICE & LEAD CTA]\nAsking price: ${priceDisplay("en")}. For the exact Google Maps pin, floor details, or a private site visit, call or WhatsApp ${p1} | ${p2} and quote ${pr.id}.`;
       }
 
       const siteClean = (state.brand.website || "keralapropertystar.com").replace(/^https?:\/\//, "");
@@ -3157,8 +3617,8 @@ _Reply with *${pr.id}* to book a site visit!_`;
         `${pr.title} in ${pr.locality} | ${areaEn} | ${priceShort()} | ID ${pr.id}`,
         `${pr.locality}-ൽ ${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം` : `${pr.bhk} വീട്`} വില്പനയ്ക്ക് | ${priceShort()}`,
         `${priceShort()} ${pr.negotiable ? "(Negotiable)" : ""} — ${pr.title} | ${pr.locality} | ${siteClean}`,
-        `Would You Buy This ${priceShort()} ${isPlot ? `${pr.cents} Cent Plot` : pr.bhk} in ${pr.locality}? Comment ${pr.id}! #Shorts`,
-        `MUST SEE! ${pr.cents} Cent ${isPlot ? "Residential Plot" : `${pr.sqft} Sq.Ft. ${pr.bhk}`} near ${pr.locality} | ${pr.district}`
+        `Verified ${isPlot ? `${pr.cents} Cent Plot` : `${pr.sqft} Sq.Ft. ${pr.bhk}`} in ${pr.locality} | Call ${p1}`,
+        `Tour This ${priceShort()} ${isPlot ? "Prime Plot" : `${pr.bhk} Villa`} near ${pr.locality} | ${pr.district}`
       ];
       const box = $("titleOptions"); box.innerHTML = "";
       titles.forEach(t => {
@@ -3175,6 +3635,11 @@ _Reply with *${pr.id}* to book a site visit!_`;
       const approx = pr.cents ? Math.round(Number(pr.cents) * 435.6).toLocaleString() : "";
       $("ytDescriptionOutput").value = `${pr.title} for sale in ${pr.locality}, ${pr.district}, Kerala — Property ID: ${pr.id}.
 ${state.videoMeta.topic}
+
+🎙 VOICEOVER & PRESENTATION
+• Narrator Voice: ${vCfg.fullLabel} (${state.editor.voLang === "ml-IN" ? "Malayalam" : "English - India"})
+• Alternate Voice Option: ${vAlt.fullLabel}
+• Style: Clean, professional buyer walkthrough (${vCfg.desc})
 
 📌 PROPERTY DETAILS (SEO SUMMARY)
 • Property ID: ${pr.id}
@@ -3204,13 +3669,14 @@ A: ${pr.amenities.join(", ")}.
 Q: How do I book a site visit?
 A: Call or WhatsApp ${p1} or ${p2} and quote Property ID ${pr.id}.
 
-📞 CONTACT ${siteClean.toUpperCase()}
+📞 BOOK A SITE VISIT — ${siteClean.toUpperCase()}
 Call / WhatsApp: ${p1} | ${p2}
+Reply with Property ID "${pr.id}" for location pin & instant details.
 Website: https://${siteClean}
 
 #KeralaRealEstate #${pr.district.replace(/\s+/g, "")} #${pr.locality.split(",")[0].replace(/\s+/g, "")} ${brandTag} #KochiHomes #MalayalamRealEstate #RealEstateIndia`;
 
-      $("shortsCaptionOutput").value = `${pr.title} in ${pr.locality} — ${areaEn} | ${priceShort()} (ID: ${pr.id})\n📍 ${mapLine}\n📞 ${p1} | ${p2} | ${siteClean}\n#Shorts #KeralaRealEstate ${brandTag} #${pr.district}`;
+      $("shortsCaptionOutput").value = `${pr.title} in ${pr.locality} — ${areaEn} | ${priceShort()} (ID: ${pr.id})\nVoiceover: ${vCfg.name} (${vCfg.desc})\n📍 ${mapLine}\n📞 Book Visit / WA: ${p1} | ${p2} | ${siteClean}\n#Shorts #KeralaRealEstate ${brandTag} #${pr.district}`;
 
       // GEO JSON-LD RealEstateListing Schema
       if ($("geoSchemaOutput")) {
@@ -3427,8 +3893,13 @@ Website: https://${siteClean}
       $("brandWebsite").value = state.brand.website; $("brandTagline").value = state.brand.tagline; $("brandPhone1").value = state.brand.phone1; $("brandPhone2").value = state.brand.phone2;
       $("videoTopic").value = state.videoMeta.topic; $("videoEntities").value = state.videoMeta.entities; $("videoAudience").value = state.videoMeta.audience; $("animStyleSelect").value = state.videoMeta.animStyle;
       $("perfModeSelect").value = state.perfMode;
+      $("capStyleSelect").value = state.editor.capStyle || "pro";
+      $("overlayStyleSelect").value = state.editor.overlayStyle || "pro";
+      $("hlColorSelect").value = state.editor.hlColor || "#059669";
+      $("thumbTemplate").value = state.thumb.template || "pro";
+      $("voLangSelect").value = state.editor.voLang || "en-IN";
       document.querySelectorAll("[data-prop-type]").forEach(b => b.dataset.active = String(b.dataset.propType === pr.type));
-      syncFullId(); updateDynamicPropertyFields(); syncFormatBtns(); syncCapLangBtns(); syncSliderUI(); renderAmenities(); renderBrollGallery(); generateVoiceoverAndSeo(); renderThumbnail(); resizePreviewCanvas();
+      syncFullId(); updateDynamicPropertyFields(); syncFormatBtns(); syncCapLangBtns(); syncSliderUI(); syncVoiceUI(); renderAmenities(); renderBrollGallery(); generateVoiceoverAndSeo(); renderThumbnail(); resizePreviewCanvas();
     }
 
     // ==================== FILE LOAD HELPER ====================
@@ -3601,13 +4072,59 @@ Website: https://${siteClean}
     $("customTextInput").addEventListener("input", () => { state.editor.customText = $("customTextInput").value; renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false); });
 
     // Voiceover & Audio Mixer Listeners
+    const applyVoiceSlotSelection = (slot, key) => {
+      if (slot === "b") state.editor.voVoiceB = key; else state.editor.voVoiceA = key;
+      state.editor.activeVoiceSlot = slot;
+      const cfg = resolveVoiceConfig(slot);
+      if (cfg.isPersona) {
+        state.editor.voRate = cfg.rate;
+        state.editor.voPitch = cfg.pitch;
+      }
+      syncVoiceUI();
+      generateVoiceoverAndSeo();
+    };
     $("voModeSelect").addEventListener("change", () => {
       state.editor.voMode = $("voModeSelect").value;
-      $("voStatusBadge").textContent = state.editor.voMode === "tts" ? "TTS Ready" : state.editor.voMode === "none" ? "Off" : (state.voUrl ? `Loaded: ${state.voName}` : "Record or Upload");
+      $("voStatusBadge").textContent = state.editor.voMode === "tts" ? `Voice ${(state.editor.activeVoiceSlot || "a").toUpperCase()}: ${resolveVoiceConfig().name}` : state.editor.voMode === "none" ? "Off" : (state.voUrl ? `Loaded: ${state.voName}` : "Record or Upload");
       if (state.editor.voMode === "none") stopVoiceoverPreview();
     });
-    $("voLangSelect").addEventListener("change", () => { state.editor.voLang = $("voLangSelect").value; });
-    $("voRateSlider").addEventListener("input", () => { state.editor.voRate = Number($("voRateSlider").value); });
+    $("voLangSelect").addEventListener("change", () => {
+      state.editor.voLang = $("voLangSelect").value;
+      state.script.lang = state.editor.voLang === "ml-IN" ? "ml" : "en";
+      document.querySelectorAll("[data-script-lang]").forEach(x => x.dataset.active = String(x.dataset.scriptLang === state.script.lang));
+      syncVoiceUI();
+      generateVoiceoverAndSeo();
+    });
+    $("voVoiceASelect").addEventListener("change", () => {
+      applyVoiceSlotSelection("a", $("voVoiceASelect").value);
+      showToast(`Voice A set to ${resolveVoiceConfig("a").fullLabel}`);
+    });
+    $("voVoiceBSelect").addEventListener("change", () => {
+      applyVoiceSlotSelection("b", $("voVoiceBSelect").value);
+      showToast(`Voice B set to ${resolveVoiceConfig("b").fullLabel}`);
+    });
+    $("useVoiceABtn").addEventListener("click", () => {
+      state.editor.activeVoiceSlot = "a";
+      const cfg = resolveVoiceConfig("a");
+      if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+      syncVoiceUI(); generateVoiceoverAndSeo();
+      showToast(`Using Voice A: ${cfg.name}`);
+    });
+    $("useVoiceBBtn").addEventListener("click", () => {
+      state.editor.activeVoiceSlot = "b";
+      const cfg = resolveVoiceConfig("b");
+      if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+      syncVoiceUI(); generateVoiceoverAndSeo();
+      showToast(`Using Voice B: ${cfg.name}`);
+    });
+    $("voRateSlider").addEventListener("input", () => {
+      state.editor.voRate = Number($("voRateSlider").value);
+      $("voRateVal").textContent = state.editor.voRate.toFixed(2) + "×";
+    });
+    $("voPitchSlider").addEventListener("input", () => {
+      state.editor.voPitch = Number($("voPitchSlider").value);
+      $("voPitchVal").textContent = state.editor.voPitch.toFixed(2);
+    });
     [["volOrigSlider", "volOrig", "volOrigVal"], ["volVoSlider", "volVo", "volVoVal"], ["volMusicSlider", "volMusic", "volMusicVal"]].forEach(([id, k, lbl]) => {
       $(id).addEventListener("input", () => {
         state.editor[k] = Number($(id).value);
@@ -3620,18 +4137,31 @@ Website: https://${siteClean}
       if (state.editor.voMode === "none") { showToast("Select a voiceover mode first."); return; }
       if ((state.editor.voMode === "record" || state.editor.voMode === "upload") && state.voUrl) {
         voAudio.currentTime = 0; voAudio.volume = state.editor.volVo / 100; voAudio.play().catch(() => {});
-        showToast("Playing voiceover track...");
+        showToast("Playing recorded/uploaded voiceover track...");
       } else {
-        speakTtsVoiceover();
-        showToast(`Playing live TTS voice (${state.editor.voLang})...`);
+        state.editor.activeVoiceSlot = "a";
+        const cfg = resolveVoiceConfig("a");
+        if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+        syncVoiceUI(); generateVoiceoverAndSeo();
+        speakTtsVoiceover("a", buildVoiceTestPhrase("a"));
+        showToast(`Testing Voice A: ${cfg.fullLabel}`);
       }
+    });
+    $("voTestBBtn").addEventListener("click", () => {
+      state.editor.voMode = "tts"; $("voModeSelect").value = "tts";
+      state.editor.activeVoiceSlot = "b";
+      const cfg = resolveVoiceConfig("b");
+      if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+      syncVoiceUI(); generateVoiceoverAndSeo();
+      speakTtsVoiceover("b", buildVoiceTestPhrase("b"));
+      showToast(`Testing Voice B: ${cfg.fullLabel}`);
     });
     $("voClearBtn").addEventListener("click", () => {
       stopVoiceoverPreview();
       if (state.voUrl) URL.revokeObjectURL(state.voUrl);
       state.voUrl = null; state.voName = ""; voAudio.src = "";
       state.editor.voMode = "tts"; $("voModeSelect").value = "tts";
-      $("voStatusBadge").textContent = "TTS Ready";
+      syncVoiceUI();
       showToast("Cleared custom voiceover audio.");
     });
     $("voFileInput").addEventListener("change", (e) => {
@@ -3891,10 +4421,13 @@ Website: https://${siteClean}
 
     // ONE-TAP MAGIC AUTO-EDIT
     $("magicAutoEditBtn").addEventListener("click", async () => {
-      showToast("Running Magic Auto-Edit: cuts, pop-up captions, plans, sq.ft. & free music...", 3500);
-      // 1. Enable smart pop-up captions (EN + ML bilingual!)
+      showToast("Running Magic Auto-Edit: cuts, Pro Lead-Gen style, plans, sq.ft. & free music...", 3500);
+      // 1. Enable clean Pro Lead-Gen pop-up captions (EN + ML bilingual!)
       state.editor.captionLang = "both";
-      state.editor.capStyle = "hybrid";
+      state.editor.capStyle = "pro";
+      state.editor.overlayStyle = "pro";
+      state.editor.hlColor = "#059669";
+      state.thumb.template = "pro";
       state.editor.editorialNotes = true;
       state.editor.brollFreq = "auto";
       state.editor.animEntities = true;
@@ -3906,7 +4439,10 @@ Website: https://${siteClean}
       state.broll.forEach(b => b.enabled = true);
       if (!state.captions.length) generateDefaultCaptions();
       syncCapLangBtns();
-      $("capStyleSelect").value = "hybrid";
+      $("capStyleSelect").value = "pro";
+      $("overlayStyleSelect").value = "pro";
+      $("hlColorSelect").value = "#059669";
+      $("thumbTemplate").value = "pro";
       $("editorialNotesToggle").checked = true;
       $("brollFreqSelect").value = "auto";
       $("musicSelect").value = "luxury";
@@ -3922,7 +4458,7 @@ Website: https://${siteClean}
       $("seekSlider").value = 0;
       resizePreviewCanvas();
       if (!state.playing) togglePlay(false);
-      showToast("Magic Auto-Edit ready! Playing with captions, plans, sq.ft. cards & free music.");
+      showToast("Magic Auto-Edit ready! Playing Pro Lead-Gen tour with captions, plans & free music.");
     });
 
     // Export Buttons + YouTube Kit Buttons
@@ -3980,11 +4516,23 @@ Website: https://${siteClean}
     $("regenSeoBtn").addEventListener("click", () => { $("selectedTitle").dataset.auto = "1"; generateVoiceoverAndSeo(); });
     $("speakScriptBtn").addEventListener("click", () => {
       if (!("speechSynthesis" in window)) { showToast("Voice preview unsupported here."); return; }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance($("voiceoverOutput").value.replace(/\[[^\]]+\]/g, " "));
-      u.lang = state.script.lang === "ml" ? "ml-IN" : "en-IN";
-      u.onend = () => $("stopSpeakBtn").classList.add("hidden");
-      $("stopSpeakBtn").classList.remove("hidden"); window.speechSynthesis.speak(u);
+      state.editor.activeVoiceSlot = "a";
+      const cfg = resolveVoiceConfig("a");
+      if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+      syncVoiceUI();
+      $("stopSpeakBtn").classList.remove("hidden");
+      speakTtsVoiceover("a", $("voiceoverOutput").value);
+      showToast(`Previewing script with Voice A: ${cfg.fullLabel}`);
+    });
+    $("speakScriptBBtn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) { showToast("Voice preview unsupported here."); return; }
+      state.editor.activeVoiceSlot = "b";
+      const cfg = resolveVoiceConfig("b");
+      if (cfg.isPersona) { state.editor.voRate = cfg.rate; state.editor.voPitch = cfg.pitch; }
+      syncVoiceUI();
+      $("stopSpeakBtn").classList.remove("hidden");
+      speakTtsVoiceover("b", $("voiceoverOutput").value);
+      showToast(`Previewing script with Voice B: ${cfg.fullLabel}`);
     });
     $("stopSpeakBtn").addEventListener("click", () => { window.speechSynthesis.cancel(); $("stopSpeakBtn").classList.add("hidden"); });
     $("scriptToCaptionsBtn").addEventListener("click", () => {
@@ -4058,12 +4606,16 @@ Website: https://${siteClean}
     try { const sb = JSON.parse(localStorage.getItem(BRAND_KEY) || "null"); if (sb && sb.phone1) state.brand = { ...state.brand, ...sb }; } catch (_) {}
     initDefaultSegments(DEMO_DURATION);
     generateDefaultCaptions();
+    populateVoiceSelects();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => populateVoiceSelects();
+    }
     syncAllUI();
     updateMetaBox();
     renderSavedList();
     renderTimeline();
     renderCaptionEditor();
-    addAiMsg("ai", "Hi! 100% local & mobile-safe Cardboard AI Director ready. Try \"auto b-roll\", \"bigger text\", \"cut pauses\", \"Malayalam\", \"bright grade\", or \"ID top right\".");
+    addAiMsg("ai", "Hi! 100% local & free-forever AI Director ready. New in v3: Pro Lead-Gen clean white style, Luxury Gold Glass, and Voice A / B personas. Try \"Pro Lead-Gen\", \"Gold Glass\", \"Voice A\", \"Voice B\", or \"cut pauses\".");
   })();
   </script>
 

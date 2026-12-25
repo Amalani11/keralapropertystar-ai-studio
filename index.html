@@ -137,6 +137,10 @@
       .lg\:col-span-6 { grid-column: span 6 / span 6; }
       .lg\:col-span-7 { grid-column: span 7 / span 7; }
     }
+    .p-3\.5 { padding: 0.875rem; }
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .opacity-80 { opacity: 0.8; }
+    @media (min-width: 640px) { .sm\:flex-row { flex-direction: row; } }
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
@@ -586,18 +590,77 @@
 
     <!-- ==================== TAB 2: AI STUDIO, B-ROLL & SHORTS ==================== -->
     <section id="tab-studio" class="hidden space-y-4">
-      <!-- ONE-TAP MAGIC AUTO-EDIT BAR -->
-      <div class="card-panel p-3 space-y-2" style="border-color: var(--primary);">
+      <!-- SIMPLE / ADVANCED MODE SWITCHER -->
+      <div class="card-panel p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+          <button type="button" class="seg-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer" data-studio-mode="simple" data-active="true">Simple Mode (Easy)</button>
+          <button type="button" class="seg-btn px-3 py-1.5 rounded-md font-semibold cursor-pointer" data-studio-mode="advanced" data-active="false">Advanced Controls</button>
+        </div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">Default: <strong>Business Slide</strong> (clean, lead-gen style)</div>
+      </div>
+
+      <!-- SIMPLE MODE WORKFLOW CARD (VISIBLE BY DEFAULT) -->
+      <div id="simpleWorkflowCard" class="card-panel p-3.5 space-y-3" style="border-color: var(--primary);">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="font-bold text-sm">One-Tap Auto-Edit (Free &amp; Local)</div>
-            <div class="text-[11px] text-[var(--muted-foreground)]">Auto-cuts silences &amp; shaky/bad motion, adds pop-up captions, plans, sq.ft. cards, B-roll &amp; free music</div>
+            <h2 class="font-bold text-sm">Easy 3-Step Business Video Maker</h2>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Capture voice from your video → auto captions &amp; text overlay → simple business slide</p>
           </div>
           <span id="listenMlBadge" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] font-medium hidden">Listening...</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+
+        <!-- Step 1: Capture Voice from Video -> Captions & Text Overlay -->
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold">1. Capture Voice → Auto Captions &amp; Text Overlay</span>
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-[11px]">
+              <button type="button" class="seg-btn px-2 py-0.5 rounded font-semibold cursor-pointer font-ml" data-cap-voice-lang="ml-IN" data-active="true">മലയാളം</button>
+              <button type="button" class="seg-btn px-2 py-0.5 rounded font-semibold cursor-pointer" data-cap-voice-lang="en-IN" data-active="false">English</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="captureVoiceVideoBtn" type="button" class="btn-primary text-xs py-2 px-3 flex-1">🎙 Capture Voice from Video</button>
+            <button id="listenMlBtn" type="button" class="btn-secondary text-xs py-2 px-3 font-semibold font-ml">Mic Only</button>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+            Plays your video aloud so your phone mic hears and converts speech into captions &amp; text overlay (works best in Chrome on Android, quiet room). <strong>Can't use mic?</strong> Paste the spoken words below:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-1.5">
+            <input id="simpleVoiceTextInput" type="text" class="field-input py-1.5 text-xs font-ml flex-1" placeholder="Type/paste what is spoken (e.g. 4 BHK villa Tripunithura 8.4 cent 1.45 Cr...)" />
+            <button id="simpleConvertTextBtn" type="button" class="btn-secondary text-xs py-1.5 px-3 shrink-0 font-semibold">→ Apply to Video</button>
+          </div>
+        </div>
+
+        <!-- Step 2: 1-Tap Professional Business Slide Style -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">2. Choose Simple Business Style (For More Leads &amp; Sales)</div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <button type="button" class="seg-btn rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-2.5 text-center cursor-pointer space-y-0.5" data-simple-style="business" data-active="true">
+              <div class="font-bold text-xs">Business Slide</div>
+              <div class="text-[10px] opacity-80">White • Navy • Gold</div>
+            </button>
+            <button type="button" class="seg-btn rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-2.5 text-center cursor-pointer space-y-0.5" data-simple-style="execnavy" data-active="false">
+              <div class="font-bold text-xs">Executive Navy</div>
+              <div class="text-[10px] opacity-80">Deep Navy • Gold</div>
+            </button>
+            <button type="button" class="seg-btn rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-2.5 text-center cursor-pointer space-y-0.5" data-simple-style="emerald" data-active="false">
+              <div class="font-bold text-xs">Emerald Trust</div>
+              <div class="text-[10px] opacity-80">Clean White • Green</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADVANCED: ONE-TAP AUTO-EDIT BAR -->
+      <div data-adv-panel class="card-panel p-3 space-y-2 hidden" style="border-color: var(--primary);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">One-Tap Auto-Edit (Advanced)</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Auto-cuts silences &amp; shaky motion, applies Business Slide style, plans, sq.ft. cards &amp; free music</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
           <button id="magicAutoEditBtn" type="button" class="btn-primary text-xs py-2 px-2.5">⚡ Magic Auto-Edit</button>
-          <button id="listenMlBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold font-ml">🎙 Listen മലയാളം</button>
           <button id="cutBadTakesBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold">✂ Cut Bad Takes</button>
           <button id="testMusicBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold">🎵 Test Music</button>
         </div>
@@ -638,12 +701,12 @@
               <button id="playWithVoiceBtn" type="button" class="btn-secondary text-xs px-2.5 py-2 shrink-0 font-semibold" title="Preview video together with voiceover">🔊 + Voice</button>
               <button id="animTestBtn" type="button" class="btn-secondary text-xs px-2.5 py-2 shrink-0 font-semibold" title="Quick 5-second test of captions, amenities, B-roll & animations">✨ Anim Test</button>
               <button id="restartBtn" type="button" class="btn-secondary text-xs px-2.5 py-2 shrink-0">⟲</button>
-              <input id="seekSlider" type="range" min="0" max="48" step="0.1" value="0" class="flex-1 min-w-[90px]" />
-              <span id="timeReadout" class="font-mono text-xs tabular-nums text-[var(--muted-foreground)]">00:00 / 00:48</span>
+              <input id="seekSlider" type="range" min="0" max="300" step="0.1" value="0" class="flex-1 min-w-[90px]" />
+              <span id="timeReadout" class="font-mono text-xs tabular-nums text-[var(--muted-foreground)]">00:00 / 05:00</span>
             </div>
 
             <!-- Voiceover & Audio Mixer Panel -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div data-adv-panel class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold">Voiceover &amp; Audio Mixer (2 Voices + Personas)</span>
                 <span id="voStatusBadge" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">Voice A Ready</span>
@@ -723,19 +786,21 @@
             </div>
 
             <!-- Custom Text Overlay & Overlay Reference Safe-Zone -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+            <div data-adv-panel class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-semibold">Text Overlay &amp; Reference Guide</span>
-                <label class="flex items-center gap-1 text-xs cursor-pointer"><input id="customTextToggle" type="checkbox" class="accent-[var(--primary)]" /> Show Custom Text</label>
+                <label class="flex items-center gap-1 text-xs cursor-pointer"><input id="customTextToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Show Custom Text</label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
                 <div class="sm:col-span-6">
-                  <input id="customTextInput" type="text" class="field-input py-1.5 text-xs font-ml" placeholder="Custom EN/മലയാളം banner (e.g. Direct Owner • Urgent)" value="Verified Listing • Direct Site Visit" />
+                  <input id="customTextInput" type="text" class="field-input py-1.5 text-xs font-ml" placeholder="Custom EN/മലയാളം banner (e.g. Direct Owner • Urgent)" value="Verified Listing • Book Site Visit" />
                 </div>
                 <div class="sm:col-span-3">
                   <select id="overlayStyleSelect" class="field-input py-1.5 text-xs">
-                    <option value="cinema" selected>Cinema HUD</option>
+                    <option value="business" selected>Business Slide</option>
+                    <option value="execnavy">Executive Navy</option>
                     <option value="pro">Pro Lead-Gen</option>
+                    <option value="cinema">Cinema HUD</option>
                     <option value="classic">Classic Card</option>
                     <option value="corner">Corner Spec</option>
                     <option value="minimal">Minimal Ticker</option>
@@ -755,18 +820,20 @@
             </div>
 
             <!-- Caption & Overlay Size Controls -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div data-adv-panel class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 hidden">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold">High-Tech Editing Style &amp; Cinema Controls</span>
+                <span class="text-xs font-semibold">Editing Style, Size &amp; Slide Controls</span>
                 <button id="resetSizesBtn" type="button" class="text-xs text-[var(--primary)] underline cursor-pointer">Reset</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs items-center">
                 <div class="sm:col-span-5">
                   <select id="capStyleSelect" class="field-input py-1.5 text-xs">
-                    <option value="cinema" selected>Cinema High-Tech HUD (Realistic Glass)</option>
-                    <option value="pro">Pro Lead-Gen (Clean White Card)</option>
+                    <option value="business" selected>Business Slide (White • Navy • Gold)</option>
+                    <option value="execnavy">Executive Navy Slide (Deep Navy • Gold)</option>
+                    <option value="pro">Emerald Trust (Clean White • Green)</option>
                     <option value="glass">Luxury Gold Glass (Dark Obsidian)</option>
                     <option value="agency">Modern Emerald Agency (High-Trust)</option>
+                    <option value="cinema">Cinema High-Tech HUD (Dark Glass)</option>
                     <option value="vox">Minimal Editorial Highlighter</option>
                     <option value="raj">Minimal Kinetic Reels (2-Word Fade)</option>
                     <option value="hybrid">Editorial × Kinetic Hybrid</option>
@@ -775,16 +842,17 @@
                 </div>
                 <div class="sm:col-span-4">
                   <select id="hlColorSelect" class="field-input py-1.5 text-xs">
-                    <option value="#10b981" selected>Accent: Emerald Signal</option>
-                    <option value="#d4af37">Accent: Architectural Gold</option>
-                    <option value="#38bdf8">Accent: HUD Cyan</option>
-                    <option value="#f8fafc">Accent: Pure Titanium</option>
-                    <option value="#ef4444">Accent: Alert Crimson</option>
+                    <option value="#b8860b" selected>Accent: Business Gold</option>
+                    <option value="#0f2942">Accent: Corporate Navy</option>
+                    <option value="#047857">Accent: Emerald Trust</option>
+                    <option value="#10b981">Accent: Bright Emerald</option>
+                    <option value="#d4af37">Accent: Luxury Gold</option>
+                    <option value="#0284c7">Accent: Royal Sky</option>
                   </select>
                 </div>
                 <div class="sm:col-span-3 flex flex-wrap gap-2">
                   <label class="flex items-center gap-1 cursor-pointer text-[11px]">
-                    <input id="editorialNotesToggle" type="checkbox" checked class="accent-[var(--primary)]" /> HUD Cards
+                    <input id="editorialNotesToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Info Cards
                   </label>
                   <label class="flex items-center gap-1 cursor-pointer text-[11px]">
                     <input id="letterboxToggle" type="checkbox" class="accent-[var(--primary)]" /> Film Bars
@@ -805,14 +873,14 @@
                   <input id="capOffsetSlider" type="range" min="-20" max="120" step="5" value="0" class="w-full" />
                 </label>
                 <label class="space-y-1">
-                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Caption Box</span><span id="capBgVal" class="font-mono">76%</span></span>
-                  <input id="capBgSlider" type="range" min="0" max="95" step="5" value="76" class="w-full" />
+                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Caption Box</span><span id="capBgVal" class="font-mono">95%</span></span>
+                  <input id="capBgSlider" type="range" min="0" max="98" step="2" value="95" class="w-full" />
                 </label>
               </div>
             </div>
 
             <!-- Full Color Grading Panel -->
-            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+            <div data-adv-panel class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5 hidden">
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <span class="text-xs font-semibold">Color Grading &amp; Look</span>
                 <div class="flex items-center gap-2">
@@ -836,22 +904,22 @@
                   <input id="gContrastSlider" type="range" min="70" max="150" step="1" value="106" class="w-full" />
                 </label>
                 <label class="space-y-1">
-                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Saturation</span><span id="gSatVal" class="font-mono">116%</span></span>
-                  <input id="gSatSlider" type="range" min="40" max="180" step="2" value="116" class="w-full" />
+                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Saturation</span><span id="gSatVal" class="font-mono">112%</span></span>
+                  <input id="gSatSlider" type="range" min="40" max="180" step="2" value="112" class="w-full" />
                 </label>
                 <label class="space-y-1">
-                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Warmth</span><span id="gWarmVal" class="font-mono">8%</span></span>
-                  <input id="gWarmSlider" type="range" min="0" max="45" step="1" value="8" class="w-full" />
+                  <span class="flex justify-between text-[var(--muted-foreground)]"><span>Warmth</span><span id="gWarmVal" class="font-mono">6%</span></span>
+                  <input id="gWarmSlider" type="range" min="0" max="45" step="1" value="6" class="w-full" />
                 </label>
               </div>
             </div>
 
             <!-- Theme, Music, Reframe & Layer Toggles -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div data-adv-panel class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs hidden">
               <div><label class="field-label" for="themeSelect">Brand Theme</label>
                 <select id="themeSelect" class="field-input py-1.5 text-xs">
-                  <option value="emerald" selected>Emerald &amp; Gold</option><option value="dark">Obsidian Gold</option>
-                  <option value="royal">Royal Navy</option><option value="coral">Sunset Coral</option>
+                  <option value="royal" selected>Corporate Navy</option><option value="emerald">Emerald &amp; Gold</option>
+                  <option value="dark">Obsidian Gold</option><option value="coral">Sunset Coral</option>
                 </select>
               </div>
               <div><label class="field-label" for="musicSelect">BG Music</label>
@@ -863,7 +931,7 @@
               <div><label class="field-label" for="reframeSelect">9:16 Reframe</label>
                 <select id="reframeSelect" class="field-input py-1.5 text-xs">
                   <option value="blur" selected>Fit + Blur BG</option>
-                  <option value="blackcard">Black Frame Card (Raj)</option>
+                  <option value="blackcard">Black Frame Card</option>
                   <option value="crop">Full Crop Fill</option>
                 </select>
               </div>
@@ -874,21 +942,21 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs pt-2 border-t border-[var(--border)]">
-              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleIntro" type="checkbox" checked class="accent-[var(--primary)]" /> Intro Hook</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleLowerThird" type="checkbox" checked class="accent-[var(--primary)]" /> Property Card</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleOutro" type="checkbox" checked class="accent-[var(--primary)]" /> Outro CTA</label>
+            <div data-adv-panel class="flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs pt-2 border-t border-[var(--border)] hidden">
+              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleIntro" type="checkbox" checked class="accent-[var(--primary)]" /> Intro Slide</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleLowerThird" type="checkbox" checked class="accent-[var(--primary)]" /> Property Bar</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="toggleOutro" type="checkbox" checked class="accent-[var(--primary)]" /> Outro Slide</label>
               <label class="flex items-center gap-1 cursor-pointer"><input id="toggleWatermark" type="checkbox" checked class="accent-[var(--primary)]" /> Logo Bug</label>
               <label class="flex items-center gap-1 cursor-pointer"><input id="toggleOriginalAudio" type="checkbox" checked class="accent-[var(--primary)]" /> Orig Audio</label>
             </div>
           </div>
 
           <!-- Smart Auto-Cut Timeline -->
-          <div class="card-panel p-4 space-y-2.5">
+          <div data-adv-panel class="card-panel p-4 space-y-2.5 hidden">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="font-semibold text-sm">Smart Auto-Cut Timeline</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Active: <span id="activeDurReadout" class="font-mono font-semibold text-[var(--foreground)]">00:48</span> • Tap clip to cut/keep</p>
+                <p class="text-xs text-[var(--muted-foreground)]">Active: <span id="activeDurReadout" class="font-mono font-semibold text-[var(--foreground)]">05:00</span> • Tap clip to cut/keep</p>
               </div>
               <div class="flex gap-1.5">
                 <button id="timelineAutoCutBtn" type="button" class="btn-secondary text-xs px-2.5 py-1">Auto-Cut</button>
@@ -903,7 +971,7 @@
         <!-- Right: B-Roll & Animations + Cardboard AI Director + Captions -->
         <div class="lg:col-span-5 space-y-4">
           <!-- B-Roll & Property Entity Animations -->
-          <div class="card-panel p-4 space-y-3">
+          <div data-adv-panel class="card-panel p-4 space-y-3 hidden">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-bold text-sm">B-Roll, Plans &amp; Regular Pop-Ups</h2>
@@ -954,7 +1022,7 @@
           </div>
 
           <!-- Cardboard AI Director -->
-          <div class="card-panel p-4 space-y-2.5">
+          <div data-adv-panel class="card-panel p-4 space-y-2.5 hidden">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-bold text-sm">Cardboard AI Director</h2>
@@ -1040,8 +1108,10 @@
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div><label class="field-label" for="thumbTemplate">Template</label>
                 <select id="thumbTemplate" class="field-input">
-                  <option value="cinema" selected>Cinema High-Tech Glass</option>
-                  <option value="pro">Pro Lead-Gen (Clean White Card)</option>
+                  <option value="business" selected>Business Slide (White • Navy • Gold)</option>
+                  <option value="execnavy">Executive Navy Slide (Deep Navy • Gold)</option>
+                  <option value="pro">Emerald Trust (Clean White • Green)</option>
+                  <option value="cinema">Cinema High-Tech Glass</option>
                   <option value="glass">Luxury Gold Glass (Dark)</option>
                   <option value="split">Luxury Split Card</option>
                   <option value="bold">Bold Price Banner</option>
@@ -1100,7 +1170,9 @@
               </div>
               <div><label class="field-label" for="scriptFormat">Length</label>
                 <select id="scriptFormat" class="field-input">
-                  <option value="full" selected>Full YouTube (60–90s)</option><option value="shorts">Shorts (30–45s)</option>
+                  <option value="five" selected>5-Min Full Tour (~5 min)</option>
+                  <option value="full">Full YouTube (60–90s)</option>
+                  <option value="shorts">Shorts (30–45s)</option>
                 </select>
               </div>
             </div>
@@ -1266,7 +1338,7 @@
 
     const STORAGE_KEY = "kps_studio_v2_saved";
     const BRAND_KEY = "kps_studio_v2_brand";
-    const DEMO_DURATION = 48;
+    const DEMO_DURATION = 300;
 
     const DEFAULT_AMENITIES = [
       "Gated Community", "Car Parking (2+)", "Open Well", "Borewell",
@@ -1381,10 +1453,10 @@
         capSize: 1.0,
         ovSize: 1.0,
         capOffset: 0,
-        capBg: 88,
+        capBg: 95,
         gradePreset: "warm",
         grade: { b: 103, c: 106, s: 112, w: 6 },
-        theme: "emerald",
+        theme: "royal",
         music: "luxury",
         reframe: "blur",
         speed: 1,
@@ -1395,8 +1467,8 @@
         originalAudio: true,
         highlightBadge: "",
         brollFreq: "auto",
-        animEntities: true,
-        animPulsePrice: true,
+        animEntities: false,
+        animPulsePrice: false,
         animMapPin: true,
         animKenBurns: true,
         voMode: "tts",
@@ -1409,35 +1481,38 @@
         volOrig: 85,
         volVo: 100,
         volMusic: 35,
-        customTextOn: false,
-        customText: "Verified Listing • Direct Site Visit",
-        overlayStyle: "cinema",
+        customTextOn: true,
+        customText: "Verified Listing • Book Site Visit",
+        overlayStyle: "business",
         refGuide: "none",
-        capStyle: "cinema",
-        hlColor: "#10b981",
-        editorialNotes: true,
+        capStyle: "business",
+        hlColor: "#b8860b",
+        editorialNotes: false,
         letterbox: false,
         testImgMode: "pip"
       },
+
+      studioMode: "simple",
+      captureVoiceLang: "ml-IN",
 
       testImg: null,
       testImgName: "",
 
       broll: [
-        { id: "br_specs", kind: "card", cardType: "specs", label: "Details HUD", enabled: true },
-        { id: "br_plan", kind: "card", cardType: "plan", label: "CAD Blueprint", enabled: true },
-        { id: "br_sqft", kind: "card", cardType: "sqft", label: "Area & Rate", enabled: true },
-        { id: "br_map", kind: "card", cardType: "map", label: "GPS Radar", enabled: true },
-        { id: "br_amen", kind: "card", cardType: "amenities", label: "Specs Matrix", enabled: true }
+        { id: "br_specs", kind: "card", cardType: "specs", label: "Key Highlights", enabled: true },
+        { id: "br_plan", kind: "card", cardType: "plan", label: "Area & Layout", enabled: true },
+        { id: "br_sqft", kind: "card", cardType: "sqft", label: "Price Summary", enabled: true },
+        { id: "br_map", kind: "card", cardType: "map", label: "Location & Access", enabled: true },
+        { id: "br_amen", kind: "card", cardType: "amenities", label: "Amenities Slide", enabled: true }
       ],
 
       thumb: {
-        mode: "16:9", template: "cinema", lang: "both", scale: 1.0,
+        mode: "16:9", template: "business", lang: "both", scale: 1.0,
         badge: "FOR SALE", headline: "4 BHK LUXURY VILLA",
         subheadline: "തൃപ്പൂണിത്തുറയിൽ ആഡംബര വില്ല", showPhone: true, showId: true,
       },
 
-      script: { lang: "en", style: "professional", format: "full" },
+      script: { lang: "en", style: "professional", format: "five" },
       segments: [],
       captions: [],
       aiHistory: [],
@@ -1897,13 +1972,13 @@
       // Tiny clean sample indicator pill so users know real video replaces this
       ctx.save();
       const entities = (state.videoMeta.entities || "").split(",").map(s => s.trim()).filter(Boolean);
-      const label = (entities[idx] || "ARCHITECTURAL VIEW").toUpperCase() + "  •  SAMPLE";
-      ctx.font = `600 ${Math.max(9.5, 10 * sc)}px monospace`;
+      const label = (entities[idx] || "Sample Preview").toUpperCase() + "  •  SAMPLE";
+      ctx.font = `600 ${Math.max(9.5, 10 * sc)}px system-ui, sans-serif`;
       const tw = ctx.measureText(label).width + 20 * sc;
-      ctx.fillStyle = "rgba(8,12,20,0.58)";
-      roundRect(ctx, w - tw - 16 * sc, h * 0.04, tw, 22 * sc, 4 * sc); ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = "rgba(226,232,240,0.85)"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(15,41,66,0.72)";
+      roundRect(ctx, w - tw - 16 * sc, h * 0.04, tw, 22 * sc, 5 * sc); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
       ctx.fillText(label, w - 26 * sc, h * 0.04 + 11 * sc);
       ctx.restore();
     }
@@ -1929,7 +2004,9 @@
     function drawCleanInfoCard(ctx, x, y, label, mainText, subText, prog, s, ovS, styleMode, accentColor) {
       const p = Math.max(0, Math.min(1, prog));
       const ease = Math.min(1, p * 3.8);
-      const isDark = styleMode === "glass" || styleMode === "agency";
+      const isDark = styleMode === "glass" || styleMode === "agency" || styleMode === "execnavy";
+      const isNavy = styleMode === "execnavy";
+      const isBizLight = styleMode === "business";
       ctx.save();
       ctx.translate(x, y + (1 - ease) * 10 * s);
       ctx.globalAlpha = ease;
@@ -1942,34 +2019,34 @@
       const cardH = (subText ? 66 : 48) * s * ovS;
 
       // Soft architectural elevation shadow
-      ctx.shadowColor = "rgba(15, 23, 42, 0.24)";
+      ctx.shadowColor = "rgba(15, 41, 66, 0.24)";
       ctx.shadowBlur = 18 * s;
       ctx.shadowOffsetY = 6 * s;
-      ctx.fillStyle = isDark ? "rgba(11, 15, 25, 0.88)" : "rgba(255, 255, 255, 0.96)";
-      roundRect(ctx, 0, 0, cardW, cardH, 10 * s);
+      ctx.fillStyle = isNavy ? "rgba(15, 41, 66, 0.95)" : (isDark ? "rgba(11, 15, 25, 0.88)" : "rgba(255, 255, 255, 0.97)");
+      roundRect(ctx, 0, 0, cardW, cardH, isBizLight || isNavy ? 8 * s : 10 * s);
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.shadowBlur = 0;
       ctx.shadowOffsetY = 0;
 
       // Hairline border
-      ctx.strokeStyle = styleMode === "glass" ? "rgba(212, 175, 55, 0.65)" : (isDark ? "rgba(255,255,255,0.16)" : "rgba(15,23,42,0.08)");
+      ctx.strokeStyle = isNavy ? "rgba(197, 155, 39, 0.55)" : (styleMode === "glass" ? "rgba(212, 175, 55, 0.65)" : (isDark ? "rgba(255,255,255,0.16)" : "rgba(15,41,66,0.12)"));
       ctx.lineWidth = 1.2 * s;
-      roundRect(ctx, 0, 0, cardW, cardH, 10 * s);
+      roundRect(ctx, 0, 0, cardW, cardH, isBizLight || isNavy ? 8 * s : 10 * s);
       ctx.stroke();
 
       // Slim vertical accent strip
-      ctx.fillStyle = styleMode === "glass" ? "#d4af37" : accentColor;
-      roundRect(ctx, 0, 10 * s * ovS, 3.5 * s, cardH - 20 * s * ovS, 2 * s);
+      ctx.fillStyle = isNavy ? "#c59b27" : (isBizLight ? "#0f2942" : (styleMode === "glass" ? "#d4af37" : accentColor));
+      roundRect(ctx, 0, 10 * s * ovS, 3.8 * s, cardH - 20 * s * ovS, 2 * s);
       ctx.fill();
 
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = styleMode === "glass" ? "#d4af37" : accentColor;
+      ctx.fillStyle = isNavy ? "#c59b27" : (isBizLight ? "#b8860b" : (styleMode === "glass" ? "#d4af37" : accentColor));
       ctx.font = `700 ${9.5 * s * ovS}px system-ui, sans-serif`;
       ctx.fillText(label.toUpperCase(), 14 * s, 16 * s * ovS);
 
-      ctx.fillStyle = isDark ? "#f8fafc" : "#0f172a";
+      ctx.fillStyle = isDark ? "#f8fafc" : (isBizLight ? "#0f2942" : "#0f172a");
       ctx.font = `700 ${14 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
       ctx.fillText(mainText, 14 * s, 34 * s * ovS);
 
@@ -1982,9 +2059,9 @@
     }
 
     function drawVoxPaperNote(ctx, x, y, label, mainText, subText, prog, s, ovS, hlColor) {
-      const styleMode = state.editor.capStyle || "cinema";
-      if (styleMode === "cinema" || styleMode === "pro" || styleMode === "glass" || styleMode === "agency" || styleMode === "classic") {
-        return drawCleanInfoCard(ctx, x, y, label, mainText, subText, prog, s, ovS, styleMode === "cinema" ? "glass" : styleMode, hlColor || "#10b981");
+      const styleMode = state.editor.capStyle || "business";
+      if (styleMode === "business" || styleMode === "execnavy" || styleMode === "cinema" || styleMode === "pro" || styleMode === "glass" || styleMode === "agency" || styleMode === "classic") {
+        return drawCleanInfoCard(ctx, x, y, label, mainText, subText, prog, s, ovS, styleMode === "cinema" ? "glass" : styleMode, hlColor || "#b8860b");
       }
       const p = Math.max(0, Math.min(1, prog));
       const ease = easeOutCubic(Math.min(1, p * 3.5));
@@ -2060,6 +2137,124 @@
         ctx.filter = "none";
         const lbl = `${item.label || "PROPERTY VIEW"}`.toUpperCase();
         drawCleanInfoCard(ctx, 20 * s, (isShort ? 120 : 76) * s + slideY, "ARCHITECTURAL VIEW", lbl, pr.locality, Math.min(1, localProg * 2), s, ovS, isProLight ? "pro" : "glass", hl);
+      } else if (cs === "business" || cs === "execnavy") {
+        // Simple, High-Trust Corporate Business Presentation Slide (White/Navy/Gold)
+        const isNavy = cs === "execnavy";
+        const bgCol = isNavy ? "rgba(15, 41, 66, 0.96)" : "rgba(248, 250, 252, 0.97)";
+        const inkMain = isNavy ? "#f8fafc" : "#0f2942";
+        const inkSub = isNavy ? "#cbd5e1" : "#334155";
+        const gold = "#c59b27";
+        const navy = "#0f2942";
+        const p1 = fmtPhone(state.brand.phone1);
+
+        // Soft full-frame presentation slide
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, w, h);
+
+        // Clean corporate top accent bar
+        ctx.fillStyle = isNavy ? gold : navy;
+        ctx.fillRect(0, 0, w, (isShort ? 14 : 10) * s);
+
+        const padX = (isShort ? 44 : 74) * s;
+        const topY = (isShort ? 110 : 74) * s + slideY * 0.5;
+        const cardW = w - padX * 2;
+
+        // Eyebrow brand label + thin gold underline
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillStyle = gold;
+        ctx.font = `700 ${(isShort ? 14 : 13) * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(`${state.brand.website.toUpperCase()}   •   PROPERTY ID: ${pr.id}`, padX, topY);
+        ctx.fillRect(padX, topY + 18 * s, 54 * s, 3 * s);
+
+        const slideTitles = {
+          specs: pr.type === "plot" ? "Plot Overview & Key Facts" : "Property Overview & Key Facts",
+          plan: pr.type === "plot" ? "Land Area & Plot Layout" : "Space, Area & Layout Summary",
+          sqft: "Price & Area Breakdown",
+          map: "Prime Location & Connectivity",
+          amenities: "Key Amenities & Advantages"
+        };
+        ctx.fillStyle = inkMain;
+        ctx.font = `800 ${(isShort ? 34 : 36) * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(slideTitles[item.cardType] || "Property Highlights", padX, topY + (isShort ? 56 : 52) * s);
+
+        // Clean white inner panel on light/navy contrast
+        const boxY = topY + (isShort ? 96 : 86) * s;
+        const boxH = h - boxY - (isShort ? 130 : 94) * s;
+        ctx.fillStyle = isNavy ? "rgba(255,255,255,0.07)" : "#ffffff";
+        roundRect(ctx, padX, boxY, cardW, boxH, 12 * s); ctx.fill();
+        ctx.strokeStyle = isNavy ? "rgba(197,155,39,0.4)" : "rgba(15,41,66,0.12)";
+        ctx.lineWidth = 1.5; ctx.stroke();
+
+        const bullets = item.cardType === "specs"
+          ? [
+              ["Listing Type", `${typeLabel("en")} (${pr.furnishing})`],
+              ["Total Area", areaSummary("en")],
+              ["Asking Price", priceDisplay("en")],
+              ["Road & Facing", `${pr.facing} Facing • ${pr.road}`]
+            ]
+          : item.cardType === "plan"
+          ? [
+              ["Land Extent", pr.cents ? `${pr.cents} Cents (≈ ${Math.round(Number(pr.cents) * 435.6).toLocaleString()} sq.ft.)` : "Residential Unit"],
+              ["Built-up Area", pr.type === "plot" ? "Ready to Build Plot" : `${pr.sqft || "-"} sq.ft. (${pr.bhk} • ${pr.baths})`],
+              ["Road Access", pr.road],
+              ["Orientation", `${pr.facing} Facing • Clear Boundary`]
+            ]
+          : item.cardType === "sqft"
+          ? (() => {
+              const totalRs = pr.priceUnit === "Crore" ? Number(pr.price || 0) * 10000000 : pr.priceUnit === "Lakhs" ? Number(pr.price || 0) * 100000 : 0;
+              const perSqft = totalRs && pr.sqft ? Math.round(totalRs / Number(pr.sqft)) : 0;
+              const perCent = totalRs && pr.cents ? (totalRs / Number(pr.cents) / 100000).toFixed(1) : 0;
+              return [
+                ["Total Price", priceDisplay("en")],
+                ["Property Area", areaSummary("en")],
+                [pr.type === "plot" ? "Approx. Rate / Cent" : "Approx. Rate / Sq.Ft.", pr.type === "plot" && perCent ? `₹${perCent} Lakhs / Cent` : perSqft ? `₹${perSqft.toLocaleString()} / sq.ft.` : pr.priceUnit],
+                ["Negotiability", pr.negotiable ? "Direct Owner • Open to Genuine Offers" : "Verified Asking Price"]
+              ];
+            })()
+          : item.cardType === "map"
+          ? [
+              ["Locality", `${pr.locality}`],
+              ["District", `${pr.district}, Kerala`],
+              ["Nearby Landmarks", pr.nearby],
+              ["Site Visit", "Google Maps pin available via WhatsApp"]
+            ]
+          : pr.amenities.slice(0, 6).map((a, i) => [`Feature 0${i + 1}`, `${a}`]);
+
+        const rowCount = bullets.length;
+        const rowH = Math.min(68 * s, (boxH - 28 * s) / Math.max(1, rowCount));
+        bullets.forEach((b, i) => {
+          const ry = boxY + 18 * s + i * rowH;
+          // Gold square bullet mark
+          ctx.fillStyle = gold;
+          ctx.fillRect(padX + 26 * s, ry + rowH * 0.5 - 4 * s, 8 * s, 8 * s);
+          ctx.textAlign = "left";
+          ctx.fillStyle = isNavy ? "#e2e8f0" : navy;
+          ctx.font = `700 ${(isShort ? 15 : 16) * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(b[0], padX + 46 * s, ry + rowH * 0.5);
+          ctx.textAlign = isShort ? "left" : "right";
+          ctx.fillStyle = inkSub;
+          ctx.font = `600 ${(isShort ? 14 : 16) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          if (isShort) {
+            ctx.fillText(String(b[1]).slice(0, 34), padX + 46 * s, ry + rowH * 0.5 + 22 * s);
+          } else {
+            ctx.fillText(String(b[1]).slice(0, 48), padX + cardW - 26 * s, ry + rowH * 0.5);
+          }
+          if (i < rowCount - 1) {
+            ctx.strokeStyle = isNavy ? "rgba(255,255,255,0.1)" : "rgba(15,41,66,0.08)";
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(padX + 26 * s, ry + rowH); ctx.lineTo(padX + cardW - 26 * s, ry + rowH); ctx.stroke();
+          }
+        });
+
+        // Clean Corporate Sales CTA Footer Bar
+        const fH = (isShort ? 68 : 54) * s;
+        ctx.fillStyle = isNavy ? "#071726" : navy;
+        ctx.fillRect(0, h - fH, w, fH);
+        ctx.fillStyle = gold; ctx.fillRect(0, h - fH, w, 3 * s);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 ${(isShort ? 17 : 18) * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(isShort ? `Book Site Visit • WA ${p1}` : `BOOK A PRIVATE SITE VISIT   •   CALL / WHATSAPP: ${p1}   |   ${fmtPhone(state.brand.phone2)}`, w / 2, h - fH / 2);
       } else {
         // Keep real video visible behind translucent tinted architectural glass scrim!
         const scrim = ctx.createRadialGradient(w / 2, h / 2, w * 0.08, w / 2, h / 2, w * 0.72);
@@ -2345,10 +2540,10 @@
         enabledBroll.unshift({ id: "test_full", kind: "image", img: state.testImg, label: state.testImgName || "PLAN / IMAGE", enabled: true });
       }
       if (ed.brollFreq !== "off" && enabledBroll.length && !isIntro && !isOutro) {
-        const interval = ed.brollFreq === "auto" ? 8 : Number(ed.brollFreq);
+        const interval = ed.brollFreq === "auto" ? (dur >= 180 ? 22 : dur >= 90 ? 14 : 8) : Number(ed.brollFreq);
         const slot = Math.floor((t - 3.6) / interval);
         const within = (t - 3.6) - slot * interval;
-        const cutLen = 3.0;
+        const cutLen = dur >= 180 ? 4.2 : 3.2;
         if (slot >= 0 && within >= 2.0 && within <= 2.0 + cutLen) {
           const item = enabledBroll[slot % enabledBroll.length];
           drawBrollCutaway(ctx, w, h, item, (within - 2.0) / cutLen, isShort, s, ovS);
@@ -2387,40 +2582,44 @@
       vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,0.62)");
       ctx.fillStyle = vig; ctx.fillRect(0, h * 0.55, w, h * 0.45);
 
-      const cs = ed.capStyle || "cinema";
+      const cs = ed.capStyle || "business";
+      const isBusiness = cs === "business";
+      const isExecNavy = cs === "execnavy";
+      const isBiz = isBusiness || isExecNavy;
       const isCinema = cs === "cinema";
-      const isProStyle = cs === "pro";
-      const isGlassStyle = cs === "glass";
+      const isProStyle = cs === "pro" || isBusiness;
+      const isGlassStyle = cs === "glass" || isExecNavy;
       const isAgencyStyle = cs === "agency";
-      const accent = ed.hlColor || th.accent || "#10b981";
+      const accent = isBiz ? "#c59b27" : (ed.hlColor || th.accent || "#b8860b");
+      const navy = "#0f2942";
 
-      // Subtle architectural frame brackets (Cinema / Glass HUD look)
+      // Subtle architectural frame brackets ONLY in Cinema HUD mode
       if (isCinema && !isOutro) {
         drawCornerBrackets(ctx, 12 * s, 12 * s, w - 24 * s, h - 24 * s, 14 * s, "rgba(255,255,255,0.22)", 1.1);
       }
 
-      // 3. Top Brand Bug & Property ID Badge (Zero emojis, crisp geometric monogram)
+      // 3. Top Brand Bug & Property ID Badge
       if (ed.showWatermark) {
         const pad = 20 * s;
         ctx.save();
         const bw = 236 * s * ovS, bh = 38 * s * ovS;
-        ctx.fillStyle = "rgba(8,12,20,0.72)";
-        roundRect(ctx, pad, pad, bw, bh, isCinema ? 6 * s : 9 * s); ctx.fill();
-        ctx.strokeStyle = isCinema ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.08)";
+        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.95)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.72)");
+        roundRect(ctx, pad, pad, bw, bh, isBiz ? 6 * s : (isCinema ? 6 * s : 9 * s)); ctx.fill();
+        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.12)");
         ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
-        roundRect(ctx, pad + 5 * s, pad + 5 * s, bh - 10 * s, bh - 10 * s, isCinema ? 4 * s : 6 * s); ctx.fill();
-        ctx.fillStyle = (isGlassStyle || accent === "#f8fafc") ? "#0f172a" : "#ffffff";
+        ctx.fillStyle = isBusiness ? navy : (isGlassStyle ? "#c59b27" : accent);
+        roundRect(ctx, pad + 5 * s, pad + 5 * s, bh - 10 * s, bh - 10 * s, 5 * s); ctx.fill();
+        ctx.fillStyle = (isGlassStyle && !isBusiness) ? "#0f2942" : "#ffffff";
         ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("KS", pad + 5 * s + (bh - 10 * s) / 2, pad + bh / 2 + 0.5);
-        ctx.textAlign = "left"; ctx.fillStyle = "#f8fafc";
-        ctx.font = `600 ${12 * s * ovS}px system-ui, sans-serif`;
+        ctx.textAlign = "left"; ctx.fillStyle = isBusiness ? navy : "#f8fafc";
+        ctx.font = `700 ${12 * s * ovS}px system-ui, sans-serif`;
         ctx.fillText(state.brand.website, pad + bh + 4 * s, pad + (pr.showIdOnVideo && pr.idPosition === "top-left" ? bh * 0.35 : bh * 0.5));
         if (pr.showIdOnVideo && pr.idPosition === "top-left") {
-          ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
-          ctx.font = `700 ${10 * s * ovS}px monospace`;
-          ctx.fillText(pr.id, pad + bh + 4 * s, pad + bh * 0.72);
+          ctx.fillStyle = isBusiness ? "#b8860b" : accent;
+          ctx.font = `700 ${10 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`ID: ${pr.id}`, pad + bh + 4 * s, pad + bh * 0.72);
         }
         ctx.restore();
       }
@@ -2428,14 +2627,15 @@
       // Separate ID Badge if positioned top-right or bottom-right
       if (pr.showIdOnVideo && pr.idPosition !== "top-left" && !isOutro) {
         ctx.save();
-        ctx.font = `700 ${11.5 * s * ovS}px monospace`;
-        const txt = `ID  ${pr.id}`;
+        ctx.font = `700 ${11.5 * s * ovS}px system-ui, sans-serif`;
+        const txt = `ID: ${pr.id}`;
         const bw = ctx.measureText(txt).width + 24 * s, bh = 28 * s * ovS;
         const bx = w - bw - 20 * s;
         const by = pr.idPosition === "top-right" ? 20 * s : h - bh - (isShort ? 148 : 98) * s;
-        ctx.fillStyle = "rgba(8,12,20,0.78)"; roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
-        ctx.strokeStyle = accent; ctx.lineWidth = 1.1; ctx.stroke();
-        ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.95)" : (isExecNavy ? "rgba(15,41,66,0.94)" : "rgba(8,12,20,0.78)");
+        roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
+        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.22)" : accent; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = isBusiness ? navy : "#f8fafc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(txt, bx + bw / 2, by + bh / 2);
         ctx.restore();
       }
@@ -2444,14 +2644,16 @@
       if (ed.animMapPin && !isIntro && !isOutro && !ed.highlightBadge) {
         ctx.save();
         const txt = pr.locality.toUpperCase();
-        ctx.font = `600 ${10.5 * s * ovS}px monospace`;
+        ctx.font = `600 ${10.5 * s * ovS}px system-ui, sans-serif`;
         const bw = ctx.measureText(txt).width + 38 * s, bh = 26 * s * ovS;
         const bx = isShort ? 20 * s : w - bw - 20 * s;
         const by = isShort ? 66 * s * ovS : 20 * s;
-        ctx.fillStyle = "rgba(8,12,20,0.68)"; roundRect(ctx, bx, by, bw, bh, 4 * s); ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1; ctx.stroke();
-        drawVecIcon(ctx, "pin", bx + 14 * s, by + bh / 2, 11 * s, accent);
-        ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.94)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
+        roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
+        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
+        ctx.lineWidth = 1; ctx.stroke();
+        drawVecIcon(ctx, "pin", bx + 14 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
+        ctx.fillStyle = isBusiness ? navy : "#e2e8f0"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
         ctx.fillText(txt, bx + 26 * s, by + bh / 2 + 0.5);
         ctx.restore();
       }
@@ -2464,14 +2666,16 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, fade);
         const txt = ed.captionLang === "ml" ? (ML_AMENITY[am] || am) : am.toUpperCase();
-        ctx.font = `600 ${10.5 * s * ovS}px "Noto Sans Malayalam", monospace`;
+        ctx.font = `600 ${10.5 * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         const bw = ctx.measureText(txt).width + 38 * s, bh = 26 * s * ovS;
         const bx = 20 * s;
         const by = isShort ? 102 * s * ovS : 66 * s * ovS;
-        ctx.fillStyle = "rgba(8,12,20,0.68)"; roundRect(ctx, bx, by, bw, bh, 4 * s); ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1; ctx.stroke();
-        drawVecIcon(ctx, "check", bx + 14 * s, by + bh / 2, 11 * s, accent);
-        ctx.fillStyle = "#f1f5f9"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.94)" : (isExecNavy ? "rgba(15,41,66,0.92)" : "rgba(8,12,20,0.68)");
+        roundRect(ctx, bx, by, bw, bh, 5 * s); ctx.fill();
+        ctx.strokeStyle = isBusiness ? "rgba(15,41,66,0.14)" : (isExecNavy ? "rgba(197,155,39,0.45)" : "rgba(255,255,255,0.14)");
+        ctx.lineWidth = 1; ctx.stroke();
+        drawVecIcon(ctx, "check", bx + 14 * s, by + bh / 2, 11 * s, isBusiness ? "#b8860b" : accent);
+        ctx.fillStyle = isBusiness ? navy : "#f1f5f9"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
         ctx.fillText(txt, bx + 26 * s, by + bh / 2 + 0.5);
         ctx.restore();
       }
@@ -2480,7 +2684,7 @@
       if (ed.highlightBadge) {
         ctx.save();
         const txt = ed.highlightBadge.toUpperCase();
-        ctx.font = `700 ${11 * s * ovS}px monospace`;
+        ctx.font = `700 ${11 * s * ovS}px system-ui, sans-serif`;
         const bw = ctx.measureText(txt).width + 24 * s, bh = 26 * s * ovS;
         const bx = isShort ? (w - bw) / 2 : w - bw - 20 * s;
         const by = isShort ? 68 * s * ovS : 20 * s;
@@ -2490,20 +2694,32 @@
         ctx.restore();
       }
 
-      // 4. Intro Hook Card (Sleek Architectural Title Reveal)
+      // 4. Intro Hook Card (Business Slide / Executive Navy / Cinema HUD / Pro)
       if (isIntro) {
         const inP = easeOutExpo(Math.min(1, t / 0.55));
         const outP = t > 3.1 ? Math.max(0, 1 - (t - 3.1) / 0.5) : 1;
         ctx.save();
         ctx.globalAlpha = Math.max(0, inP * outP);
         ctx.translate(0, (1 - inP) * 16 * s);
-        const cw = isShort ? w * 0.88 : w * 0.64, ch = isShort ? 176 * s * ovS : 152 * s * ovS;
-        const cx = (w - cw) / 2, cy = isShort ? h * 0.22 : h * 0.28;
-        if (isCinema) {
+        const cw = isShort ? w * 0.88 : w * 0.66, ch = isShort ? 182 * s * ovS : 158 * s * ovS;
+        const cx = (w - cw) / 2, cy = isShort ? h * 0.22 : h * 0.27;
+        if (isBiz) {
+          ctx.shadowColor = "rgba(15,41,66,0.32)"; ctx.shadowBlur = 28 * s; ctx.shadowOffsetY = 10 * s;
+          ctx.fillStyle = isExecNavy ? "rgba(15,41,66,0.96)" : "rgba(255,255,255,0.98)";
+          roundRect(ctx, cx, cy, cw, ch, 8 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = isExecNavy ? "rgba(197,155,39,0.58)" : "rgba(15,41,66,0.14)";
+          ctx.lineWidth = 1.4 * s; ctx.stroke();
+          // Top corporate bar
+          ctx.fillStyle = isExecNavy ? "#c59b27" : navy;
+          roundRect(ctx, cx, cy, cw, 5 * s, 2 * s); ctx.fill();
+          // Subtle gold divider rule
+          ctx.fillStyle = "#c59b27";
+          ctx.fillRect(w / 2 - 44 * s, cy + ch - 60 * s * ovS, 88 * s, 2 * s);
+        } else if (isCinema) {
           ctx.fillStyle = "rgba(8,12,20,0.82)"; roundRect(ctx, cx, cy, cw, ch, 10 * s); ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,0.16)"; ctx.lineWidth = 1.1; ctx.stroke();
           drawCornerBrackets(ctx, cx - 6 * s, cy - 6 * s, cw + 12 * s, ch + 12 * s, 14 * s, accent, 1.8 * s);
-          // Animated horizontal hairline rule under eyebrow
           const ruleW = (cw * 0.42) * inP;
           ctx.fillStyle = accent; ctx.fillRect(w / 2 - ruleW / 2, cy + 36 * s * ovS, ruleW, 1.8 * s);
         } else if (isProStyle) {
@@ -2518,56 +2734,111 @@
           ctx.lineWidth = 1.3 * s; ctx.stroke();
         }
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
-        ctx.font = `700 ${10.5 * s * ovS}px monospace`;
-        ctx.fillText(ed.captionLang === "ml" ? "വെരിഫൈഡ് ലിസ്റ്റിംഗ്" : `VERIFIED LISTING  •  ${pr.id}`, w / 2, cy + (isCinema ? 23 : 22) * s * ovS);
+        ctx.fillStyle = isBusiness ? "#b8860b" : (isExecNavy || isGlassStyle ? "#d4af37" : accent);
+        ctx.font = `700 ${11 * s * ovS}px system-ui, sans-serif`;
+        ctx.fillText(ed.captionLang === "ml" ? "വെരിഫൈഡ് ലിസ്റ്റിംഗ്" : `VERIFIED PROPERTY  •  ID ${pr.id}`, w / 2, cy + (isBiz ? 27 : (isCinema ? 23 : 22)) * s * ovS);
 
-        ctx.fillStyle = isProStyle ? "#0f172a" : "#ffffff";
+        ctx.fillStyle = isBusiness ? navy : (isExecNavy ? "#ffffff" : (isProStyle ? "#0f172a" : "#ffffff"));
         ctx.font = `800 ${(isShort ? 26 : 25) * s * ovS}px system-ui, sans-serif`;
         wrapLines(ctx, pr.title, cw - 40 * s, 2).forEach((ln, i) => ctx.fillText(ln, w / 2, cy + (64 + i * 29) * s * ovS));
 
-        ctx.fillStyle = isGlassStyle ? "#d4af37" : (isProStyle ? accent : "#34d399");
+        ctx.fillStyle = isBusiness ? "#8b6914" : (isExecNavy || isGlassStyle ? "#fde68a" : (isProStyle ? accent : "#34d399"));
         ctx.font = `700 ${(isShort ? 18 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
         ctx.fillText(`${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}   •   ${priceShort()}`, w / 2, cy + ch - 42 * s * ovS);
 
-        ctx.fillStyle = isProStyle ? "#475569" : "#94a3b8";
-        ctx.font = `500 ${11.5 * s * ovS}px monospace`;
+        ctx.fillStyle = isBusiness ? "#475569" : (isExecNavy ? "#cbd5e1" : (isProStyle ? "#475569" : "#94a3b8"));
+        ctx.font = `600 ${11.5 * s * ovS}px system-ui, sans-serif`;
         ctx.fillText(`${pr.locality.toUpperCase()}, ${pr.district.toUpperCase()}`, w / 2, cy + ch - 19 * s * ovS);
         ctx.restore();
       }
 
-      // 5. Outro CTA Card (Sleek Architectural End-Screen, zero emojis)
+      // 5. Outro Sales Slide CTA Card
       if (isOutro) {
         const a = easeOutCubic(Math.min(1, (t - (dur - 4)) / 0.45));
         ctx.save(); ctx.globalAlpha = Math.max(0, a);
-        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-        bgGrad.addColorStop(0, "#050911"); bgGrad.addColorStop(1, isGlassStyle ? "#181410" : "#071f18");
-        ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
-        drawCornerBrackets(ctx, 32 * s, 32 * s, w - 64 * s, h - 64 * s, 24 * s, isGlassStyle ? "#d4af37" : accent, 1.8 * s);
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
-        ctx.font = `700 ${12 * s * ovS}px monospace`;
-        ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.27);
-        ctx.fillStyle = "#ffffff"; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
-        ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.42);
-        ctx.fillStyle = "#94a3b8"; ctx.font = `600 ${24 * s * ovS}px system-ui, sans-serif`;
-        ctx.fillText(`ALTERNATE  ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.52);
-        ctx.fillStyle = isGlassStyle ? "#d4af37" : accent;
-        roundRect(ctx, w * 0.2, h * 0.62, w * 0.6, 44 * s * ovS, 6 * s); ctx.fill();
-        ctx.fillStyle = (isGlassStyle || accent === "#f8fafc") ? "#0f172a" : "#ffffff";
-        ctx.font = `700 ${14.5 * s * ovS}px monospace`;
-        ctx.fillText(`WHATSAPP "${pr.id}"  •  ${state.brand.website.toUpperCase()}`, w / 2, h * 0.62 + 22 * s * ovS);
-        ctx.fillStyle = "#64748b"; ctx.font = `500 ${11.5 * s * ovS}px monospace`;
-        ctx.fillText("GOOGLE MAPS PIN & FULL SPECIFICATIONS IN DESCRIPTION", w / 2, h * 0.78);
+        if (isBusiness) {
+          const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, "#ffffff"); bgGrad.addColorStop(1, "#f1f5f9");
+          ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = navy; ctx.fillRect(0, 0, w, 10 * s);
+          ctx.fillStyle = "#c59b27"; ctx.fillRect(0, 10 * s, w, 4 * s);
+          ctx.strokeStyle = "rgba(15,41,66,0.12)"; ctx.lineWidth = 1.6 * s;
+          roundRect(ctx, 28 * s, 32 * s, w - 56 * s, h - 60 * s, 10 * s); ctx.stroke();
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "#b8860b"; ctx.font = `800 ${12.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "BOOK A PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.25);
+          ctx.fillStyle = navy; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.41);
+          ctx.fillStyle = "#475569"; ctx.font = `600 ${22 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.52);
+          ctx.fillStyle = navy;
+          roundRect(ctx, w * 0.18, h * 0.62, w * 0.64, 48 * s * ovS, 8 * s); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = `700 ${15 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`WhatsApp "${pr.id}"  •  ${state.brand.website}`, w / 2, h * 0.62 + 24 * s * ovS);
+          ctx.fillStyle = "#64748b"; ctx.font = `600 ${11.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText("Google Maps Location & Full Specifications in Description", w / 2, h * 0.80);
+        } else {
+          const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, isExecNavy ? "#0b1f33" : "#050911"); bgGrad.addColorStop(1, isExecNavy ? "#143757" : (isGlassStyle ? "#181410" : "#071f18"));
+          ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
+          drawCornerBrackets(ctx, 32 * s, 32 * s, w - 64 * s, h - 64 * s, 24 * s, isExecNavy || isGlassStyle ? "#c59b27" : accent, 1.8 * s);
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = isExecNavy || isGlassStyle ? "#c59b27" : accent;
+          ctx.font = `700 ${12 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(ed.captionLang === "ml" ? "സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ" : "PRIVATE SITE VISIT  •  DIRECT INQUIRY", w / 2, h * 0.27);
+          ctx.fillStyle = "#ffffff"; ctx.font = `800 ${46 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(fmtPhone(state.brand.phone1), w / 2, h * 0.42);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = `600 ${24 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`Alternate: ${fmtPhone(state.brand.phone2)}`, w / 2, h * 0.52);
+          ctx.fillStyle = isExecNavy || isGlassStyle ? "#c59b27" : accent;
+          roundRect(ctx, w * 0.18, h * 0.62, w * 0.64, 46 * s * ovS, 6 * s); ctx.fill();
+          ctx.fillStyle = (isExecNavy || isGlassStyle || accent === "#f8fafc") ? "#0f2942" : "#ffffff";
+          ctx.font = `800 ${15 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`WHATSAPP "${pr.id}"  •  ${state.brand.website.toUpperCase()}`, w / 2, h * 0.62 + 23 * s * ovS);
+          ctx.fillStyle = "#94a3b8"; ctx.font = `500 ${11.5 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText("Google Maps Pin & Full Specifications in Description", w / 2, h * 0.78);
+        }
         ctx.restore();
       }
 
       // 6. Lower-Third Property Card (Cinema HUD / Pro / Glass / Presets — Zero Emojis, Specular Shimmer!)
       if (ed.showLowerThird && !isIntro && !isOutro) {
-        const style = ed.overlayStyle || "cinema";
+        const style = ed.overlayStyle || "business";
         const pad = 20 * s;
         ctx.save();
-        if (style === "cinema" || (isCinema && style === "classic")) {
+        if (style === "business" || style === "execnavy" || (isBiz && style === "classic")) {
+          const isNv = style === "execnavy" || (isExecNavy && style !== "business");
+          const barH = (isShort ? 98 : 70) * s * ovS;
+          const barY = h - barH - (isShort ? 26 : 18) * s;
+          ctx.shadowColor = "rgba(15,41,66,0.28)"; ctx.shadowBlur = 18 * s; ctx.shadowOffsetY = 5 * s;
+          ctx.fillStyle = isNv ? "rgba(15,41,66,0.96)" : "rgba(255,255,255,0.97)";
+          roundRect(ctx, pad, barY, w - pad * 2, barH, 8 * s); ctx.fill();
+          ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = isNv ? "rgba(197,155,39,0.5)" : "rgba(15,41,66,0.12)";
+          ctx.lineWidth = 1.2; ctx.stroke();
+          // Crisp corporate left accent stripe
+          ctx.fillStyle = isNv ? "#c59b27" : "#0f2942";
+          ctx.fillRect(pad, barY + 10 * s, 4.5 * s, barH - 20 * s);
+
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = isNv ? "#f8fafc" : "#0f2942";
+          ctx.font = `800 ${(isShort ? 17 : 16.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          ctx.fillText(isShort ? areaSummary(ed.captionLang === "ml" ? "ml" : "en") : `${pr.title}  •  ${areaSummary(ed.captionLang === "ml" ? "ml" : "en")}`, pad + 18 * s, barY + barH * 0.34);
+
+          ctx.fillStyle = isNv ? "#cbd5e1" : "#475569";
+          ctx.font = `600 ${(isShort ? 12.5 : 12) * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`${pr.locality}  •  Call / WA: ${fmtPhone(state.brand.phone1)}${pr.showIdOnVideo ? "  •  ID: " + pr.id : ""}`, pad + 18 * s, barY + barH * 0.70);
+
+          const pTxt = priceShort();
+          ctx.font = `800 ${17.5 * s * ovS}px system-ui, sans-serif`;
+          const pw = ctx.measureText(pTxt).width + 30 * s, ph = 38 * s * ovS;
+          const px = w - pad - pw - 12 * s, py = barY + (isShort ? 10 * s : (barH - ph) / 2);
+          ctx.fillStyle = isNv ? "#c59b27" : "#0f2942";
+          roundRect(ctx, px, py, pw, ph, 6 * s); ctx.fill();
+          ctx.fillStyle = isNv ? "#0f2942" : "#ffffff";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(pTxt, px + pw / 2, py + ph / 2 + 0.5);
+        } else if (style === "cinema" || (isCinema && style === "classic")) {
           const barH = (isShort ? 96 : 68) * s * ovS;
           const barY = h - barH - (isShort ? 26 : 20) * s;
           ctx.fillStyle = "rgba(7,11,19,0.82)";
@@ -2708,18 +2979,23 @@
       if (ed.customTextOn && (ed.customText || "").trim() && !isOutro) {
         ctx.save();
         const txt = ed.customText.trim();
-        ctx.font = `700 ${(isShort ? 18 : 16) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
-        const tw = Math.min(w * 0.86, ctx.measureText(txt).width + 32 * s);
-        const thH = 32 * s * ovS;
+        ctx.font = `700 ${(isShort ? 17.5 : 15.5) * s * ovS}px "Noto Sans Malayalam", system-ui, sans-serif`;
+        const tw = Math.min(w * 0.86, ctx.measureText(txt).width + 38 * s);
+        const thH = 34 * s * ovS;
         const bx = (w - tw) / 2, by = isShort ? h * 0.14 : 62 * s * ovS;
-        ctx.shadowColor = "rgba(15,23,42,0.22)"; ctx.shadowBlur = 12 * s; ctx.shadowOffsetY = 4 * s;
-        ctx.fillStyle = isProStyle ? "rgba(255,255,255,0.96)" : (isGlassStyle ? "rgba(11,15,25,0.9)" : accent);
-        roundRect(ctx, bx, by, tw, thH, 16 * s); ctx.fill();
+        ctx.shadowColor = "rgba(15,41,66,0.22)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
+        ctx.fillStyle = isBusiness ? "rgba(255,255,255,0.97)" : (isExecNavy ? "rgba(15,41,66,0.95)" : (isProStyle ? "rgba(255,255,255,0.96)" : (isGlassStyle ? "rgba(11,15,25,0.9)" : accent)));
+        roundRect(ctx, bx, by, tw, thH, isBiz ? 6 * s : 16 * s); ctx.fill();
         ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-        if (isGlassStyle) { ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 1.2 * s; ctx.stroke(); }
-        ctx.fillStyle = isProStyle ? "#0f172a" : (isGlassStyle ? "#d4af37" : "#ffffff");
+        if (isBusiness) {
+          ctx.strokeStyle = "rgba(15,41,66,0.14)"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+          ctx.fillStyle = "#c59b27"; ctx.fillRect(bx, by + 6 * s, 4 * s, thH - 12 * s);
+        } else if (isExecNavy || isGlassStyle) {
+          ctx.strokeStyle = "#c59b27"; ctx.lineWidth = 1.2 * s; ctx.stroke();
+        }
+        ctx.fillStyle = isBusiness ? navy : (isExecNavy ? "#ffffff" : (isProStyle ? "#0f172a" : (isGlassStyle ? "#d4af37" : "#ffffff")));
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(txt, w / 2, by + thH / 2 + 0.5);
+        ctx.fillText(txt, w / 2 + (isBusiness ? 2 * s : 0), by + thH / 2 + 0.5);
         ctx.restore();
       }
 
@@ -2741,7 +3017,7 @@
         }
       }
 
-      // 7. Adjustable Captions (Pro Lead-Gen / Luxury Glass / Agency / Editorial / Closer / Classic)
+      // 7. Adjustable Captions (Business Slide / Executive Navy / Pro Lead-Gen / Cinema / Classic)
       if (ed.captionLang !== "off" && !isOutro) {
         const cue = state.captions.find(c => t >= c.start && t < c.end);
         if (cue) {
@@ -2754,8 +3030,8 @@
           }
           if (items.length) {
             ctx.save();
-            const capStyle = ed.capStyle || "cinema";
-            const hl = ed.hlColor || "#10b981";
+            const capStyle = ed.capStyle || "business";
+            const hl = ed.hlColor || "#b8860b";
             const cueAge = Math.max(0, t - cue.start);
             const popIn = easeOutCubic(Math.min(1, cueAge / 0.25));
             const cueProg = Math.max(0, Math.min(1, cueAge / Math.min(0.95, Math.max(0.35, cue.end - cue.start))));
@@ -2775,7 +3051,26 @@
             const boxW = Math.min(maxW, widest + 42 * s);
             const bx = (w - boxW) / 2;
             const by = h - (isShort ? 146 : 102) * s * ovS - ed.capOffset * s - boxH;
-            if (capStyle === "cinema") {
+            if (capStyle === "business" || capStyle === "execnavy") {
+              const isNvCap = capStyle === "execnavy";
+              ctx.globalAlpha = popIn;
+              if (ed.capBg > 0) {
+                ctx.shadowColor = "rgba(15,41,66,0.22)"; ctx.shadowBlur = 14 * s; ctx.shadowOffsetY = 4 * s;
+                ctx.fillStyle = isNvCap ? `rgba(15,41,66,${Math.max(0.86, ed.capBg / 100)})` : `rgba(255,255,255,${Math.min(0.98, Math.max(0.84, ed.capBg / 100))})`;
+                roundRect(ctx, bx, by, boxW, boxH, 8 * s); ctx.fill();
+                ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+                ctx.strokeStyle = isNvCap ? "rgba(197,155,39,0.55)" : "rgba(15,41,66,0.12)";
+                ctx.lineWidth = 1.2 * s; ctx.stroke();
+                ctx.fillStyle = "#c59b27";
+                ctx.fillRect(bx + 14 * s, by + boxH - 3 * s, boxW - 28 * s, 2.5 * s);
+              }
+              ctx.textAlign = "center"; ctx.textBaseline = "middle";
+              rendered.forEach((r, i) => {
+                ctx.font = `700 ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+                ctx.fillStyle = isNvCap ? (r.ml && ed.captionLang === "both" ? "#fde68a" : "#ffffff") : (r.ml && ed.captionLang === "both" ? "#8b6914" : "#0f2942");
+                ctx.fillText(r.l, w / 2, by + 10 * s + lh * i + lh / 2 - 1);
+              });
+            } else if (capStyle === "cinema") {
               ctx.globalAlpha = popIn;
               ctx.translate(0, (1 - popIn) * 8 * s);
               if (ed.capBg > 0) {
@@ -3022,13 +3317,94 @@
       } else drawDemoScene(tCtx, w, h, Number($("thumbScrub").value) || 6, state.videoDuration || DEMO_DURATION);
       tCtx.filter = "none";
 
+      const isBizThumb = tb.template === "business" || tb.template === "execnavy";
+      const isBizNavyThumb = tb.template === "execnavy";
       const isCinemaThumb = tb.template === "cinema";
       const isProThumb = tb.template === "pro";
       const isGlassThumb = tb.template === "glass";
       const isVoxThumb = tb.template === "vox";
-      const hl = state.editor.hlColor || "#10b981";
+      const hl = state.editor.hlColor || "#b8860b";
 
-      if (isCinemaThumb) {
+      if (isBizThumb) {
+        // Soft natural gradient — lets property photo shine cleanly
+        const g = tCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, "rgba(15,41,66,0.22)");
+        g.addColorStop(0.5, "rgba(15,41,66,0.02)");
+        g.addColorStop(1, "rgba(15,41,66,0.62)");
+        tCtx.fillStyle = g; tCtx.fillRect(0, 0, w, h);
+
+        // Top accent bar
+        tCtx.fillStyle = isBizNavyThumb ? "#c59b27" : "#0f2942";
+        tCtx.fillRect(0, 0, w, 10);
+
+        // Clean top-left corporate badge
+        tCtx.font = `700 ${24 * ts}px system-ui, sans-serif`;
+        const bTxt = tb.badge.toUpperCase();
+        const bw = tCtx.measureText(bTxt).width + 46;
+        tCtx.fillStyle = isBizNavyThumb ? "#c59b27" : "#0f2942";
+        roundRect(tCtx, 40, 38, bw, 48 * ts, 8); tCtx.fill();
+        tCtx.fillStyle = isBizNavyThumb ? "#0f2942" : "#ffffff";
+        tCtx.textAlign = "left"; tCtx.textBaseline = "middle";
+        tCtx.fillText(bTxt, 63, 38 + 24 * ts);
+
+        // Top-right website + ID badge
+        if (tb.showId && pr.showIdOnVideo) {
+          const idTxt = `${state.brand.website}  •  ID: ${pr.id}`;
+          tCtx.font = `700 ${20 * ts}px system-ui, sans-serif`;
+          const iw = tCtx.measureText(idTxt).width + 38;
+          const ix = isShort ? 40 : w - iw - 40, iy = isShort ? 102 : 40;
+          tCtx.fillStyle = isBizNavyThumb ? "rgba(15,41,66,0.92)" : "rgba(255,255,255,0.96)";
+          roundRect(tCtx, ix, iy, iw, 46, 8); tCtx.fill();
+          tCtx.fillStyle = isBizNavyThumb ? "#f8fafc" : "#0f2942";
+          tCtx.fillText(idTxt, ix + 19, iy + 23);
+        }
+
+        // Bottom clean corporate business slide panel
+        const cH = isShort ? 350 * ts : (tb.showPhone ? 236 * ts : 186 * ts);
+        const cY = h - cH - (tb.showPhone ? 74 : 0);
+        tCtx.fillStyle = isBizNavyThumb ? "rgba(15,41,66,0.97)" : "rgba(255,255,255,0.98)";
+        tCtx.fillRect(0, cY, w, cH);
+        tCtx.fillStyle = "#c59b27"; tCtx.fillRect(0, cY, w, 4);
+
+        const pTxt = priceShort();
+        tCtx.font = `900 ${(isShort ? 54 : 60) * ts}px system-ui, sans-serif`;
+        const pW = tCtx.measureText(pTxt).width + 54;
+        const pH = (isShort ? 78 : 88) * ts;
+        const pX = isShort ? 44 : w - pW - 48;
+        const pY = isShort ? cY + 28 : cY + (cH - pH) / 2;
+        tCtx.fillStyle = isBizNavyThumb ? "#c59b27" : "#0f2942";
+        roundRect(tCtx, pX, pY, pW, pH, 10); tCtx.fill();
+        tCtx.fillStyle = isBizNavyThumb ? "#0f2942" : "#ffffff";
+        tCtx.textAlign = "center"; tCtx.textBaseline = "middle";
+        tCtx.fillText(pTxt, pX + pW / 2, pY + pH / 2 + 2);
+
+        tCtx.textAlign = "left";
+        const maxTW = isShort ? w - 88 : w - pW - 140;
+        let ty = isShort ? pY + pH + 54 * ts : cY + 58 * ts;
+        if (tb.lang === "en" || tb.lang === "both") {
+          tCtx.fillStyle = isBizNavyThumb ? "#f8fafc" : "#0f2942";
+          tCtx.font = `800 ${(isShort ? 44 : 46) * ts}px system-ui, sans-serif`;
+          wrapLines(tCtx, tb.headline.toUpperCase(), maxTW, 2).forEach(ln => { tCtx.fillText(ln, 44, ty); ty += 54 * ts; });
+        }
+        if (tb.lang === "ml" || tb.lang === "both") {
+          tCtx.fillStyle = isBizNavyThumb ? "#fde68a" : "#8b6914";
+          tCtx.font = `700 ${(isShort ? 32 : 30) * ts}px "Noto Sans Malayalam", system-ui, sans-serif`;
+          wrapLines(tCtx, tb.subheadline, maxTW, 1).forEach(ln => { tCtx.fillText(ln, 44, ty + 2); ty += 42 * ts; });
+        }
+        tCtx.fillStyle = isBizNavyThumb ? "#cbd5e1" : "#475569";
+        tCtx.font = `600 ${(isShort ? 25 : 23) * ts}px system-ui, sans-serif`;
+        tCtx.fillText(`${pr.locality}, ${pr.district}  •  ${areaSummary("en")}`, 44, cY + cH - 34 * ts);
+
+        if (tb.showPhone) {
+          tCtx.fillStyle = isBizNavyThumb ? "#071726" : "#0f2942";
+          tCtx.fillRect(0, h - 74, w, 74);
+          tCtx.fillStyle = "#c59b27"; tCtx.fillRect(0, h - 74, w, 3);
+          tCtx.textAlign = "center"; tCtx.textBaseline = "middle";
+          tCtx.fillStyle = "#ffffff";
+          tCtx.font = `700 ${isShort ? 27 : 29}px system-ui, sans-serif`;
+          tCtx.fillText(isShort ? `Book Visit • ${fmtPhone(state.brand.phone1)}` : `BOOK A SITE VISIT   •   CALL / WHATSAPP: ${fmtPhone(state.brand.phone1)}   |   ${fmtPhone(state.brand.phone2)}`, w / 2, h - 37);
+        }
+      } else if (isCinemaThumb) {
         const g = tCtx.createLinearGradient(0, 0, 0, h);
         g.addColorStop(0, "rgba(4,8,15,0.42)");
         g.addColorStop(0.42, "rgba(4,8,15,0.08)");
@@ -3706,7 +4082,7 @@
       const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: previewMode ? 900000 : cfg.bps });
       const chunks = [];
       recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-      const limitSec = previewMode ? 15 : waMode ? 30 : isShort ? 59 : 600;
+      const limitSec = previewMode ? 15 : waMode ? 30 : isShort ? 59 : 900;
       const maxTotal = Math.min(limitSec, kept.reduce((a, s) => a + (s.end - s.start), 0));
       let rec = 0;
 
@@ -3837,6 +4213,23 @@
         $("thumbTemplate").value = "vox";
         acts.push("Applied Vox-style highlighter captions, editorial notes & thumbnail");
       }
+      if (l.includes("simple mode") || l.includes("easy mode")) {
+        state.studioMode = "simple"; syncStudioModeUI();
+        acts.push("Switched to Simple Mode (Easy 3-Step)");
+      } else if (l.includes("advanced mode") || l.includes("advanced controls")) {
+        state.studioMode = "advanced"; syncStudioModeUI();
+        acts.push("Opened Advanced Controls");
+      }
+      if (l.includes("business slide") || (l.includes("business") && !l.includes("navy"))) {
+        applySimpleStyle("business");
+        acts.push("Applied Simple Business Slide (White • Navy • Gold)");
+      } else if (l.includes("executive navy") || l.includes("navy slide")) {
+        applySimpleStyle("execnavy");
+        acts.push("Applied Executive Navy (Deep Navy • Gold) slide style");
+      } else if (l.includes("emerald trust")) {
+        applySimpleStyle("emerald");
+        acts.push("Applied Emerald Trust (White • Green) slide style");
+      }
       if (l.includes("cinema") || l.includes("hud") || l.includes("high-tech") || l.includes("realistic")) {
         state.editor.capStyle = "cinema"; state.editor.overlayStyle = "cinema"; state.editor.hlColor = "#10b981"; state.thumb.template = "cinema";
         $("capStyleSelect").value = "cinema"; $("overlayStyleSelect").value = "cinema"; $("hlColorSelect").value = "#10b981"; $("thumbTemplate").value = "cinema";
@@ -3916,11 +4309,59 @@
     // ==================== GENERATORS: CAPTIONS, SCRIPT, SEO, WHATSAPP ====================
     function initDefaultSegments(dur) {
       dur = Math.max(4, Number(dur) || DEMO_DURATION);
-      const count = dur >= 38 ? 5 : 4, step = dur / count;
-      const labels = ["Exterior Hook", "Living & Hall", "Kitchen & B-Roll", "Bedrooms", "Plot & CTA"];
+      const count = dur >= 180 ? 6 : dur >= 38 ? 5 : 4, step = dur / count;
+      const labels = dur >= 180
+        ? ["Intro & Exterior", "Living & Foyer", "Kitchen & Dining", "Bedrooms & Suites", "Plot & Amenities", "Price & Contact"]
+        : ["Exterior Hook", "Living & Hall", "Kitchen & B-Roll", "Bedrooms", "Plot & CTA"];
       state.segments = Array.from({ length: count }, (_, i) => ({
         id: "seg" + i, start: Number((i * step).toFixed(2)), end: Number((i === count - 1 ? dur : (i + 1) * step).toFixed(2)), keep: true, label: labels[i] || `Clip ${i + 1}`
       }));
+    }
+
+    function applySpokenTextToVideo(rawTxt, langHint = "") {
+      const txt = String(rawTxt || "").trim();
+      if (!txt) { showToast("Enter or capture spoken text first."); return 0; }
+      const pr = state.property;
+      const mId = txt.match(/id[:\s#-]*(\d{3,6})/i); if (mId) { pr.idNum = mId[1]; syncFullId(); $("propIdNum").value = mId[1]; }
+      const mC = txt.match(/(\d+(?:\.\d+)?)\s*(?:cent|സെന്റ്)/i); if (mC) pr.cents = mC[1];
+      const mS = txt.match(/(\d{3,5})\s*(?:sq\.?\s*ft|sqft|സ്ക്വയർ)/i); if (mS) pr.sqft = mS[1];
+      const mB = txt.match(/(\d)\s*bhk/i); if (mB) pr.bhk = `${mB[1]} BHK`;
+      const mCr = txt.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore|കോടി)/i), mLk = txt.match(/(\d+(?:\.\d+)?)\s*(?:lakh|ലക്ഷം)/i);
+      if (mCr) { pr.price = mCr[1]; pr.priceUnit = "Crore"; } else if (mLk) { pr.price = mLk[1]; pr.priceUnit = "Lakhs"; }
+
+      const isMl = langHint === "ml-IN" || /[\u0D00-\u0D7F]/.test(txt);
+      // Split into clean natural caption phrases (up to 80 cues for 5-minute videos!)
+      let parts = txt.split(/[.!?\n।]+/).map(s => s.trim()).filter(s => s.length > 3);
+      if (parts.length === 1 && txt.split(/\s+/).length > 10) {
+        const ws = txt.split(/\s+/);
+        parts = [];
+        for (let i = 0; i < ws.length; i += 8) parts.push(ws.slice(i, i + 8).join(" "));
+      }
+      if (parts.length) {
+        const cues = parts.slice(0, 80);
+        const st = Math.max(2, state.videoDuration / cues.length);
+        state.captions = cues.map((p, i) => ({
+          id: "sp" + i,
+          start: Number((i * st).toFixed(1)),
+          end: Number((i === cues.length - 1 ? state.videoDuration : (i + 1) * st).toFixed(1)),
+          en: isMl ? `${pr.locality} • ${priceShort()}` : p,
+          ml: isMl ? p : `${pr.locality} • ${priceDisplay("ml")}`
+        }));
+      }
+
+      // Auto-build crisp lead-generating Text Overlay banner from spoken content
+      const leadBanner = isMl
+        ? `${parts[0].slice(0, 44)}`
+        : `${pr.bhk || typeLabel("en")} • ${priceShort()} • ${pr.locality}`;
+      state.editor.customText = leadBanner;
+      state.editor.customTextOn = true;
+      if ($("customTextInput")) $("customTextInput").value = leadBanner;
+      if ($("customTextToggle")) $("customTextToggle").checked = true;
+      state.editor.captionLang = isMl ? "both" : "en";
+      syncCapLangBtns();
+      syncAllUI();
+      renderCaptionEditor();
+      return parts.length;
     }
 
     function generateDefaultCaptions() {
@@ -3975,11 +4416,15 @@ _Reply with *${pr.id}* to book a site visit!_`;
       if ($("scriptVoiceName")) $("scriptVoiceName").textContent = `${vCfg.fullLabel} (Voice ${(state.editor.activeVoiceSlot || "a").toUpperCase()})`;
 
       if (state.script.lang === "ml") {
-        $("voiceoverOutput").value = state.script.format === "shorts"
+        $("voiceoverOutput").value = state.script.format === "five"
+          ? `[Voiceover: ${vCfg.fullLabel} | Malayalam | 5-Min Full Tour]\n[0:00–0:35 സ്വാഗതം & പ്രോപ്പർട്ടി ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vCfg.name} — ${state.brand.website}. ഇന്ന് നമ്മൾ വിശദമായി കാണാൻ പോകുന്നത് ${pr.locality}, ${pr.district}-ലെ വെരിഫൈ ചെയ്ത ${typeLabel("ml")} (പ്രോപ്പർട്ടി ഐഡി: ${pr.id}).\n[0:35–1:25 എക്സ്റ്റീരിയർ & ഏരിയ വിശദാംശങ്ങൾ]\n${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം (~${Math.round(Number(pr.cents || 0) * 435.6)} സ്ക്വയർ ഫീറ്റ്), ${pr.road} സൗകര്യം, ${pr.facing} ഫേസിംഗ്.` : `${pr.cents} സെന്റ് സ്ഥലത്ത് ${pr.sqft} സ്ക്വയർ ഫീറ്റ് ${pr.bhk} ${typeLabel("ml")} — ${pr.furnishing}.`}\nപ്രധാന ദൃശ്യങ്ങൾ: ${state.videoMeta.entities}.\n[1:25–2:25 ലിവിംഗ്, ഫോയർ & ഡൈനിംഗ് ഏരിയ]\nകുടുംബങ്ങൾക്ക് മികച്ച രീതിയിലുള്ള വിശാലമായ മുറികളും നല്ല വായുസഞ്ചാരവും വെളിച്ചവും. പ്രധാന വാസ്തു / ഫേസിംഗ്: ${pr.facing}.\n[2:25–3:20 കിച്ചൻ, ബെഡ്‌റൂമുകൾ & ബാത്ത്‌റൂമുകൾ]\n${isPlot ? `ചുറ്റുമതിൽ, ജലലഭ്യത, വീടുകൾക്കോ വില്ല പ്രോജക്ടിനോ അനുയോജ്യമായ ക്ലിയർ ടൈറ്റിൽ സ്ഥലം.` : `${pr.bhk}, ${pr.baths}, മികച്ച ഗുണമേന്മയുള്ള ഫ്ലോറിംഗും ഫിനിഷിംഗും.`}\n[3:20–4:15 സൗകര്യങ്ങളും സമീപ ലൊക്കേഷനും]\n${amMl}. സമീപമുള്ള പ്രധാന സ്ഥലങ്ങൾ: ${pr.nearby}.\n[4:15–5:00 വില, രേഖകൾ & സൈറ്റ് വിസിറ്റ് CTA]\nചോദിക്കുന്ന വില: ${priceDisplay("ml")}${pr.negotiable ? " (ചർച്ച ചെയ്യാം)" : ""}. നേരിട്ട് സൈറ്റ് വിസിറ്റ് ചെയ്യാനും ഗൂഗിൾ മാപ്പ് ലൊക്കേഷനും "${pr.id}" എന്ന് വാട്സാപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ വിളിക്കൂ: ${p1} | ${p2}.`
+          : state.script.format === "shorts"
           ? `[Voiceover: ${vCfg.fullLabel} | Malayalam]\n[0:00–0:05 ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vCfg.name} — ${state.brand.website}. ${pr.locality}-ൽ വെരിഫൈ ചെയ്ത ${typeLabel("ml")}, ${areaMl}, വില ${priceDisplay("ml")}!\n[0:05–0:22 പ്രധാന സവിശേഷതകൾ]\n${amMl}. സമീപം: ${(pr.nearby || "").split("•")[0]?.trim() || pr.district}.\n[0:22–0:35 സൈറ്റ് വിസിറ്റ് CTA]\nപ്രോപ്പർട്ടി ഐഡി ${pr.id}. സൈറ്റ് വിസിറ്റിനായി ഇന്ന് തന്നെ വിളിക്കൂ / വാട്സാപ്പ് ചെയ്യൂ: ${p1} | ${p2}.`
           : `[Voiceover: ${vCfg.fullLabel} | Malayalam]\n[0:00–0:08 സ്വാഗതം & ഹുക്ക്]\nനമസ്കാരം, ഞാൻ ${vCfg.name} — ${state.brand.website}. ഇന്ന് കാണിക്കുന്നത് ${pr.locality}, ${pr.district}-ലെ വെരിഫൈ ചെയ്ത ${typeLabel("ml")} (ഐഡി: ${pr.id}).\n[0:08–0:28 പ്രോപ്പർട്ടി വിശദാംശങ്ങൾ]\n${isPlot ? `${pr.cents} സെന്റ് സ്ഥലം, ${pr.road} സൗകര്യം, ${pr.facing} ഫേസിംഗ്.` : `${pr.cents} സെന്റിൽ ${pr.sqft} സ്ക്വയർ ഫീറ്റ് ${pr.bhk} ${typeLabel("ml")} — ${pr.furnishing}.`}\nപ്രധാന ദൃശ്യങ്ങൾ: ${state.videoMeta.entities}.\n[0:28–0:46 സൗകര്യങ്ങളും ലൊക്കേഷനും]\n${amMl}. സമീപം: ${pr.nearby}.\n[0:46–1:00 വില & കോൺടാക്റ്റ്]\nവില: ${priceDisplay("ml")}. നേരിട്ട് കാണാനും കൂടുതൽ വിവരങ്ങൾക്കും "${pr.id}" എന്ന് വാട്സാപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ വിളിക്കൂ: ${p1} | ${p2}. ഗൂഗിൾ മാപ്പ് ലിങ്ക് ഡിസ്ക്രിപ്ഷനിലുണ്ട്.`;
       } else {
-        $("voiceoverOutput").value = state.script.format === "shorts"
+        $("voiceoverOutput").value = state.script.format === "five"
+          ? `[Voiceover: ${vCfg.fullLabel} | 5-Min Full Business Tour]\n[0:00–0:35 INTRO & TRUST HOOK]\nHello, I'm ${vCfg.name} from ${state.brand.website}. Welcome to a complete 5-minute walkthrough of Property ${pr.id} — a verified ${typeLabel("en").toLowerCase()} in ${pr.locality}, ${pr.district}, tailored for ${state.videoMeta.audience.toLowerCase()}.\n[0:35–1:25 EXTERIOR, ROAD & LAND OVERVIEW]\n${isPlot ? `Spanning ${pr.cents} cents (~${Math.round(Number(pr.cents || 0) * 435.6)} sq.ft.) with ${pr.road} frontage, ${pr.facing} facing, and clear title deed.` : `Built on ${pr.cents} cents with ${pr.sqft} sq.ft. built-up area, ${pr.road} access, and ${pr.facing} facing.`}\nKey camera views: ${state.videoMeta.entities}.\n[1:25–2:25 LIVING, FOYER & DINING TOUR]\nWalk through the main spaces — ideal for natural light, cross-ventilation, and practical family living.\n[2:25–3:20 KITCHEN, BEDROOMS & LAYOUT]\n${isPlot ? `Ready for immediate residential or villa development with clear boundary access and peaceful neighborhood surroundings.` : `Configuration includes ${pr.bhk}, ${pr.baths}, and a ${pr.furnishing.toLowerCase()} specification (${pr.year}).`}\n[3:20–4:15 AMENITIES & NEIGHBORHOOD CONNECTIVITY]\nKey amenities: ${amEn}. Nearby landmarks: ${pr.nearby}.\n[4:15–5:00 PRICE SUMMARY & SITE VISIT CTA]\nAsking price: ${priceDisplay("en")}. To receive the exact Google Maps pin, floor plan details, and private site visit slot, call or WhatsApp ${p1} | ${p2} and quote Property ID ${pr.id}.`
+          : state.script.format === "shorts"
           ? `[Voiceover: ${vCfg.fullLabel} | Lead-Gen Short]\n[0:00–0:05 HOOK]\nLooking for a verified ${isPlot ? "plot" : pr.bhk + " home"} in ${pr.locality}? Hi, I'm ${vCfg.name} from ${state.brand.website} — take a quick look at ${pr.id}.\n[0:05–0:22 KEY VALUE]\n${areaEn} at ${priceDisplay("en")}. Highlights: ${amEn}.\n[0:22–0:35 DIRECT CTA]\nReady to visit? Call or WhatsApp ${p1} today and mention Property ${pr.id}.`
           : `[Voiceover: ${vCfg.fullLabel} | Professional Lead-Gen]\n[0:00–0:08 INTRO & TRUST HOOK]\nHello, I'm ${vCfg.name} from ${state.brand.website}. Today we present Property ${pr.id} — a verified ${typeLabel("en").toLowerCase()} in ${pr.locality}, ${pr.district}, ideal for ${state.videoMeta.audience.toLowerCase()}.\n[0:08–0:28 SPECS & WALKTHROUGH]\n${isPlot ? `Spread across ${pr.cents} cents (~${Math.round(Number(pr.cents || 0) * 435.6)} sq.ft.) with ${pr.road} frontage and clear title deed.` : `Offering ${pr.sqft} sq.ft. built-up area on ${pr.cents} cents, with ${pr.bhk}, ${pr.baths}, and a ${pr.furnishing.toLowerCase()} finish.`}\nHighlights on camera: ${state.videoMeta.entities}.\n[0:28–0:46 AMENITIES & LOCATION]\n${amEn}. Conveniently located near ${pr.nearby}.\n[0:46–1:00 PRICE & LEAD CTA]\nAsking price: ${priceDisplay("en")}. For the exact Google Maps pin, floor details, or a private site visit, call or WhatsApp ${p1} | ${p2} and quote ${pr.id}.`;
       }
@@ -4256,6 +4701,57 @@ Website: https://${siteClean}
       });
     }
 
+    function syncStudioModeUI() {
+      const isSimple = (state.studioMode || "simple") === "simple";
+      document.querySelectorAll("[data-studio-mode]").forEach(b => b.dataset.active = String(b.dataset.studioMode === (isSimple ? "simple" : "advanced")));
+      if ($("simpleWorkflowCard")) $("simpleWorkflowCard").classList.toggle("hidden", !isSimple);
+      document.querySelectorAll("[data-adv-panel]").forEach(el => el.classList.toggle("hidden", isSimple));
+    }
+
+    function syncCapVoiceLangUI() {
+      const lang = state.captureVoiceLang || "ml-IN";
+      document.querySelectorAll("[data-cap-voice-lang]").forEach(b => b.dataset.active = String(b.dataset.capVoiceLang === lang));
+    }
+
+    function syncSimpleStyleUI() {
+      const cs = state.editor.capStyle || "business";
+      const key = cs === "execnavy" ? "execnavy" : (cs === "pro" && state.editor.theme === "emerald" ? "emerald" : (cs === "business" ? "business" : ""));
+      document.querySelectorAll("[data-simple-style]").forEach(b => b.dataset.active = String(b.dataset.simpleStyle === key));
+    }
+
+    function applySimpleStyle(key) {
+      if (key === "execnavy") {
+        state.editor.capStyle = "execnavy"; state.editor.overlayStyle = "execnavy";
+        state.editor.hlColor = "#c59b27"; state.editor.theme = "royal"; state.editor.capBg = 95;
+        state.thumb.template = "execnavy";
+      } else if (key === "emerald") {
+        state.editor.capStyle = "pro"; state.editor.overlayStyle = "pro";
+        state.editor.hlColor = "#047857"; state.editor.theme = "emerald"; state.editor.capBg = 95;
+        state.thumb.template = "pro";
+      } else {
+        state.editor.capStyle = "business"; state.editor.overlayStyle = "business";
+        state.editor.hlColor = "#b8860b"; state.editor.theme = "royal"; state.editor.capBg = 95;
+        state.thumb.template = "business";
+      }
+      state.editor.editorialNotes = false;
+      state.editor.animEntities = false;
+      state.editor.animPulsePrice = false;
+      state.editor.letterbox = false;
+      if ($("capStyleSelect")) $("capStyleSelect").value = state.editor.capStyle;
+      if ($("overlayStyleSelect")) $("overlayStyleSelect").value = state.editor.overlayStyle;
+      if ($("hlColorSelect")) $("hlColorSelect").value = state.editor.hlColor;
+      if ($("themeSelect")) $("themeSelect").value = state.editor.theme;
+      if ($("thumbTemplate")) $("thumbTemplate").value = state.thumb.template;
+      if ($("editorialNotesToggle")) $("editorialNotesToggle").checked = false;
+      if ($("animEntitiesToggle")) $("animEntitiesToggle").checked = false;
+      if ($("animPulsePriceToggle")) $("animPulsePriceToggle").checked = false;
+      if ($("letterboxToggle")) $("letterboxToggle").checked = false;
+      syncSliderUI();
+      syncSimpleStyleUI();
+      renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+      renderThumbnail();
+    }
+
     function syncAllUI() {
       const pr = state.property;
       $("idPrefixSelect").value = pr.idPrefix; $("propIdNum").value = pr.idNum; $("showIdOnVideo").checked = pr.showIdOnVideo; $("idPositionSelect").value = pr.idPosition;
@@ -4266,14 +4762,19 @@ Website: https://${siteClean}
       $("brandWebsite").value = state.brand.website; $("brandTagline").value = state.brand.tagline; $("brandPhone1").value = state.brand.phone1; $("brandPhone2").value = state.brand.phone2;
       $("videoTopic").value = state.videoMeta.topic; $("videoEntities").value = state.videoMeta.entities; $("videoAudience").value = state.videoMeta.audience; $("animStyleSelect").value = state.videoMeta.animStyle;
       $("perfModeSelect").value = state.perfMode;
-      $("capStyleSelect").value = state.editor.capStyle || "cinema";
-      $("overlayStyleSelect").value = state.editor.overlayStyle || "cinema";
-      $("hlColorSelect").value = state.editor.hlColor || "#10b981";
-      $("thumbTemplate").value = state.thumb.template || "cinema";
+      $("capStyleSelect").value = state.editor.capStyle || "business";
+      $("overlayStyleSelect").value = state.editor.overlayStyle || "business";
+      $("hlColorSelect").value = state.editor.hlColor || "#b8860b";
+      $("themeSelect").value = state.editor.theme || "royal";
+      $("thumbTemplate").value = state.thumb.template || "business";
+      $("customTextToggle").checked = Boolean(state.editor.customTextOn);
+      $("customTextInput").value = state.editor.customText || "";
       $("letterboxToggle").checked = Boolean(state.editor.letterbox);
+      $("editorialNotesToggle").checked = Boolean(state.editor.editorialNotes);
       $("voLangSelect").value = state.editor.voLang || "en-IN";
+      $("scriptFormat").value = state.script.format || "five";
       document.querySelectorAll("[data-prop-type]").forEach(b => b.dataset.active = String(b.dataset.propType === pr.type));
-      syncFullId(); updateDynamicPropertyFields(); syncFormatBtns(); syncCapLangBtns(); syncSliderUI(); syncVoiceUI(); renderAmenities(); renderBrollGallery(); generateVoiceoverAndSeo(); renderThumbnail(); resizePreviewCanvas();
+      syncFullId(); updateDynamicPropertyFields(); syncFormatBtns(); syncCapLangBtns(); syncSliderUI(); syncVoiceUI(); syncStudioModeUI(); syncCapVoiceLangUI(); syncSimpleStyleUI(); renderAmenities(); renderBrollGallery(); generateVoiceoverAndSeo(); renderThumbnail(); resizePreviewCanvas();
     }
 
     // ==================== FILE LOAD HELPER ====================
@@ -4405,20 +4906,8 @@ Website: https://${siteClean}
       rec.start(); $("micBtn").textContent = "■ Stop"; $("micStatus").textContent = `Listening (${state.speechLang})...`; $("micStatus").classList.remove("hidden");
     });
     $("parseSpeechBtn").addEventListener("click", () => {
-      const txt = $("speechInput").value.trim(); if (!txt) { showToast("Enter or dictate speech first."); return; }
-      const pr = state.property;
-      const mId = txt.match(/id[:\s#-]*(\d{3,6})/i); if (mId) { pr.idNum = mId[1]; syncFullId(); $("propIdNum").value = mId[1]; }
-      const mC = txt.match(/(\d+(?:\.\d+)?)\s*(?:cent|സെന്റ്)/i); if (mC) pr.cents = mC[1];
-      const mS = txt.match(/(\d{3,5})\s*(?:sq\.?\s*ft|sqft|സ്ക്വയർ)/i); if (mS) pr.sqft = mS[1];
-      const mB = txt.match(/(\d)\s*bhk/i); if (mB) pr.bhk = `${mB[1]} BHK`;
-      const mCr = txt.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore|കോടി)/i), mLk = txt.match(/(\d+(?:\.\d+)?)\s*(?:lakh|ലക്ഷം)/i);
-      if (mCr) { pr.price = mCr[1]; pr.priceUnit = "Crore"; } else if (mLk) { pr.price = mLk[1]; pr.priceUnit = "Lakhs"; }
-      const parts = txt.split(/[.!?\n]+/).map(s => s.trim()).filter(s => s.length > 4);
-      if (parts.length) {
-        const st = state.videoDuration / parts.length, isMl = /[\u0D00-\u0D7F]/.test(txt);
-        state.captions = parts.slice(0, 12).map((p, i) => ({ id: "sp" + i, start: Number((i * st).toFixed(1)), end: Number(((i + 1) * st).toFixed(1)), en: isMl ? `${pr.locality} • ${priceShort()}` : p, ml: isMl ? p : `${pr.locality} • ${priceDisplay("ml")}` }));
-      }
-      syncAllUI(); renderCaptionEditor(); showToast("Extracted details & synced captions!");
+      const count = applySpokenTextToVideo($("speechInput").value, state.speechLang);
+      if (count) showToast(`Extracted details & synced ${count} caption cue(s) + text overlay!`);
     });
 
     // Studio Sliders & Controls
@@ -4429,7 +4918,7 @@ Website: https://${siteClean}
     $("ovSizeSlider").addEventListener("input", () => { state.editor.ovSize = Number($("ovSizeSlider").value); syncSliderUI(); renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format); });
     $("capOffsetSlider").addEventListener("input", () => { state.editor.capOffset = Number($("capOffsetSlider").value); syncSliderUI(); renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format); });
     $("capBgSlider").addEventListener("input", () => { state.editor.capBg = Number($("capBgSlider").value); syncSliderUI(); renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format); });
-    $("resetSizesBtn").addEventListener("click", () => { state.editor.capSize = 1; state.editor.ovSize = 1; state.editor.capOffset = 0; state.editor.capBg = 76; syncSliderUI(); renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format); });
+    $("resetSizesBtn").addEventListener("click", () => { state.editor.capSize = 1; state.editor.ovSize = 1; state.editor.capOffset = 0; state.editor.capBg = 95; syncSliderUI(); renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format); });
 
     $("gradeSelect").addEventListener("change", () => applyGradePreset($("gradeSelect").value));
     $("resetGradeBtn").addEventListener("click", () => applyGradePreset("natural"));
@@ -4742,88 +5231,170 @@ Website: https://${siteClean}
     }
     $("cutBadTakesBtn").addEventListener("click", detectBadTakesAndMotion);
 
-    // Live Malayalam Speech Listener -> Auto Timestamped Captions
+    // Simple / Advanced Mode Toggle
+    document.querySelectorAll("[data-studio-mode]").forEach(b => b.addEventListener("click", () => {
+      state.studioMode = b.dataset.studioMode;
+      syncStudioModeUI();
+      resizePreviewCanvas();
+      showToast(state.studioMode === "simple" ? "Switched to Simple Mode" : "Opened Advanced Controls");
+    }));
+
+    // Capture Voice Language Toggle (Malayalam / English)
+    document.querySelectorAll("[data-cap-voice-lang]").forEach(b => b.addEventListener("click", () => {
+      state.captureVoiceLang = b.dataset.capVoiceLang;
+      syncCapVoiceLangUI();
+      showToast(`Voice capture language: ${state.captureVoiceLang === "ml-IN" ? "Malayalam (മലയാളം)" : "English (India)"}`);
+    }));
+
+    // 1-Tap Professional Business Slide Style Buttons
+    document.querySelectorAll("[data-simple-style]").forEach(b => b.addEventListener("click", () => {
+      applySimpleStyle(b.dataset.simpleStyle);
+      const names = { business: "Business Slide (White • Navy • Gold)", execnavy: "Executive Navy (Deep Navy • Gold)", emerald: "Emerald Trust (White • Green)" };
+      showToast(`Style applied: ${names[b.dataset.simpleStyle] || "Business Slide"}`);
+    }));
+
+    // Instant Paste / Type -> Auto Captions & Text Overlay
+    $("simpleConvertTextBtn").addEventListener("click", () => {
+      const txt = $("simpleVoiceTextInput").value.trim();
+      const count = applySpokenTextToVideo(txt, state.captureVoiceLang);
+      if (count) {
+        $("speechInput").value = txt;
+        showToast(`Applied ${count} caption cue(s) & updated Text Overlay!`);
+      }
+    });
+
+    // Capture Voice from Video (Plays video aloud -> listens via mic -> auto captions & text overlay)
     let mlRec = null;
+    let captureVideoRec = null;
+    $("captureVoiceVideoBtn").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Live speech capture isn't supported in this browser — use Chrome on Android or paste words below!", 4500);
+        return;
+      }
+      if (captureVideoRec) {
+        captureVideoRec.stop();
+        if (state.playing) togglePlay(false);
+        return;
+      }
+      if (mlRec) mlRec.stop();
+      const lang = state.captureVoiceLang || "ml-IN";
+      const isMl = lang === "ml-IN";
+      captureVideoRec = new SR();
+      captureVideoRec.lang = lang;
+      captureVideoRec.continuous = true;
+      captureVideoRec.interimResults = false;
+      let capturedText = "";
+      let phraseCount = 0;
+
+      captureVideoRec.onstart = () => {
+        $("captureVoiceVideoBtn").textContent = "■ Stop Capturing Voice";
+        $("listenMlBadge").textContent = isMl ? "Listening മലയാളം..." : "Listening EN...";
+        $("listenMlBadge").classList.remove("hidden");
+        state.playTime = 0;
+        if (!state.usingDemo) {
+          srcVideo.currentTime = 0;
+          srcVideo.muted = false;
+          srcVideo.volume = 0.88;
+        }
+        if (!state.playing) togglePlay(false);
+        showToast(isMl ? "Playing video aloud — keep phone mic clear to capture മലയാളം!" : "Playing video aloud — keep phone mic clear to capture English!", 4000);
+      };
+      captureVideoRec.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (!e.results[i].isFinal) continue;
+          const phrase = e.results[i][0].transcript.trim();
+          if (!phrase) continue;
+          capturedText = (capturedText + " " + phrase).trim();
+          phraseCount++;
+          $("simpleVoiceTextInput").value = capturedText;
+          $("speechInput").value = capturedText;
+          applySpokenTextToVideo(capturedText, lang);
+        }
+      };
+      captureVideoRec.onerror = () => {
+        showToast("Mic permission denied or speech pack unavailable — paste spoken text below instead.", 4000);
+      };
+      captureVideoRec.onend = () => {
+        captureVideoRec = null;
+        $("captureVoiceVideoBtn").textContent = "🎙 Capture Voice from Video";
+        $("listenMlBadge").classList.add("hidden");
+        if (capturedText) {
+          const total = applySpokenTextToVideo(capturedText, lang);
+          showToast(`Captured ${phraseCount} phrase(s) → created ${total} caption cue(s) & Text Overlay!`);
+        }
+      };
+      captureVideoRec.start();
+    });
+
+    // Live Mic-Only Listener -> Auto Captions & Text Overlay
     $("listenMlBtn").addEventListener("click", () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        showToast("Live Malayalam listener isn't supported in this browser — use Chrome on Android!");
+        showToast("Live mic listener isn't supported in this browser — use Chrome on Android!");
         return;
       }
       if (mlRec) {
         mlRec.stop();
         return;
       }
+      if (captureVideoRec) captureVideoRec.stop();
+      const lang = state.captureVoiceLang || "ml-IN";
+      const isMl = lang === "ml-IN";
       mlRec = new SR();
-      mlRec.lang = "ml-IN";
+      mlRec.lang = lang;
       mlRec.continuous = true;
       mlRec.interimResults = false;
+      let acc = "";
       let cueCount = 0;
       mlRec.onstart = () => {
-        $("listenMlBtn").textContent = "■ Stop Listening";
-        $("listenMlBadge").textContent = "Listening മലയാളം...";
+        $("listenMlBtn").textContent = "■ Stop Mic";
+        $("listenMlBadge").textContent = isMl ? "Listening മലയാളം..." : "Listening EN...";
         $("listenMlBadge").classList.remove("hidden");
-        state.editor.captionLang = "both";
-        syncCapLangBtns();
-        if (!state.playing) togglePlay(false);
-        showToast("Speak Malayalam now — captions auto-add to your video!");
+        showToast(isMl ? "Speak Malayalam now — captions & overlay auto-update!" : "Speak English now — captions & overlay auto-update!");
       };
       mlRec.onresult = (e) => {
         for (let i = e.resultIndex; i < e.results.length; i++) {
           if (!e.results[i].isFinal) continue;
           const phrase = e.results[i][0].transcript.trim();
           if (!phrase) continue;
-          const st = Number(Math.max(0, state.playTime - 2.2).toFixed(1));
-          const en = Number(Math.min(state.videoDuration, st + 4.0).toFixed(1));
-          if (cueCount === 0) state.captions = [];
-          state.captions.push({ id: "ml_" + Date.now() + cueCount, start: st, end: en, en: `${state.property.locality} • ${priceShort()}`, ml: phrase });
+          acc = (acc + " " + phrase).trim();
           cueCount++;
-          $("speechInput").value = ($("speechInput").value + " " + phrase).trim();
-          renderCaptionEditor();
-          renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+          $("simpleVoiceTextInput").value = acc;
+          $("speechInput").value = acc;
+          applySpokenTextToVideo(acc, lang);
         }
       };
-      mlRec.onerror = () => showToast("Mic permission denied or Malayalam offline pack unavailable.");
+      mlRec.onerror = () => showToast("Mic permission denied or speech pack unavailable.");
       mlRec.onend = () => {
         mlRec = null;
-        $("listenMlBtn").textContent = "🎙 Listen മലയാളം";
+        $("listenMlBtn").textContent = "Mic Only";
         $("listenMlBadge").classList.add("hidden");
-        if (cueCount) showToast(`Added ${cueCount} live Malayalam caption cue(s)!`);
+        if (cueCount) showToast(`Added ${cueCount} live ${isMl ? "Malayalam" : "English"} phrase(s) to captions & overlay!`);
       };
       mlRec.start();
     });
 
-    // ONE-TAP MAGIC AUTO-EDIT
+    // ONE-TAP MAGIC AUTO-EDIT (Business Slide default)
     $("magicAutoEditBtn").addEventListener("click", async () => {
-      showToast("Running Magic Auto-Edit: cuts, Cinema High-Tech HUD, plans, sq.ft. & free music...", 3500);
+      showToast("Running Magic Auto-Edit: cuts, Business Slide style, plans, sq.ft. & free music...", 3500);
       state.editor.captionLang = "both";
-      state.editor.capStyle = "cinema";
-      state.editor.overlayStyle = "cinema";
-      state.editor.hlColor = "#10b981";
-      state.thumb.template = "cinema";
-      state.editor.editorialNotes = true;
+      applySimpleStyle("business");
       state.editor.brollFreq = "auto";
-      state.editor.animEntities = true;
-      state.editor.animPulsePrice = false;
       state.editor.animMapPin = true;
       state.editor.animKenBurns = true;
       state.editor.music = "luxury";
-      state.editor.volMusic = Math.max(40, state.editor.volMusic);
+      state.editor.volMusic = Math.max(35, state.editor.volMusic);
       state.broll.forEach(b => b.enabled = true);
       if (!state.captions.length) generateDefaultCaptions();
       syncCapLangBtns();
-      $("capStyleSelect").value = "cinema";
-      $("overlayStyleSelect").value = "cinema";
-      $("hlColorSelect").value = "#10b981";
-      $("thumbTemplate").value = "cinema";
-      $("editorialNotesToggle").checked = true;
       $("brollFreqSelect").value = "auto";
       $("musicSelect").value = "luxury";
       $("volMusicSlider").value = state.editor.volMusic;
       $("volMusicVal").textContent = state.editor.volMusic + "%";
       renderBrollGallery();
       renderCaptionEditor();
-      applyGradePreset("warm");
+      applyGradePreset("natural");
       // 2. Run silence + bad-motion cuts
       await detectBadTakesAndMotion();
       // 3. Jump to preview & start playback with music
@@ -4831,7 +5402,7 @@ Website: https://${siteClean}
       $("seekSlider").value = 0;
       resizePreviewCanvas();
       if (!state.playing) togglePlay(false);
-      showToast("Magic Auto-Edit ready! Playing Pro Lead-Gen tour with captions, plans & free music.");
+      showToast("Magic Auto-Edit ready! Playing Business Slide tour with captions, slides & free music.");
     });
 
     // Export Buttons + YouTube Kit Buttons
@@ -4909,11 +5480,11 @@ Website: https://${siteClean}
     });
     $("stopSpeakBtn").addEventListener("click", () => { window.speechSynthesis.cancel(); $("stopSpeakBtn").classList.add("hidden"); });
     $("scriptToCaptionsBtn").addEventListener("click", () => {
-      const ls = $("voiceoverOutput").value.replace(/\[[^\]]+\]/g, "").split(/\n+/).map(s => s.replace(/^[•\-\s]+/, "").trim()).filter(s => s.length > 6).slice(0, 10);
+      const ls = $("voiceoverOutput").value.replace(/\[[^\]]+\]/g, "").split(/\n+/).map(s => s.replace(/^[•\-\s]+/, "").trim()).filter(s => s.length > 6).slice(0, 80);
       if (!ls.length) return;
       const st = state.videoDuration / ls.length;
       state.captions = ls.map((ln, i) => ({ id: "sc" + i, start: Number((i * st).toFixed(1)), end: Number(((i + 1) * st).toFixed(1)), en: state.script.lang === "en" ? ln : (state.captions[i]?.en || ""), ml: state.script.lang === "ml" ? ln : (state.captions[i]?.ml || "") }));
-      state.editor.captionLang = state.script.lang; syncCapLangBtns(); renderCaptionEditor(); switchTab("studio"); showToast("Script synced to captions!");
+      state.editor.captionLang = state.script.lang; syncCapLangBtns(); renderCaptionEditor(); switchTab("studio"); showToast(`Synced ${ls.length} script line(s) to captions!`);
     });
     $("selectedTitle").addEventListener("input", () => { $("selectedTitle").dataset.auto = "0"; $("titleCharCount").textContent = $("selectedTitle").value.length; });
 
@@ -4988,7 +5559,7 @@ Website: https://${siteClean}
     renderSavedList();
     renderTimeline();
     renderCaptionEditor();
-    addAiMsg("ai", "Hi! 100% local & free-forever AI Director ready. New in v3: Pro Lead-Gen clean white style, Luxury Gold Glass, and Voice A / B personas. Try \"Pro Lead-Gen\", \"Gold Glass\", \"Voice A\", \"Voice B\", or \"cut pauses\".");
+    addAiMsg("ai", "Hi! 100% local & free-forever AI Director ready (v5): Simple Mode, Business Slide style, Voice-from-Video capture (ML/EN), and 5-min average tours (up to 15-min export). Try \"business slide\", \"executive navy\", \"advanced mode\", or \"cut pauses\".");
   })();
   </script>
 

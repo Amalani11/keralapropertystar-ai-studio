@@ -586,6 +586,23 @@
 
     <!-- ==================== TAB 2: AI STUDIO, B-ROLL & SHORTS ==================== -->
     <section id="tab-studio" class="hidden space-y-4">
+      <!-- ONE-TAP MAGIC AUTO-EDIT BAR -->
+      <div class="card-panel p-3 space-y-2" style="border-color: var(--primary);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">One-Tap Auto-Edit (Free &amp; Local)</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Auto-cuts silences &amp; shaky/bad motion, adds pop-up captions, plans, sq.ft. cards, B-roll &amp; free music</div>
+          </div>
+          <span id="listenMlBadge" class="text-[11px] px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] font-medium hidden">Listening...</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button id="magicAutoEditBtn" type="button" class="btn-primary text-xs py-2 px-2.5">⚡ Magic Auto-Edit</button>
+          <button id="listenMlBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold font-ml">🎙 Listen മലയാളം</button>
+          <button id="cutBadTakesBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold">✂ Cut Bad Takes</button>
+          <button id="testMusicBtn" type="button" class="btn-secondary text-xs py-2 px-2.5 font-semibold">🎵 Test Music</button>
+        </div>
+      </div>
+
       <!-- Top Bar -->
       <div class="card-panel p-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -854,14 +871,15 @@
           <div class="card-panel p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="font-bold text-sm">B-Roll &amp; Property Animations</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Auto-cutaway photos + animated entity graphics</p>
+                <h2 class="font-bold text-sm">B-Roll, Plans &amp; Regular Pop-Ups</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Auto cutaways: Details, Floor/Plot Plan, Sq.Ft. &amp; Amenities</p>
               </div>
               <select id="brollFreqSelect" class="field-input py-1 px-2 text-xs w-auto">
                 <option value="off">Off</option>
-                <option value="auto" selected>Smart Auto</option>
+                <option value="6">Every 6s</option>
+                <option value="auto" selected>Every 8s (Auto)</option>
                 <option value="10">Every 10s</option>
-                <option value="15">Every 15s</option>
+                <option value="12">Every 12s</option>
               </select>
             </div>
 
@@ -870,6 +888,26 @@
               <label class="flex items-center gap-1 cursor-pointer bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1"><input id="animPulsePriceToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Pulse Price</label>
               <label class="flex items-center gap-1 cursor-pointer bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1"><input id="animMapPinToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Map Pin</label>
               <label class="flex items-center gap-1 cursor-pointer bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1"><input id="animKenBurnsToggle" type="checkbox" checked class="accent-[var(--primary)]" /> Ken Burns</label>
+            </div>
+
+            <!-- Test / Overlay Image (Floor Plan, Brochure, Logo, Photo) -->
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold">Test / Floor Plan / Overlay Image</span>
+                <select id="testImgModeSelect" class="field-input py-0.5 px-2 text-[11px] w-auto">
+                  <option value="pip" selected>PiP Corner Pop-Up</option>
+                  <option value="full">Fullscreen Cutaway</option>
+                  <option value="off">Hidden</option>
+                </select>
+              </div>
+              <div class="flex gap-1.5">
+                <div class="file-hit-area btn-secondary text-xs flex-1 text-center inline-flex items-center justify-center py-1.5">
+                  🖼 Add Test / Plan Image
+                  <input id="testImgFileInput" type="file" accept="image/*" class="file-hit-input" aria-label="Add test or plan overlay image" />
+                </div>
+                <button id="testImgClearBtn" type="button" class="btn-secondary text-xs px-2.5 py-1.5">Clear</button>
+              </div>
+              <div id="testImgStatus" class="text-[11px] text-[var(--muted-foreground)]">No image added yet (optional — adds framed image pop-up inside video)</div>
             </div>
 
             <div class="file-hit-area rounded-lg border border-dashed border-[var(--border)] hover:border-[var(--primary)] bg-[var(--background)] p-2.5 text-center text-xs">
@@ -1309,13 +1347,19 @@
         customText: "Verified Listing • Direct Site Visit",
         overlayStyle: "classic",
         refGuide: "none",
-        capStyle: "vox",
+        capStyle: "hybrid",
         hlColor: "#ffe600",
-        editorialNotes: true
+        editorialNotes: true,
+        testImgMode: "pip"
       },
 
+      testImg: null,
+      testImgName: "",
+
       broll: [
-        { id: "br_specs", kind: "card", cardType: "specs", label: "Specs Card", enabled: true },
+        { id: "br_specs", kind: "card", cardType: "specs", label: "Details Card", enabled: true },
+        { id: "br_plan", kind: "card", cardType: "plan", label: "Floor / Plot Plan", enabled: true },
+        { id: "br_sqft", kind: "card", cardType: "sqft", label: "Sq.Ft. & Rate", enabled: true },
         { id: "br_map", kind: "card", cardType: "map", label: "Location Card", enabled: true },
         { id: "br_amen", kind: "card", cardType: "amenities", label: "Amenities Card", enabled: true }
       ],
@@ -1731,6 +1775,100 @@
           ctx.fillStyle = isVox ? "#27272a" : "#cbd5e1";
           ctx.font = `700 ${16 * s * ovS}px system-ui, sans-serif`;
           wrapLines(ctx, pr.nearby, w * 0.78, 2).forEach((ln, i) => ctx.fillText(ln, 0, (82 + i * 24) * s));
+        } else if (item.cardType === "plan") {
+          // Architectural Floor / Plot Plan Blueprint Card
+          const pHdr = pr.type === "plot" ? "PLOT LAYOUT & DIMENSIONS" : "FLOOR PLAN & AREA LAYOUT";
+          ctx.font = `900 ${18 * s * ovS}px system-ui, sans-serif`;
+          if (isVox) {
+            const pw = ctx.measureText(pHdr).width + 24 * s;
+            drawVoxHighlightSweep(ctx, -pw / 2, -134 * s, pw, 26 * s * ovS, sweepP, hl);
+            ctx.fillStyle = "#111111";
+          } else ctx.fillStyle = th.accent;
+          ctx.fillText(pHdr, 0, -121 * s);
+
+          const bw = (isShort ? 260 : 390) * s, bh = (isShort ? 175 : 155) * s;
+          ctx.save();
+          ctx.fillStyle = isVox ? "#ffffff" : "rgba(15,23,42,0.75)";
+          ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+          ctx.strokeStyle = isVox ? "#111111" : th.accent;
+          ctx.lineWidth = 3 * s;
+          ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+          // Interior room/plot lines
+          ctx.lineWidth = 1.6 * s;
+          if (pr.type === "plot") {
+            ctx.setLineDash([7 * s, 5 * s]);
+            ctx.strokeRect(-bw * 0.42, -bh * 0.36, bw * 0.84, bh * 0.72);
+            ctx.setLineDash([]);
+            ctx.fillStyle = isVox ? "#111111" : "#ffffff";
+            ctx.font = `900 ${(isShort ? 26 : 30) * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText(`${pr.cents || 0} CENTS`, 0, -8 * s);
+            ctx.fillStyle = "#dc2626";
+            ctx.font = `700 ${14 * s * ovS}px monospace`;
+            ctx.fillText(`≈ ${Math.round(Number(pr.cents || 0) * 435.6).toLocaleString()} SQ.FT.`, 0, 22 * s);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(0, -bh / 2); ctx.lineTo(0, bh / 2);
+            ctx.moveTo(-bw / 2, 0); ctx.lineTo(bw / 2, 0);
+            ctx.stroke();
+            ctx.fillStyle = isVox ? "#111111" : "#ffffff";
+            ctx.font = `800 ${13 * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText("LIVING & HALL", -bw * 0.25, -bh * 0.25);
+            ctx.fillText("KITCHEN", bw * 0.25, -bh * 0.25);
+            ctx.fillText(pr.bhk || "BEDROOMS", -bw * 0.25, bh * 0.25);
+            ctx.fillText(pr.baths || "BATHS", bw * 0.25, bh * 0.25);
+          }
+          // Road strip bottom
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(-bw / 2, bh / 2 + 8 * s, bw, 22 * s);
+          ctx.fillStyle = "#fef3c7";
+          ctx.font = `700 ${11 * s * ovS}px monospace`;
+          ctx.fillText(`ROAD: ${pr.road || "TAR ROAD"}  •  ${pr.facing.toUpperCase()} FACING`, 0, bh / 2 + 19 * s);
+          // Compass badge top-right
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.arc(bw / 2 - 20 * s, -bh / 2 + 20 * s, 14 * s, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = `900 ${11 * s}px monospace`;
+          ctx.fillText((pr.facing || "E")[0].toUpperCase(), bw / 2 - 20 * s, -bh / 2 + 20 * s);
+          ctx.restore();
+          ctx.fillStyle = isVox ? "#27272a" : "#e2e8f0";
+          ctx.font = `700 ${14 * s * ovS}px system-ui, sans-serif`;
+          ctx.fillText(`${pr.sqft ? pr.sqft + " sq.ft. built-up • " : ""}${pr.cents || 0} cent land • ID ${pr.id}`, 0, bh / 2 + 48 * s);
+        } else if (item.cardType === "sqft") {
+          // Sq.Ft., Cent & Rate Breakdown Card
+          const sHdr = "SQ.FT. AREA & PRICE BREAKDOWN";
+          ctx.font = `900 ${18 * s * ovS}px system-ui, sans-serif`;
+          if (isVox) {
+            const sw = ctx.measureText(sHdr).width + 24 * s;
+            drawVoxHighlightSweep(ctx, -sw / 2, -124 * s, sw, 26 * s * ovS, sweepP, hl);
+            ctx.fillStyle = "#111111";
+          } else ctx.fillStyle = th.accent;
+          ctx.fillText(sHdr, 0, -110 * s);
+          const totalLandSqft = pr.cents ? Math.round(Number(pr.cents) * 435.6) : 0;
+          const totalRs = pr.priceUnit === "Crore" ? Number(pr.price || 0) * 10000000 : pr.priceUnit === "Lakhs" ? Number(pr.price || 0) * 100000 : 0;
+          const perSqft = totalRs && pr.sqft ? Math.round(totalRs / Number(pr.sqft)) : 0;
+          const perCent = totalRs && pr.cents ? (totalRs / Number(pr.cents) / 100000).toFixed(1) : 0;
+          const rows = [
+            ["LAND AREA", pr.cents ? `${pr.cents} Cents (≈ ${totalLandSqft.toLocaleString()} sq.ft.)` : "Apartment / Unit"],
+            ["BUILT-UP", pr.type === "plot" ? "Ready to Build Plot" : `${pr.sqft || "-"} sq.ft. (${pr.bhk})`],
+            ["PRICE", priceDisplay("en")],
+            [pr.type === "plot" ? "RATE / CENT" : "RATE / SQ.FT.", pr.type === "plot" && perCent ? `≈ ₹${perCent} L / Cent` : perSqft ? `≈ ₹${perSqft.toLocaleString()} / sq.ft.` : pr.priceUnit]
+          ];
+          const rw = (isShort ? 310 : 440) * s, rh = 38 * s;
+          rows.forEach((r, i) => {
+            const ry = -62 * s + i * (rh + 10 * s);
+            ctx.fillStyle = isVox ? "#ffffff" : th.primary;
+            ctx.fillRect(-rw / 2, ry, rw, rh);
+            ctx.strokeStyle = isVox ? "#18181b" : th.accent; ctx.lineWidth = 2 * s;
+            ctx.strokeRect(-rw / 2, ry, rw, rh);
+            ctx.fillStyle = isVox ? hl : th.accent;
+            ctx.fillRect(-rw / 2, ry, 118 * s, rh);
+            ctx.textAlign = "center"; ctx.fillStyle = "#111111";
+            ctx.font = `800 ${11 * s * ovS}px monospace`;
+            ctx.fillText(r[0], -rw / 2 + 59 * s, ry + rh / 2);
+            ctx.textAlign = "left"; ctx.fillStyle = isVox ? "#111111" : "#ffffff";
+            ctx.font = `800 ${14 * s * ovS}px system-ui, sans-serif`;
+            ctx.fillText(r[1], -rw / 2 + 132 * s, ry + rh / 2);
+          });
+          ctx.textAlign = "center";
         } else {
           const aHdr = "KEY AMENITIES & HIGHLIGHTS";
           ctx.font = `900 ${19 * s * ovS}px system-ui, sans-serif`;
@@ -1845,18 +1983,48 @@
       }
       ctx.restore();
 
-      // 2. Check Auto B-Roll Cutaway Schedule
+      // 2. Check Regular-Interval Details / Floor Plan / Sq.Ft. / B-Roll Cutaway Schedule
       const isIntro = ed.showIntro && t < 3.6;
       const isOutro = ed.showOutro && t >= dur - 4;
-      const enabledBroll = state.broll.filter(b => b.enabled);
+      const enabledBroll = [...state.broll.filter(b => b.enabled)];
+      if (state.testImg && ed.testImgMode === "full") {
+        enabledBroll.unshift({ id: "test_full", kind: "image", img: state.testImg, label: state.testImgName || "PLAN / IMAGE", enabled: true });
+      }
       if (ed.brollFreq !== "off" && enabledBroll.length && !isIntro && !isOutro) {
-        const interval = ed.brollFreq === "auto" ? 11 : Number(ed.brollFreq);
+        const interval = ed.brollFreq === "auto" ? 8 : Number(ed.brollFreq);
         const slot = Math.floor((t - 3.6) / interval);
         const within = (t - 3.6) - slot * interval;
-        const cutLen = 3.2;
-        if (slot >= 0 && within >= 2.5 && within <= 2.5 + cutLen) {
+        const cutLen = 3.0;
+        if (slot >= 0 && within >= 2.0 && within <= 2.0 + cutLen) {
           const item = enabledBroll[slot % enabledBroll.length];
-          drawBrollCutaway(ctx, w, h, item, (within - 2.5) / cutLen, isShort, s, ovS);
+          drawBrollCutaway(ctx, w, h, item, (within - 2.0) / cutLen, isShort, s, ovS);
+        }
+      }
+
+      // 2b. Floating Test / Floor Plan Image (PiP Corner Pop-Up)
+      if (state.testImg && ed.testImgMode === "pip" && !isIntro && !isOutro) {
+        const pCycle = 8;
+        const pWithin = (t - 3.6) % pCycle;
+        if (t >= 3.6 && pWithin >= 0 && pWithin <= 5.5) {
+          const pEase = Math.min(1, pWithin / 0.35, (5.5 - pWithin) / 0.35);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pEase);
+          const maxPw = (isShort ? 210 : 220) * s * ovS;
+          const imgA = (state.testImg.width || 1) / Math.max(1, state.testImg.height || 1);
+          const pw = maxPw, ph = Math.min(maxPw, maxPw / Math.max(0.6, imgA));
+          const px = w - pw - 18 * s;
+          const py = (isShort ? 132 : 76) * s + (1 - pEase) * 18 * s;
+          ctx.fillStyle = "rgba(0,0,0,0.45)";
+          ctx.fillRect(px + 4 * s, py + 5 * s, pw, ph + 20 * s);
+          ctx.fillStyle = "#f7f3e6";
+          ctx.fillRect(px - 3 * s, py - 3 * s, pw + 6 * s, ph + 24 * s);
+          ctx.strokeStyle = "#111111"; ctx.lineWidth = 2 * s;
+          ctx.strokeRect(px - 3 * s, py - 3 * s, pw + 6 * s, ph + 24 * s);
+          ctx.drawImage(state.testImg, px, py, pw, ph);
+          ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `800 ${10 * s}px monospace`;
+          ctx.fillText((state.testImgName || "PLAN / PHOTO").toUpperCase().slice(0, 22), px + pw / 2, py + ph + 10 * s);
+          ctx.restore();
         }
       }
 
@@ -2119,25 +2287,32 @@
           }
           if (items.length) {
             ctx.save();
-            const capStyle = ed.capStyle || "vox";
+            const capStyle = ed.capStyle || "hybrid";
             const hl = ed.hlColor || "#ffe600";
-            const cueProg = Math.max(0, Math.min(1, (t - cue.start) / Math.min(0.9, Math.max(0.35, cue.end - cue.start))));
+            const cueAge = Math.max(0, t - cue.start);
+            const popIn = cueAge < 0.24 ? (0.84 + 0.22 * Math.sin((cueAge / 0.24) * Math.PI * 0.7)) : 1.0;
+            const cueProg = Math.max(0, Math.min(1, cueAge / Math.min(0.9, Math.max(0.35, cue.end - cue.start))));
             const maxW = w * 0.88, rendered = [];
             items.forEach(it => {
               const fSize = (isShort ? 25 : 20) * s * capS;
-              ctx.font = `${capStyle === "vox" || capStyle === "paper" ? 800 : 700} ${fSize}px ${it.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+              ctx.font = `${capStyle === "classic" ? 700 : 800} ${fSize}px ${it.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
               wrapLines(ctx, it.txt, maxW - 32 * s, 2).forEach(l => rendered.push({ l, fSize, ml: it.ml }));
             });
             const lh = (isShort ? 34 : 29) * s * capS;
             const boxH = rendered.length * lh + 18 * s;
             let widest = 0;
             rendered.forEach(r => {
-              ctx.font = `${capStyle === "vox" || capStyle === "paper" ? 800 : 700} ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
+              ctx.font = `${capStyle === "classic" ? 700 : 800} ${r.fSize}px ${r.ml ? '"Noto Sans Malayalam", ' : ""}system-ui, sans-serif`;
               widest = Math.max(widest, ctx.measureText(r.l).width);
             });
             const boxW = Math.min(maxW, widest + 38 * s);
             const bx = (w - boxW) / 2;
             const by = h - (isShort ? 148 : 102) * s * ovS - ed.capOffset * s - boxH;
+            if (capStyle !== "raj" && popIn !== 1.0) {
+              ctx.translate(w / 2, by + boxH / 2);
+              ctx.scale(popIn, popIn);
+              ctx.translate(-w / 2, -(by + boxH / 2));
+            }
 
             if (capStyle === "raj") {
               // Signature Raj Shamani Shorts rhythm: 1-2 words at a time, small white italic + BIG RED / GOLD key word!
@@ -2455,27 +2630,65 @@
     function playAmbientChord(dest, mode) {
       const ctx = ensureAudioCtx();
       if (!ctx || mode === "none") return;
-      const chords = mode === "upbeat"
-        ? [[261.6, 329.6, 392], [293.7, 370, 440], [329.6, 392, 493.9]]
-        : [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7]];
-      chords[Math.floor(Date.now() / 2200) % chords.length].forEach((f, i) => {
+      const now = ctx.currentTime;
+      const prog = mode === "upbeat"
+        ? [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 349.23], [196.0, 246.94, 293.66, 392.0]]
+        : mode === "acoustic"
+        ? [[196.0, 246.94, 293.66, 392.0], [220.0, 261.63, 329.63, 392.0], [164.81, 196.0, 246.94, 329.63], [174.61, 220.0, 261.63, 329.63]]
+        : [[220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0], [164.81, 196.0, 246.94, 329.63]];
+      const chord = prog[Math.floor(Date.now() / 2200) % prog.length];
+
+      // Warm low-pass filter so chords sound silky & expensive, never harsh
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = mode === "upbeat" ? 1400 : 950;
+      lp.connect(dest);
+
+      // Chord pad
+      chord.forEach((f, i) => {
         const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = mode === "upbeat" ? "triangle" : "sine"; osc.frequency.value = f;
-        const now = ctx.currentTime;
+        osc.type = mode === "upbeat" ? "triangle" : "sine";
+        osc.frequency.value = f;
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.024 / (i + 1), now + 0.35);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-        osc.connect(g); g.connect(dest); osc.start(now); osc.stop(now + 2.25);
+        g.gain.exponentialRampToValueAtTime(0.075 / (i + 1.2), now + 0.18 + i * 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.25);
+        osc.connect(g); g.connect(lp); osc.start(now + i * 0.03); osc.stop(now + 2.3);
       });
+
+      // Gentle deep bass root
+      const bass = ctx.createOscillator(), bg = ctx.createGain();
+      bass.type = "sine"; bass.frequency.value = chord[0] / 2;
+      bg.gain.setValueAtTime(0.0001, now);
+      bg.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+      bass.connect(bg); bg.connect(lp); bass.start(now); bass.stop(now + 2.0);
+
+      // Soft rhythmic pulse for Modern Property Beat
+      if (mode === "upbeat") {
+        [0, 0.55, 1.1, 1.65].forEach(offset => {
+          const kick = ctx.createOscillator(), kg = ctx.createGain();
+          kick.type = "sine";
+          kick.frequency.setValueAtTime(115, now + offset);
+          kick.frequency.exponentialRampToValueAtTime(42, now + offset + 0.12);
+          kg.gain.setValueAtTime(0.08, now + offset);
+          kg.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.16);
+          kick.connect(kg); kg.connect(dest); kick.start(now + offset); kick.stop(now + offset + 0.18);
+        });
+      }
     }
 
     function startMusicPreview() {
       stopMusicPreview();
-      if (state.editor.music === "none") return;
+      if (state.editor.music === "none" || state.editor.volMusic <= 0) return;
       const ctx = ensureAudioCtx(); if (!ctx) return;
-      const g = ctx.createGain(); g.gain.value = 0.8; g.connect(ctx.destination);
-      playAmbientChord(g, state.editor.music);
-      musicInterval = setInterval(() => playAmbientChord(g, state.editor.music), 2100);
+      previewMusicGain = ctx.createGain();
+      previewMusicGain.gain.value = (state.editor.volMusic / 100) * 0.9;
+      previewMusicGain.connect(ctx.destination);
+      playAmbientChord(previewMusicGain, state.editor.music);
+      musicInterval = setInterval(() => {
+        if (previewMusicGain) previewMusicGain.gain.value = (state.editor.volMusic / 100) * 0.9;
+        playAmbientChord(previewMusicGain, state.editor.music);
+      }, 2150);
     }
 
     function stopMusicPreview() { if (musicInterval) { clearInterval(musicInterval); musicInterval = null; } }
@@ -3037,7 +3250,7 @@ Website: https://${siteClean}
         const card = document.createElement("div");
         card.className = `rounded-lg border p-2 text-center space-y-1 ${b.enabled ? "border-[var(--primary)] bg-[var(--secondary)]" : "border-[var(--border)] bg-[var(--background)] opacity-60"}`;
         card.innerHTML = `
-          <div class="text-sm">${b.kind === "image" ? "🖼" : b.cardType === "map" ? "📍" : b.cardType === "specs" ? "📊" : "✨"}</div>
+          <div class="text-sm">${b.kind === "image" ? "🖼" : b.cardType === "plan" ? "📐" : b.cardType === "sqft" ? "📏" : b.cardType === "map" ? "📍" : b.cardType === "specs" ? "📊" : "✨"}</div>
           <div class="truncate font-medium text-[11px]">${b.label}</div>
           <div class="flex gap-1 justify-center">
             <button type="button" data-tog class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[10px] cursor-pointer">${b.enabled ? "On" : "Off"}</button>
@@ -3517,6 +3730,199 @@ Website: https://${siteClean}
         img.src = URL.createObjectURL(f);
       });
       if (files.length) showToast(`Added ${Math.min(8, files.length)} B-roll photo(s)!`);
+    });
+
+    // Test / Floor Plan / Overlay Image Controls
+    $("testImgModeSelect").addEventListener("change", () => {
+      state.editor.testImgMode = $("testImgModeSelect").value;
+      renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+    });
+    $("testImgFileInput").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        state.testImg = img;
+        state.testImgName = f.name.replace(/\.[^.]+$/, "").slice(0, 18);
+        $("testImgStatus").textContent = `Active: ${state.testImgName} (${state.editor.testImgMode === "full" ? "Fullscreen cutaway" : "PiP corner pop-up"})`;
+        renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+        showToast(`Added overlay image "${state.testImgName}" inside video!`);
+      };
+      img.src = URL.createObjectURL(f);
+      e.target.value = "";
+    });
+    $("testImgClearBtn").addEventListener("click", () => {
+      state.testImg = null; state.testImgName = "";
+      $("testImgStatus").textContent = "No image added yet (optional — adds framed image pop-up inside video)";
+      renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+      showToast("Cleared test / plan overlay image.");
+    });
+
+    // Free Royalty-Free Music Test Button
+    let musicTesting = false;
+    $("testMusicBtn").addEventListener("click", () => {
+      if (musicTesting) {
+        stopMusicPreview();
+        musicTesting = false;
+        $("testMusicBtn").textContent = "🎵 Test Music";
+        showToast("Stopped music preview.");
+      } else {
+        if (state.editor.music === "none") { state.editor.music = "luxury"; $("musicSelect").value = "luxury"; }
+        if (state.editor.volMusic < 25) { state.editor.volMusic = 45; $("volMusicSlider").value = 45; $("volMusicVal").textContent = "45%"; }
+        startMusicPreview();
+        musicTesting = true;
+        $("testMusicBtn").textContent = "■ Stop Music";
+        showToast(`Playing free royalty-free "${state.editor.music}" track!`);
+      }
+    });
+
+    // Real Motion / Bad-Take / Shaky / Black-Frame + Silence Detector
+    async function detectBadTakesAndMotion() {
+      await detectSilences();
+      if (state.usingDemo) {
+        // Sample demo: mark one shaky camera whip cut so user immediately sees motion cutting
+        state.segments = [
+          { id: "m1", start: 0, end: 10.5, keep: true, label: "Exterior Hook" },
+          { id: "m2", start: 10.5, end: 13.8, keep: false, label: "Bad Motion / Shake" },
+          { id: "m3", start: 13.8, end: 27.5, keep: true, label: "Living & Plan Card" },
+          { id: "m4", start: 27.5, end: 30.8, keep: false, label: "Silent Pause (Cut)" },
+          { id: "m5", start: 30.8, end: state.videoDuration, keep: true, label: "Rooms, Sq.Ft. & CTA" }
+        ];
+        renderTimeline(); updateMetaBox();
+        showToast("Cut 1 shaky/bad-motion clip + 1 silent pause!");
+        return;
+      }
+      if (!srcVideo || srcVideo.readyState < 2) return;
+      showToast("Scanning video motion for shaky/dark bad takes...", 4000);
+      try {
+        const probe = document.createElement("canvas");
+        probe.width = 64; probe.height = 36;
+        const pg = probe.getContext("2d", { willReadFrequently: true });
+        const stepSec = Math.max(1.0, state.videoDuration / 28);
+        const origT = srcVideo.currentTime;
+        let prev = null, badCount = 0;
+        const badTimes = [];
+        for (let tt = 0; tt < state.videoDuration - 0.5; tt += stepSec) {
+          srcVideo.currentTime = tt;
+          await new Promise(res => { const ok = () => { srcVideo.removeEventListener("seeked", ok); res(); }; srcVideo.addEventListener("seeked", ok); setTimeout(res, 220); });
+          pg.drawImage(srcVideo, 0, 0, 64, 36);
+          const data = pg.getImageData(0, 0, 64, 36).data;
+          let lum = 0, diff = 0;
+          for (let i = 0; i < data.length; i += 16) {
+            const y = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            lum += y;
+            if (prev) diff += Math.abs(y - prev[i]);
+          }
+          const samples = data.length / 16;
+          const avgLum = lum / samples;
+          const avgDiff = prev ? diff / samples : 0;
+          prev = new Uint8Array(data.length);
+          for (let i = 0; i < data.length; i += 16) prev[i] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          // Flag pitch-black/lens-covered frames OR extreme sudden whip-shake motion
+          if (avgLum < 18 || avgDiff > 62) {
+            badTimes.push({ start: tt, end: Math.min(state.videoDuration, tt + stepSec), reason: avgLum < 18 ? "Dark / Covered" : "Shaky / Whip Cut" });
+          }
+        }
+        srcVideo.currentTime = origT;
+        badTimes.forEach(bt => {
+          state.segments.forEach(seg => {
+            if (seg.keep && seg.end > bt.start && seg.start < bt.end && (seg.end - seg.start) <= 6) {
+              seg.keep = false; seg.label = bt.reason; badCount++;
+            }
+          });
+        });
+        renderTimeline(); updateMetaBox();
+        showToast(badCount ? `Auto-cut ${badCount} bad-motion / dark take(s)!` : "Silences cut! Video motion looks steady & clean.");
+      } catch {
+        showToast("Silence cut complete. Tap any clip on timeline to trim manually.");
+      }
+    }
+    $("cutBadTakesBtn").addEventListener("click", detectBadTakesAndMotion);
+
+    // Live Malayalam Speech Listener -> Auto Timestamped Captions
+    let mlRec = null;
+    $("listenMlBtn").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("Live Malayalam listener isn't supported in this browser — use Chrome on Android!");
+        return;
+      }
+      if (mlRec) {
+        mlRec.stop();
+        return;
+      }
+      mlRec = new SR();
+      mlRec.lang = "ml-IN";
+      mlRec.continuous = true;
+      mlRec.interimResults = false;
+      let cueCount = 0;
+      mlRec.onstart = () => {
+        $("listenMlBtn").textContent = "■ Stop Listening";
+        $("listenMlBadge").textContent = "Listening മലയാളം...";
+        $("listenMlBadge").classList.remove("hidden");
+        state.editor.captionLang = "both";
+        syncCapLangBtns();
+        if (!state.playing) togglePlay(false);
+        showToast("Speak Malayalam now — captions auto-add to your video!");
+      };
+      mlRec.onresult = (e) => {
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (!e.results[i].isFinal) continue;
+          const phrase = e.results[i][0].transcript.trim();
+          if (!phrase) continue;
+          const st = Number(Math.max(0, state.playTime - 2.2).toFixed(1));
+          const en = Number(Math.min(state.videoDuration, st + 4.0).toFixed(1));
+          if (cueCount === 0) state.captions = [];
+          state.captions.push({ id: "ml_" + Date.now() + cueCount, start: st, end: en, en: `${state.property.locality} • ${priceShort()}`, ml: phrase });
+          cueCount++;
+          $("speechInput").value = ($("speechInput").value + " " + phrase).trim();
+          renderCaptionEditor();
+          renderCompositeFrame(pCtx, previewCanvas.width, previewCanvas.height, state.playTime, state.editor.format, false);
+        }
+      };
+      mlRec.onerror = () => showToast("Mic permission denied or Malayalam offline pack unavailable.");
+      mlRec.onend = () => {
+        mlRec = null;
+        $("listenMlBtn").textContent = "🎙 Listen മലയാളം";
+        $("listenMlBadge").classList.add("hidden");
+        if (cueCount) showToast(`Added ${cueCount} live Malayalam caption cue(s)!`);
+      };
+      mlRec.start();
+    });
+
+    // ONE-TAP MAGIC AUTO-EDIT
+    $("magicAutoEditBtn").addEventListener("click", async () => {
+      showToast("Running Magic Auto-Edit: cuts, pop-up captions, plans, sq.ft. & free music...", 3500);
+      // 1. Enable smart pop-up captions (EN + ML bilingual!)
+      state.editor.captionLang = "both";
+      state.editor.capStyle = "hybrid";
+      state.editor.editorialNotes = true;
+      state.editor.brollFreq = "auto";
+      state.editor.animEntities = true;
+      state.editor.animPulsePrice = true;
+      state.editor.animMapPin = true;
+      state.editor.animKenBurns = true;
+      state.editor.music = "luxury";
+      state.editor.volMusic = Math.max(40, state.editor.volMusic);
+      state.broll.forEach(b => b.enabled = true);
+      if (!state.captions.length) generateDefaultCaptions();
+      syncCapLangBtns();
+      $("capStyleSelect").value = "hybrid";
+      $("editorialNotesToggle").checked = true;
+      $("brollFreqSelect").value = "auto";
+      $("musicSelect").value = "luxury";
+      $("volMusicSlider").value = state.editor.volMusic;
+      $("volMusicVal").textContent = state.editor.volMusic + "%";
+      renderBrollGallery();
+      renderCaptionEditor();
+      applyGradePreset("warm");
+      // 2. Run silence + bad-motion cuts
+      await detectBadTakesAndMotion();
+      // 3. Jump to preview & start playback with music
+      state.playTime = 0;
+      $("seekSlider").value = 0;
+      resizePreviewCanvas();
+      if (!state.playing) togglePlay(false);
+      showToast("Magic Auto-Edit ready! Playing with captions, plans, sq.ft. cards & free music.");
     });
 
     // Export Buttons + YouTube Kit Buttons
